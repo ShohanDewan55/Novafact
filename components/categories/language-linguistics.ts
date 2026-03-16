@@ -1,0 +1,17 @@
+import type { Category } from '../../types';
+
+export const languageLinguisticsCategory: Category = {
+  id: 'language-linguistics',
+  en: 'Language & Linguistics',
+  bn: 'ভাষা ও ভাষাতত্ত্ব',
+  ru: 'Язык и лингвистика',
+  es: 'Lenguaje y Lingüística',
+  zh: '语言与语言学',
+  hi: 'भाषा और भाषा विज्ञान',
+  ar: 'اللغة واللغويات',
+  fr: 'Langue & Linguistique',
+  pt: 'Língua e Linguística',
+  de: 'Sprache & Linguistik',
+  ja: '言語と言語学',
+  ko: '언어 및 언어학',
+};
