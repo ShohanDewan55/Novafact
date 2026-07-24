@@ -110,14 +110,9 @@ class AuthService {
     }
     
     async updateUserProfilePicture(uid: string, file: File): Promise<User> {
-        // --- File Validation ---
-        if (file.size > MAX_IMAGE_SIZE_BYTES) {
-            throw new Error('storage/file-too-large');
-        }
         if (!file.type.startsWith('image/')) {
             throw new Error('storage/invalid-file-type');
         }
-        // -------------------------
 
         try {
             const currentUser = auth.currentUser;
@@ -125,17 +120,63 @@ class AuthService {
                 throw new Error("auth/user-not-found");
             }
 
-            const fileRef = storageRef(storage, `profile-pictures/${uid}`);
-            await uploadBytes(fileRef, file);
-            const photoURL = await getDownloadURL(fileRef);
+            // Compress image to a base64 string
+            const compressedBase64 = await new Promise<string>((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const MAX_WIDTH = 128; // Small size to avoid photoURL length limits
+                        const MAX_HEIGHT = 128;
+                        let width = img.width;
+                        let height = img.height;
 
-            await updateProfile(currentUser, { photoURL });
+                        if (width > height) {
+                            if (width > MAX_WIDTH) {
+                                height *= MAX_WIDTH / width;
+                                width = MAX_WIDTH;
+                            }
+                        } else {
+                            if (height > MAX_HEIGHT) {
+                                width *= MAX_HEIGHT / height;
+                                height = MAX_HEIGHT;
+                            }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        if (ctx) {
+                            ctx.drawImage(img, 0, 0, width, height);
+                            resolve(canvas.toDataURL('image/jpeg', 0.6));
+                        } else {
+                            reject(new Error("Failed to get canvas context"));
+                        }
+                    };
+                    img.onerror = () => reject(new Error("Failed to load image"));
+                    if (typeof e.target?.result === 'string') {
+                        img.src = e.target.result;
+                    }
+                };
+                reader.onerror = () => reject(new Error("Failed to read file"));
+                reader.readAsDataURL(file);
+            });
+
+            await updateProfile(currentUser, { photoURL: compressedBase64 });
+            
+            // Also store in user's firestore document just in case
+            await firestoreService.ensureUserDocument({
+                uid: currentUser.uid,
+                email: currentUser.email,
+                displayName: currentUser.displayName,
+                photoURL: compressedBase64,
+            });
             
             return {
                 uid: currentUser.uid,
                 email: currentUser.email,
                 displayName: currentUser.displayName,
-                photoURL: photoURL,
+                photoURL: compressedBase64,
             };
         } catch (error: any) {
             console.error("Error updating profile picture:", error);

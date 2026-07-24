@@ -1,5 +1,8 @@
 {
   "name": "Novafact",
   "description": "Discover interesting facts across various categories, powered by AI. Choose a category or get a random fact and expand your knowledge.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

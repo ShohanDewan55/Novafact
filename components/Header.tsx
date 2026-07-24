@@ -6,11 +6,13 @@ import { authService } from '../services/authService';
 import type { Language } from '../types';
 import { UI_TEXT } from './constants';
 import { trackEvent } from '../services/analyticsService';
+import AnnouncementModal from './AnnouncementModal';
 
 interface HeaderProps {
   onNavigateToHistory: () => void;
   onNavigateToFavorites: () => void;
   onSignInClick: () => void;
+  systemNotice?: string | null;
 }
 
 const LANGUAGES: { code: Language; name: string; englishName: string; }[] = [
@@ -32,6 +34,7 @@ const Header: React.FC<HeaderProps> = ({
   onNavigateToHistory, 
   onNavigateToFavorites,
   onSignInClick,
+  systemNotice = null,
 }) => {
   const { language, setLanguage, onShowToast, theme, setTheme } = useContext(AppContext);
   const { user, setUser } = useContext(AuthContext);
@@ -39,6 +42,8 @@ const Header: React.FC<HeaderProps> = ({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuView, setMenuView] = useState<'main' | 'language'>('main');
   const [isUploading, setIsUploading] = useState(false);
+  const [isAnnouncementModalOpen, setIsAnnouncementModalOpen] = useState(false);
+  const [hasUnread, setHasUnread] = useState(false);
   
   const menuRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -47,7 +52,32 @@ const Header: React.FC<HeaderProps> = ({
   const [isLanguageListScrollable, setIsLanguageListScrollable] = useState(false);
   const [showMoreIndicator, setShowMoreIndicator] = useState(false);
 
-  const TEXT = UI_TEXT[language];
+  const TEXT = {
+    ...UI_TEXT[language],
+    announcement: language === 'bn' ? 'ঘোষণা' : 'Announcement'
+  };
+
+  useEffect(() => {
+    if (systemNotice) {
+      const lastSeen = localStorage.getItem('novafact_last_seen_announcement');
+      if (lastSeen !== systemNotice) {
+        setHasUnread(true);
+      } else {
+        setHasUnread(false);
+      }
+    } else {
+      setHasUnread(false);
+    }
+  }, [systemNotice]);
+
+  const handleAnnouncementClick = () => {
+    setIsAnnouncementModalOpen(true);
+    setIsMenuOpen(false);
+    if (systemNotice) {
+      localStorage.setItem('novafact_last_seen_announcement', systemNotice);
+      setHasUnread(false);
+    }
+  };
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -223,6 +253,9 @@ const Header: React.FC<HeaderProps> = ({
                 </div>
               )}
             </button>
+            {hasUnread && (
+              <span id="menu-badge" className="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 border-2 border-white dark:border-slate-800 animate-pulse pointer-events-none" />
+            )}
             {isMenuOpen && (
                 <div 
                   className="absolute right-0 mt-2 w-64 bg-white dark:bg-slate-700 rounded-md shadow-lg z-30 ring-1 ring-black ring-opacity-5 animate-fade-in-scale"
@@ -296,6 +329,23 @@ const Header: React.FC<HeaderProps> = ({
                                     </svg>
                                   )}
                                   <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
+                                </div>
+                            </button>
+
+                            <button onClick={handleAnnouncementClick} className="w-full text-left flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
+                                <div className="flex items-center gap-3">
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
+                                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                                    </svg>
+                                    <span className="flex items-center gap-2">
+                                      {TEXT.announcement}
+                                      {hasUnread && (
+                                        <span className="flex h-2 w-2 relative">
+                                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                          <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                                        </span>
+                                      )}
+                                    </span>
                                 </div>
                             </button>
 
@@ -378,6 +428,12 @@ const Header: React.FC<HeaderProps> = ({
           </div>
         </div>
       </div>
+      {isAnnouncementModalOpen && (
+        <AnnouncementModal 
+          announcement={systemNotice} 
+          onClose={() => setIsAnnouncementModalOpen(false)} 
+        />
+      )}
     </header>
   );
 };

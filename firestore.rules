@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    match /custom_facts/{factId} {
+      allow read: if true;
+      allow write: if true; // or require auth if needed, but since server uses client SDK without auth...
+    }
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true; // allow server to update announcement
+    }
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

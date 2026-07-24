@@ -1,4 +1,4 @@
-import { doc, getDoc, setDoc, updateDoc, serverTimestamp, FieldValue } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, serverTimestamp, FieldValue, onSnapshot } from 'firebase/firestore';
 import { db } from './firebase';
 import type { User, HistoryData, Fact, Language } from '../types';
 
@@ -48,15 +48,28 @@ const sanitizeFact = (fact: Fact): Fact => {
     return cleanFact;
 };
 
+const logFirestoreError = (action: string, error: any) => {
+    const msg = error?.message || String(error);
+    const isOffline = msg.toLowerCase().includes('offline') || 
+                      msg.toLowerCase().includes('network') || 
+                      msg.toLowerCase().includes('unreachable') ||
+                      msg.toLowerCase().includes('failed to get document') ||
+                      msg.toLowerCase().includes('unavailable');
+    if (isOffline) {
+        console.warn(`[Firestore Offline] ${action}:`, msg);
+    } else {
+        console.error(`[Firestore Error] ${action}:`, error);
+    }
+};
 
 class FirestoreService {
     
     async ensureUserDocument(user: User): Promise<void> {
-        const userRef = doc(db, 'users', user.uid);
-        const docSnap = await getDoc(userRef);
+        try {
+            const userRef = doc(db, 'users', user.uid);
+            const docSnap = await getDoc(userRef);
 
-        if (!docSnap.exists()) {
-            try {
+            if (!docSnap.exists()) {
                 await setDoc(userRef, {
                     uid: user.uid,
                     email: user.email,
@@ -65,10 +78,58 @@ class FirestoreService {
                     history: {},
                     favorites: []
                 });
-            } catch (error) {
-                console.error("Error creating user document:", error);
             }
+        } catch (error) {
+            logFirestoreError("ensuring user document", error);
         }
+    }
+
+    async getCustomFacts(): Promise<Fact[]> {
+        try {
+            const { collection, getDocs } = await import('firebase/firestore');
+            const factsRef = collection(db, 'custom_facts');
+            const querySnapshot = await getDocs(factsRef);
+            const factsList: Fact[] = [];
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                factsList.push({
+                    id: doc.id,
+                    text: data.text || {},
+                    category: data.category || '',
+                    date: data.date || undefined,
+                });
+            });
+            return factsList;
+        } catch (error) {
+            logFirestoreError("fetching custom facts", error);
+            return [];
+        }
+    }
+
+    async getSystemNotice(): Promise<string | null> {
+        try {
+            const noticeRef = doc(db, 'settings', 'announcement');
+            const docSnap = await getDoc(noticeRef);
+            if (docSnap.exists()) {
+                return docSnap.data().text || null;
+            }
+        } catch (error) {
+            logFirestoreError("fetching system notice", error);
+        }
+        return null;
+    }
+
+    subscribeToSystemNotice(onUpdate: (notice: string | null) => void): () => void {
+        const noticeRef = doc(db, 'settings', 'announcement');
+        return onSnapshot(noticeRef, (docSnap) => {
+            if (docSnap.exists()) {
+                onUpdate(docSnap.data().text || null);
+            } else {
+                onUpdate(null);
+            }
+        }, (error) => {
+            logFirestoreError("subscribing to system notice", error);
+        });
     }
 
     async getUserData(uid: string): Promise<{ history: HistoryData, favorites: Fact[] } | null> {
@@ -84,7 +145,7 @@ class FirestoreService {
             }
             return null;
         } catch (error) {
-            console.error("Error fetching user data:", error);
+            logFirestoreError("fetching user data", error);
             return null;
         }
     }
@@ -102,7 +163,7 @@ class FirestoreService {
             const docRef = doc(db, 'users', uid);
             await updateDoc(docRef, { history: sanitizedHistory });
         } catch (error) {
-            console.error("Error updating history:", error);
+            logFirestoreError("updating history", error);
         }
     }
 
@@ -112,7 +173,7 @@ class FirestoreService {
             const docRef = doc(db, 'users', uid);
             await updateDoc(docRef, { favorites: sanitizedFavorites });
         } catch (error) {
-            console.error("Error updating favorites:", error);
+            logFirestoreError("updating favorites", error);
         }
     }
 
@@ -121,7 +182,7 @@ class FirestoreService {
             const docRef = doc(db, 'users', uid);
             await updateDoc(docRef, { history: {} });
         } catch (error) {
-            console.error("Error clearing history:", error);
+            logFirestoreError("clearing history", error);
         }
     }
 }

@@ -110,10 +110,19 @@ const AppContent: React.FC = () => {
   const [isMedicalCategory, setIsMedicalCategory] = useState<boolean>(false);
   const [researchFact, setResearchFact] = useState<Fact | null>(null);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [systemNotice, setSystemNotice] = useState<string | null>(null);
   
   const historyRef = useRef(history);
   const previousLangRef = useRef(language);
   
+  // Subscribe to system announcement in real-time
+  useEffect(() => {
+    const unsubscribe = firestoreService.subscribeToSystemNotice((notice) => {
+      setSystemNotice(notice);
+    });
+    return () => unsubscribe();
+  }, []);
+
   useEffect(() => {
     historyRef.current = history;
   }, [history]);
@@ -204,12 +213,23 @@ const AppContent: React.FC = () => {
       const recentFacts = getRecentFactsFromHistory(historyRef.current);
       const { facts: fetchedFacts, sources: fetchedSources, isMedical } = await fetchFacts(category, language, recentFacts);
       
-      setFacts(fetchedFacts);
+      let combinedFacts = [...fetchedFacts];
+      try {
+        const customDbFacts = await firestoreService.getCustomFacts();
+        const matchingCustomFacts = customDbFacts.filter(
+          f => f.category.toLowerCase() === category.toLowerCase()
+        );
+        combinedFacts = [...matchingCustomFacts, ...combinedFacts];
+      } catch (err) {
+        console.error("Error loading custom facts for category:", err);
+      }
+
+      setFacts(combinedFacts);
       setSources(fetchedSources);
       setIsMedicalCategory(isMedical);
       
-      if (fetchedFacts.length > 0) {
-        updateHistory(category, fetchedFacts);
+      if (combinedFacts.length > 0) {
+        updateHistory(category, combinedFacts);
       }
     } catch (err) {
       if (err instanceof Error && err.message === 'RATE_LIMIT_EXCEEDED') {
@@ -403,15 +423,14 @@ const AppContent: React.FC = () => {
           onNavigateToHistory={handleNavigateToHistory}
           onNavigateToFavorites={handleNavigateToFavorites}
           onSignInClick={() => setIsAuthModalOpen(true)}
+          systemNotice={systemNotice}
         />
         <main className="container mx-auto p-4 sm:p-6 md:p-8">
           <div key={currentView}>
             {currentView === 'home' && (
               <HomeScreen
                 onSelectCategory={handleSelectCategory}
-                factOfTheDay={factOfTheDay}
-                fotdSources={fotdSources}
-                isFotdLoading={isFotdLoading}
+                systemNotice={systemNotice}
               />
             )}
             {currentView === 'category' && selectedCategory && (

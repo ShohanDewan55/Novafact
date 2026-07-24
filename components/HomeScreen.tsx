@@ -1,23 +1,18 @@
 import React, { useState, useContext, memo } from 'react';
-import type { TranslatedString, Source } from '../types';
 import { UI_TEXT, CATEGORY_DATA } from './constants';
 import { AppContext } from '../context/AppContext';
+import { OfficialPortal } from './OfficialPortal';
 
 interface HomeScreenProps {
   onSelectCategory: (category: string) => void;
-  factOfTheDay: TranslatedString | null;
-  fotdSources: Source[];
-  isFotdLoading: boolean;
+  systemNotice?: string | null;
 }
 
-const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectCategory, factOfTheDay, fotdSources, isFotdLoading }) => {
+const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectCategory, systemNotice }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const { language } = useContext(AppContext);
-  const [showFotdSources, setShowFotdSources] = useState(false);
   
   const TEXT = UI_TEXT[language];
-
-  const textToDisplay = factOfTheDay?.[language] || null;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,53 +24,25 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectCategory, factOfTheDay,
   return (
     <div className="text-center">
 
-      {/* Fact of the Day Section */}
-      <div id="fotd-section" className="mb-12">
-        <h2 className="text-2xl font-bold text-slate-700 dark:text-slate-200 mb-4">{TEXT.factOfTheDay}</h2>
-        <div className="bg-white dark:bg-slate-800 rounded-lg shadow-lg p-6 max-w-2xl mx-auto min-h-[120px] flex items-center justify-center">
-          {isFotdLoading ? (
-            <div className="flex items-center text-slate-500 dark:text-slate-400">
-               <div className="animate-spin rounded-full h-5 w-5 border-t-2 border-b-2 border-slate-400 dark:border-slate-500 mr-3"></div>
-               {TEXT.fetchingFact}
-            </div>
-          ) : textToDisplay ? (
-            <div className="relative w-full text-center">
-              <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed animate-fade-in-scale">
-                <span className="text-3xl font-serif text-blue-600 dark:text-blue-500 absolute left-4 top-4 opacity-30">“</span>
-                {textToDisplay}
-                <span className="text-3xl font-serif text-blue-600 dark:text-blue-500 absolute right-4 bottom-2 opacity-30">”</span>
-              </p>
-            </div>
-          ) : null}
-        </div>
-        {!isFotdLoading && fotdSources && fotdSources.length > 0 && (
-          <div className="max-w-2xl mx-auto mt-3 text-sm">
-            <button 
-              onClick={() => setShowFotdSources(!showFotdSources)} 
-              className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-semibold flex items-center gap-1 mx-auto px-3 py-1 rounded-full hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
-              aria-expanded={showFotdSources}
-            >
-              <span>{TEXT.sources}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className={`h-4 w-4 transition-transform duration-300 ${showFotdSources ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+      {/* System Announcement Notice */}
+      {systemNotice && (
+        <div className="mb-8 max-w-2xl mx-auto bg-amber-50 dark:bg-amber-950/20 border-l-4 border-amber-500 dark:border-amber-600 p-4 rounded-r-lg shadow-sm text-left animate-fade-in-scale">
+          <div className="flex gap-3">
+            <div className="flex-shrink-0 text-amber-500">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
               </svg>
-            </button>
-            {showFotdSources && (
-                <div className="mt-2 text-left space-y-1 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg animate-fade-in-scale" style={{animationDuration: '200ms'}}>
-                  <ul className="space-y-2 list-disc list-inside">
-                    {fotdSources.map((source, index) => (
-                      <li key={index} className="text-slate-600 dark:text-slate-400 truncate">
-                        <a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline">
-                          {source.title || source.uri}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-            )}
+            </div>
+            <div>
+              <p className="text-xs font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider">Announcement / ঘোষণা</p>
+              <p className="text-sm text-amber-700 dark:text-amber-300 mt-1 font-medium">{systemNotice}</p>
+            </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
+
+      {/* Official Resources & Categories Directory */}
+      <OfficialPortal />
 
       {/* Search Section */}
        <div id="search-section" className="mb-12 max-w-xl mx-auto">
