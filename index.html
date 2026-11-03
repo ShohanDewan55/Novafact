@@ -4,7 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/vite.svg" />
     <title>Novafact</title>
+    <meta name="description" content="Discover interesting facts across various categories, powered by AI. Choose a category or get a random fact and expand your knowledge." />
+    <meta property="og:title" content="Novafact" />
+    <meta property="og:description" content="Discover interesting facts across various categories, powered by AI. Choose a category or get a random fact and expand your knowledge." />
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -16,7 +22,7 @@
     </script>
     <script>
       // On page load or when changing themes, best to add inline in `head` to avoid FOUC
-      if (localStorage.getItem('novafact_theme') === 'dark' || (!('novafact_theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      if (localStorage.getItem('novafact_theme') === 'dark') {
         document.documentElement.classList.add('dark')
       } else {
         document.documentElement.classList.remove('dark')

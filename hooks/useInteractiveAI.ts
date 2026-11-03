@@ -11,8 +11,10 @@ import { UI_TEXT } from '../components/constants';
  * @param lang - The currently selected language.
  * @returns The best available string for the prompt, or an empty string if none are found.
  */
-const getFactTextForPrompt = (text: TranslatedString, lang: Language): string => {
-  return text[lang] || text['en'] || Object.values(text)[0] || '';
+const getFactTextForPrompt = (text: any, lang: Language): string => {
+  if (!text) return '';
+  if (typeof text === 'string') return text;
+  return text[lang] || text['en'] || text['bn'] || Object.values(text)[0] || '';
 };
 
 export const useInteractiveAI = (language: Language) => {
@@ -57,10 +59,18 @@ export const useInteractiveAI = (language: Language) => {
     }));
 
     try {
-      const { researchContent, sources } = await getDeepResearch(promptText, language);
+      const factTitle = typeof fact.title === 'string' 
+        ? fact.title 
+        : (fact.title ? (fact.title[language] || fact.title['en'] || '') : '');
+      const { researchContent, sources, structured } = await getDeepResearch(
+        promptText, 
+        language, 
+        fact.category, 
+        factTitle
+      );
       setResearchData(prev => ({
         ...prev,
-        [fact.id]: { content: researchContent, sources, loading: false, error: null }
+        [fact.id]: { content: researchContent, sources, loading: false, error: null, structured }
       }));
     } catch (error) {
       console.error('Deep research failed:', error);

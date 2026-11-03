@@ -1,7 +1,5 @@
 import { 
     onAuthStateChanged, 
-    createUserWithEmailAndPassword, 
-    signInWithEmailAndPassword, 
     signInWithPopup,
     GoogleAuthProvider,
     signOut as firebaseSignOut,
@@ -37,40 +35,6 @@ class AuthService {
                 callback(null);
             }
         });
-    }
-
-    async signUpWithEmail(email: string, password: string, displayName: string): Promise<User> {
-        try {
-            if (!displayName.trim()) {
-                throw new Error('auth/username-required');
-            }
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            await updateProfile(userCredential.user, { displayName });
-            
-            const newUser = {
-                uid: userCredential.user.uid,
-                email: userCredential.user.email,
-                displayName: displayName,
-                photoURL: null
-            };
-
-            await firestoreService.ensureUserDocument(newUser);
-            return newUser;
-        } catch (error: any) {
-             if (error.message === 'auth/username-required') {
-                throw error;
-            }
-            throw new Error(error.code || "auth/signup-failed");
-        }
-    }
-
-    async signInWithEmail(email: string, password: string): Promise<User> {
-        try {
-            const userCredential = await signInWithEmailAndPassword(auth, email, password);
-            return this.mapFirebaseUser(userCredential.user);
-        } catch (error: any) {
-            throw new Error(error.code || "auth/signin-failed");
-        }
     }
 
     async signInWithGoogle(): Promise<User> {

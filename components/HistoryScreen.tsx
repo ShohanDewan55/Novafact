@@ -1,49 +1,104 @@
 import React, { useContext } from 'react';
 import HistoryAccordionItem from './HistoryAccordionItem';
-import type { HistoryData } from '../types';
+import type { HistoryData, FactReadStats } from '../types';
 import { UI_TEXT, ALL_CATEGORIES_FOR_LOOKUP } from './constants';
 import { AppContext } from '../context/AppContext';
+import { formatBigNumber } from '../services/formatUtils';
+import { useScrollHeader } from '../hooks/useScrollHeader';
 
 interface HistoryScreenProps {
   history: HistoryData;
   onBack: () => void;
   onClearHistory: () => void;
+  factReadStats?: FactReadStats | null;
+  isLoadingStats?: boolean;
+  isLoggedIn?: boolean;
 }
 
-const HistoryScreen: React.FC<HistoryScreenProps> = ({ history, onBack, onClearHistory }) => {
+const HistoryScreen: React.FC<HistoryScreenProps> = ({ 
+  history, 
+  onBack, 
+  onClearHistory,
+  factReadStats,
+  isLoadingStats = false,
+  isLoggedIn = false,
+}) => {
   const { language } = useContext(AppContext);
 
   const TEXT = UI_TEXT[language];
-  const historyCategories = Object.keys(history);
+
+  const isBookOrPersonalityCat = (catName: string) => {
+    const c = catName.toLowerCase();
+    return c.includes('book') || c.includes('বই') || c.includes('personalit') || c.includes('ব্যক্তিত্ব') || c.includes('minds');
+  };
+
+  const historyCategories = Object.keys(history).filter(cat => !isBookOrPersonalityCat(cat) && Array.isArray(history[cat]) && history[cat].length > 0);
 
   const getTranslatedCategory = (englishCategory: string) => {
     return ALL_CATEGORIES_FOR_LOOKUP.find(c => c.en === englishCategory)?.[language] || englishCategory;
   };
 
+  const today = new Date().toLocaleDateString('en-CA');
+  const todayList = (factReadStats?.dailyLog && Array.isArray(factReadStats.dailyLog[today])) 
+    ? factReadStats.dailyLog[today] 
+    : [];
+  const todayCount = todayList.length;
+  const totalCount = factReadStats?.total ?? 0;
+
+  const formatNumber = (num: number) => {
+    if (language === 'bn') {
+      return num.toLocaleString('bn-BD');
+    }
+    return num.toLocaleString();
+  };
+
+  const { headerClasses, headerContentClasses, floatingBackButtonClasses } = useScrollHeader();
+
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center">
-            <button
+      {/* Auto-Hiding Sticky Header with Back Button on Scroll */}
+      <div className={`${headerClasses} -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 py-3.5 mb-6 flex items-center justify-between gap-3 sm:gap-4 flex-wrap`}>
+        <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+          <button
             onClick={onBack}
-            className="mr-4 p-2 rounded-full bg-white dark:bg-slate-700 shadow-md hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={floatingBackButtonClasses}
             aria-label="Go back"
-            >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-slate-600 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
             </svg>
-            </button>
-            <h2 className="text-3xl font-bold text-slate-700 dark:text-slate-200">
-            {TEXT.historyTitle}
+          </button>
+          {/* Title and stats - Only visible when at top */}
+          <div className={`flex items-center gap-2.5 sm:gap-3 flex-wrap ${headerContentClasses}`}>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100">
+              {TEXT.historyTitle}
             </h2>
+            {isLoggedIn && (
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-xs">
+                  Total: {isLoadingStats && !factReadStats ? '...' : formatBigNumber(totalCount, language)}
+                </span>
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shadow-xs">
+                  Today: {isLoadingStats && !factReadStats ? '...' : formatNumber(todayCount)}
+                </span>
+              </div>
+            )}
+          </div>
         </div>
         {historyCategories.length > 0 && (
+          <div className={headerContentClasses}>
             <button
-                onClick={onClearHistory}
-                className="px-4 py-2 bg-red-500 text-white text-sm font-semibold rounded-lg shadow-md hover:bg-red-600 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50"
+              onClick={onClearHistory}
+              className="p-2 sm:p-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 shrink-0 ml-auto cursor-pointer flex items-center gap-1 text-xs font-semibold"
+              aria-label={TEXT.clearHistory}
+              title={TEXT.clearHistory}
             >
-                {TEXT.clearHistory}
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              <span className="hidden sm:inline">{TEXT.clearHistory}</span>
             </button>
+          </div>
         )}
       </div>
 

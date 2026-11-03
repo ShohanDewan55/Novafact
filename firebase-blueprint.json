@@ -1,0 +1,162 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account profile, reading preferences, favorites, history, and administrative state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique Firebase Authentication User ID"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User profile avatar URL or base64 data"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Account creation timestamp"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "blocked"],
+          "description": "Account status managed exclusively by server admin"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "admin"],
+          "description": "Access control role. Regular users cannot assign or modify this property."
+        },
+        "credits": {
+          "type": "number",
+          "description": "User usage credits balance"
+        },
+        "history": {
+          "type": "object",
+          "description": "Map of category names to arrays of fact IDs or records viewed by the user"
+        },
+        "favorites": {
+          "type": "array",
+          "description": "Array of user bookmarked fact objects"
+        },
+        "factReadStats": {
+          "type": "object",
+          "description": "User fact reading statistics and daily log"
+        }
+      },
+      "required": ["uid"]
+    },
+    "CustomFact": {
+      "title": "CustomFact",
+      "description": "Curated or admin-created custom facts displayed in the app.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the fact"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category name for the fact"
+        },
+        "text": {
+          "type": "object",
+          "description": "Multilingual translations map for the fact text"
+        },
+        "title": {
+          "type": "object",
+          "description": "Multilingual title translations map"
+        },
+        "subtitle": {
+          "type": "object",
+          "description": "Multilingual subtitle translations map"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional illustration or portrait image URL"
+        },
+        "date": {
+          "type": "string",
+          "description": "Associated date string in YYYY-MM-DD format"
+        },
+        "personalityDetail": {
+          "type": "object",
+          "description": "Detailed biographical data when the fact represents a Great Personality"
+        },
+        "bookDetail": {
+          "type": "object",
+          "description": "Detailed book summary and insights when the fact represents a Book Summary"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last update ISO timestamp"
+        }
+      },
+      "required": ["id", "category", "text"]
+    },
+    "SettingsAnnouncement": {
+      "title": "SettingsAnnouncement",
+      "description": "Global announcements and platform notices.",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Announcement text message"
+        }
+      }
+    },
+    "SettingsDeletedFacts": {
+      "title": "SettingsDeletedFacts",
+      "description": "List of custom fact IDs that have been soft-deleted.",
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "description": "Array of fact IDs"
+        }
+      }
+    },
+    "CategoryCache": {
+      "title": "CategoryCache",
+      "description": "Pre-computed multilingual facts cache per category.",
+      "type": "object",
+      "properties": {
+        "facts": {
+          "type": "array",
+          "description": "Array of cached Fact objects"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last cache update ISO timestamp"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Private user profile, reading history, favorites, and read stats. Readable and writable only by the authenticated owner with role/status modification strictly prohibited."
+    },
+    "/custom_facts/{factId}": {
+      "schema": "CustomFact",
+      "description": "Custom verified facts pool. Publicly readable by all users, writeable exclusively via server-side Admin API."
+    },
+    "/settings/{docId}": {
+      "schema": "SettingsAnnouncement",
+      "description": "Global application configuration and announcements. Publicly readable, writeable exclusively via server-side Admin API."
+    },
+    "/category_cache/{docId}": {
+      "schema": "CategoryCache",
+      "description": "Cached facts repository for categories. Publicly readable, writeable exclusively via server-side Admin API."
+    }
+  }
+}

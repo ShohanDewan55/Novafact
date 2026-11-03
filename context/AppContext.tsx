@@ -10,11 +10,15 @@ export interface AppContextType {
   setTheme: (theme: Theme) => void;
   favorites: Fact[];
   onToggleFavorite: (fact: Fact) => void;
+  readItemIds: string[];
+  onToggleRead: (id: string) => void;
   explanations: Record<string, ExplanationState>;
   researchData: Record<string, ResearchState>;
   onGetExplanation: (fact: Fact) => void;
   onGetDeepResearch: (fact: Fact) => void;
   onShowToast: (message: string) => void;
+  isSearching: boolean;
+  setIsSearching: (searching: boolean) => void;
 }
 
 // Set a default value that matches the shape of the context type.
@@ -27,11 +31,15 @@ const defaultContextValue: AppContextType = {
   setTheme: () => {},
   favorites: [],
   onToggleFavorite: () => {},
+  readItemIds: [],
+  onToggleRead: () => {},
   explanations: {},
   researchData: {},
   onGetExplanation: () => {},
   onGetDeepResearch: () => {},
   onShowToast: () => {},
+  isSearching: false,
+  setIsSearching: () => {},
 };
 
 

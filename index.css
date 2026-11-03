@@ -3,3 +3,72 @@ body {
   margin: 0;
   font-family: 'Inter', sans-serif;
 }
+
+@keyframes rgbShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.4), 0 0 30px rgba(6, 182, 212, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.7), 0 0 45px rgba(99, 102, 241, 0.4);
+  }
+}
+
+.animate-rgb-gradient {
+  background-size: 250% 250%;
+  animation: rgbShimmer 3.5s ease infinite;
+}
+
+.shiny-rgb-badge {
+  background: linear-gradient(135deg, #2563eb, #3b82f6, #06b6d4, #6366f1, #3b82f6, #2563eb);
+  background-size: 300% 300%;
+  animation: rgbShimmer 3s linear infinite;
+}
+
+.shiny-blue-btn {
+  background: linear-gradient(110deg, #1d4ed8, #2563eb, #0284c7, #4f46e5, #1d4ed8);
+  background-size: 250% 250%;
+  animation: rgbShimmer 4s ease infinite;
+}
+
+.shiny-blue-btn:hover {
+  background: linear-gradient(110deg, #2563eb, #3b82f6, #06b6d4, #6366f1, #2563eb);
+  background-size: 250% 250%;
+  animation: rgbShimmer 2s ease infinite;
+}
+
+.rgb-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes whiteShimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shiny-white-btn {
+  background: linear-gradient(120deg, #ffffff 30%, #e0f2fe 50%, #ffffff 70%);
+  background-size: 200% 100%;
+  animation: whiteShimmer 2.5s infinite linear;
+}
+
+.gold-star-glow {
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.8));
+  color: #fbbf24;
+}
+

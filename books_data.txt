@@ -1,0 +1,104 @@
+const BOOK_SUMMARIES_DATA: BookSummary[] = [
+  {
+    id: 'atomic-habits',
+    title: { en: 'Atomic Habits', bn: 'অ্যাটমিক হ্যাবিটস' },
+    author: { en: 'James Clear', bn: 'জেমস ক্লিয়ার' },
+    category: { en: 'Self-Improvement', bn: 'ব্যক্তিগত উন্নয়ন' },
+    imageColor: 'from-violet-600 to-indigo-700',
+    keyTakeaway: {
+      en: 'Atomic Habits discusses the massive impact of our small daily routines. James Clear argues that rather than aiming for overnight transformation, making just a 1% improvement every day yields incredible results through compounding. The book emphasizes focusing on your systems rather than just your goals, because goals set your direction, but systems dictate your progress and longevity.',
+      bn: 'অ্যাটমিক হ্যাবিটস বইটি মূলত আমাদের দৈনন্দিন ছোট ছোট অভ্যাসের বিশাল প্রভাব নিয়ে আলোচনা করে। লেখক জেমস ক্লিয়ার বলেছেন, রাতারাতি বড় কোনো পরিবর্তন আনার চেয়ে, প্রতিদিন মাত্র ১% উন্নতি করা অনেক বেশি কার্যকরী। দীর্ঘমেয়াদে এটি অবিশ্বাস্য ফলাফল এনে দেয়। বইটির মূল ফোকাস হলো লক্ষ্যের (Goal) ওপর জোর না দিয়ে, কাজের প্রক্রিয়ার (System) ওপর জোর দেওয়া। কারণ লক্ষ্য আপনাকে কেবল একটি গন্তব্যে পৌঁছাতে সাহায্য করে, কিন্তু একটি সঠিক সিস্টেম আপনাকে সেখানে টিকিয়ে রাখে।'
+    },
+    chapters: [
+      {
+        title: { en: 'The Power of 1% Compounding', bn: '১% পরিবর্তনের জাদুকরী ক্ষমতা' },
+        desc: {
+          en: 'If you get 1% better each day for one year, you will end up 37 times better. Example: Reading just 10 pages a day might not seem like much, but in a year, you will have read over 15 books.',
+          bn: 'আমরা প্রায়ই মনে করি বড় সাফল্যের জন্য বড় কোনো পদক্ষেপ নেওয়া প্রয়োজন। কিন্তু আপনি যদি প্রতিদিন মাত্র ১% করে নিজের উন্নতি করেন, তবে এক বছর পর আপনি আগের চেয়ে ৩৭ গুণ বেশি ভালো অবস্থানে থাকবেন। উদাহরণস্বরূপ: প্রতিদিন মাত্র ১০ পৃষ্ঠা বই পড়া হয়তো একদিনে বড় কোনো পার্থক্য তৈরি করবে না, কিন্তু এক বছরে আপনি ৩৬৫০ পৃষ্ঠা বা প্রায় ১৫টি বই পড়ে ফেলতে পারবেন।'
+        }
+      },
+      {
+        title: { en: 'Identity-Based Habits', bn: 'পরিচয়-ভিত্তিক অভ্যাস গঠন' },
+        desc: {
+          en: 'True behavior change is identity change. Focus on who you wish to become. Example: Instead of saying "I am trying to quit smoking", say "I am not a smoker". This subtle shift makes a powerful impact on your actions.',
+          bn: 'অভ্যাস পরিবর্তনের সবচেয়ে কার্যকরী উপায় হলো আপনি কী অর্জন করতে চান (লক্ষ্য) তার ওপর মনোযোগ না দিয়ে, আপনি কেমন মানুষ হতে চান (পরিচয়) তার ওপর মনোযোগ দেওয়া। উদাহরণস্বরূপ: "আমি ধূমপান ছাড়তে চাই"—এটি বলার চেয়ে, "আমি ধূমপায়ী নই"—এটি বিশ্বাস করা অনেক বেশি শক্তিশালী প্রভাব ফেলে।'
+        }
+      },
+      {
+        title: { en: 'The 4 Laws of Behavior Change', bn: 'আচরণ পরিবর্তনের ৪টি সুবর্ণ নিয়ম' },
+        desc: {
+          en: 'To build a good habit: 1. Make it Obvious (put a book on your pillow), 2. Make it Attractive (pair it with something you love), 3. Make it Easy (read for just 2 minutes), and 4. Make it Satisfying (use a habit tracker).',
+          bn: 'যেকোনো ভালো অভ্যাস গড়ে তোলার জন্য ৪টি ধাপ অনুসরণ করতে হবে: ১. স্পষ্ট করুন (Make it Obvious) - পড়ার অভ্যাস করতে চাইলে বইটি বিছানার পাশে রাখুন। ২. আকর্ষণীয় করুন (Make it Attractive) - পড়ার পর নিজের পছন্দের কোনো কাজ করুন। ৩. সহজ করুন (Make it Easy) - প্রতিদিন মাত্র ২ মিনিট পড়ার লক্ষ্য স্থির করুন। ৪. সন্তোষজনক করুন (Make it Satisfying) - অভ্যাসটি পালন করার পর একটি ট্র্যাকার বা ক্যালেন্ডারে টিক চিহ্ন দিন।'
+        }
+      }
+    ]
+  },
+  {
+    id: 'the-alchemist',
+    title: { en: 'The Alchemist', bn: 'দি আলকেমিস্ট' },
+    author: { en: 'Paulo Coelho', bn: 'পাওলো কোয়েলহো' },
+    category: { en: 'Inspirational Fiction', bn: 'অনুপ্রেরণামূলক উপন্যাস' },
+    imageColor: 'from-amber-600 to-yellow-700',
+    keyTakeaway: {
+      en: 'Paulo Coelho\'s "The Alchemist" is an allegorical tale about following one\'s dreams. The core message is: "When you want something, all the universe conspires in helping you to achieve it." It teaches us to listen to our hearts, recognize life\'s omens, and pursue our Personal Legend despite the fear of failure.',
+      bn: 'পাওলো কোয়েলহোর "দি আলকেমিস্ট" একটি রূপক কাহিনী যা আমাদের স্বপ্ন পূরণের যাত্রাকে তুলে ধরে। বইটির মূল বার্তা হলো: "যখন আপনি কোনো কিছু পাওয়ার জন্য মন থেকে তীব্র আকাঙ্ক্ষা করেন, তখন সমগ্র মহাবিশ্ব আপনাকে সেটি অর্জনে সহায়তা করার জন্য ব্যাকুল হয়ে ওঠে।" এটি কেবল একটি গল্প নয়, বরং এটি আমাদের শেখায় কীভাবে নিজেদের হৃদয়ের ডাক শুনতে হয়, প্রকৃতির সংকেত বুঝতে হয় এবং নিজের জীবনের প্রকৃত উদ্দেশ্য (Personal Legend) খুঁজে পেতে হয়।'
+    },
+    chapters: [
+      {
+        title: { en: 'Listen to Your Heart', bn: 'নিজের হৃদয়ের আওয়াজ শুনুন' },
+        desc: {
+          en: 'Your heart knows what you truly want. Fear often distracts us from our dreams, but the heart never lies. Example: Santiago sold his flock of sheep to find treasure because his heart called him to the journey.',
+          bn: 'আপনার হৃদয় জানে আপনি আসলে কী চান। ভয় এবং অনিশ্চয়তা অনেক সময় আমাদের স্বপ্ন থেকে দূরে সরিয়ে দেয়, কিন্তু হৃদয় কখনো মিথ্যা বলে না। উদাহরণস্বরূপ: সান্তিয়াগো (গল্পের মূল চরিত্র) তার ভেড়ার পাল বিক্রি করে গুপ্তধনের খোঁজে বেরিয়ে পড়েছিল, কারণ তার হৃদয় তাকে সেই পথে ডাকছিল। আমাদেরও উচিত সমাজ কী বলবে তা না ভেবে নিজের হৃদয়ের ডাক শোনা।'
+        }
+      },
+      {
+        title: { en: 'Recognizing Omens', bn: 'প্রকৃতির সংকেত চেনা' },
+        desc: {
+          en: 'The universe speaks a non-verbal language through Omens. Example: A sudden unexpected opportunity or a chance encounter with a stranger can be a sign from the universe guiding you to your true path.',
+          bn: 'মহাবিশ্ব আমাদের সাথে প্রতিনিয়ত বিভিন্ন সংকেতের মাধ্যমে কথা বলে। এগুলোকে বলা হয় "ওমেন" (Omens)। আমাদের জীবনে ঘটে যাওয়া ছোট ছোট ঘটনাগুলো আসলে আমাদের গন্তব্যের পথ দেখায়। উদাহরণস্বরূপ: একটি অপ্রত্যাশিত সুযোগ আসা বা কোনো অপরিচিত মানুষের বলা একটি কথা—এগুলো হতে পারে মহাবিশ্বের সংকেত, যা আমাদের সঠিক পথ বেছে নিতে সাহায্য করে।'
+        }
+      },
+      {
+        title: { en: 'The Value of the Journey', bn: 'অভিযাত্রার প্রকৃত মূল্য' },
+        desc: {
+          en: 'The ultimate treasure is not just the gold at the end, but the wisdom and transformation you acquire along the journey. When Santiago reached the pyramids, he realized his true wealth was the experiences and love he found along the way.',
+          bn: 'আমরা প্রায়ই কেবল লক্ষ্যের দিকে ছুটে চলি, কিন্তু যাত্রাপথের শিক্ষাকে ভুলে যাই। সান্তিয়াগো যখন গুপ্তধনের খোঁজে মিশরীয় পিরামিড পর্যন্ত পৌঁছায়, তখন সে বুঝতে পারে আসল সম্পদ কেবল সোনাদানা নয়। যাত্রাপথে সে যে জ্ঞান, অভিজ্ঞতা ও ভালোবাসা অর্জন করেছে—সেগুলোই তার জীবনের সবচেয়ে বড় অর্জন। অর্থাৎ, গন্তব্যের চেয়ে যাত্রাপথের অভিজ্ঞতাই মানুষকে সবচেয়ে বেশি সমৃদ্ধ করে।'
+        }
+      }
+    ]
+  },
+  {
+    id: 'think-and-grow-rich',
+    title: { en: 'Think and Grow Rich', bn: 'থিঙ্ক অ্যান্ড গ্রো রিচ' },
+    author: { en: 'Napoleon Hill', bn: 'নেপোলিয়ন হিল' },
+    category: { en: 'Wealth & Psychology', bn: 'সাফল্যের মনোবিজ্ঞান' },
+    imageColor: 'from-rose-600 to-pink-700',
+    keyTakeaway: {
+      en: 'Napoleon Hill\'s book is a classic guide to success based on studying over 500 successful individuals. The core philosophy is that wealth and success begin in the mind. With a burning desire, absolute faith, and persistent action, you can achieve any goal. It is a psychological blueprint for achieving your major definite purpose.',
+      bn: 'নেপোলিয়ন হিলের "থিঙ্ক অ্যান্ড গ্রো রিচ" হলো সফলতার একটি ধ্রুপদী বই, যা ৫শ জনেরও বেশি সফল ব্যক্তির জীবনের ওপর গবেষণা করে লেখা হয়েছে। বইটির মূল কথা হলো—সম্পদ এবং সাফল্য শুরু হয় মানুষের চিন্তাভাবনা থেকে। আপনার যদি কোনো কিছুর প্রতি তীব্র আকাঙ্ক্ষা থাকে এবং সেটি অর্জনের জন্য যদি আপনার মনে অটুট বিশ্বাস থাকে, তবে আপনি তা অর্জন করতে পারবেন। এটি শুধু টাকা উপার্জনের বই নয়, এটি যেকোনো লক্ষ্য অর্জনের একটি মনস্তাত্ত্বিক নির্দেশিকা।'
+    },
+    chapters: [
+      {
+        title: { en: 'Burning Desire is the Starting Point', bn: 'তীব্র আকাঙ্ক্ষাই হলো শুরুর বিন্দু' },
+        desc: {
+          en: 'A vague hope yields nothing. You must possess a burning, obsessive desire. Example: Thomas Edison failed thousands of times while inventing the light bulb, but his burning desire never let him stop trying.',
+          bn: 'কোনো কিছু পাওয়ার একটা সাধারণ ইচ্ছা আর তীব্র আকাঙ্ক্ষার মধ্যে পার্থক্য আছে। শুধু "আমি ধনী হতে চাই" বললে হবে না, আপনার ভেতরে একটি জ্বলন্ত আকাঙ্ক্ষা থাকতে হবে। উদাহরণস্বরূপ: টমাস এডিসন যখন বৈদ্যুতিক বাল্ব আবিষ্কারের চেষ্টা করছিলেন, তখন তিনি হাজার বার ব্যর্থ হয়েছিলেন, কিন্তু তার তীব্র আকাঙ্ক্ষা তাকে থামতে দেয়নি।'
+        }
+      },
+      {
+        title: { en: 'The Power of Autosuggestion', bn: 'আত্ম-পরামর্শের জাদুকরী শক্তি' },
+        desc: {
+          en: 'Your subconscious mind is like fertile ground. If you consistently feed it with positive thoughts of success, it will find opportunities. Example: Reading your goals aloud every morning and truly believing you have achieved them.',
+          bn: 'আমাদের অবচেতন মন হলো একটি উর্বর জমির মতো। আপনি সেখানে যা বুনবেন, তা-ই বড় হবে। আপনি যদি প্রতিনিয়ত নিজেকে বলেন যে আপনি সফল হবেন, তবে আপনার মস্তিষ্ক সেই অনুযায়ী কাজের সুযোগ খুঁজতে শুরু করবে। উদাহরণস্বরূপ: প্রতিদিন সকালে উঠে নিজের লক্ষ্যগুলো জোরে জোরে পড়া এবং বিশ্বাস করা যে আপনি সেটি অর্জন করেছেন—এটাই আত্ম-পরামর্শের (Autosuggestion) মূল ভিত্তি।'
+        }
+      },
+      {
+        title: { en: 'Persistence & Overcoming Fear', bn: 'অধ্যবসায় ও ভয়কে জয় করা' },
+        desc: {
+          en: 'Failure is merely a temporary setup for victory. You must also overcome the major fears (like fear of poverty or criticism). Example: Henry Ford went bankrupt multiple times, but his absolute persistence eventually made him legendary.',
+          bn: 'সফলতার পথে ব্যর্থতা আসবেই, কিন্তু যারা অধ্যবসায়ী, তারাই শেষ পর্যন্ত জয়ী হয়। ব্যর্থতা আসলে বিজয়ের একটি ছদ্মবেশ মাত্র। এর পাশাপাশি, মানুষের মনে কয়েকটি প্রধান ভয় থাকে (যেমন: দারিদ্র্যের ভয়, সমালোচনার ভয়)। এই ভয়গুলোকে জয় করতে পারলেই কেবল চূড়ান্ত সফলতা অর্জন করা সম্ভব। উদাহরণস্বরূপ: হেনরি ফোর্ড আর্থিকভাবে দেউলিয়া হওয়ার পরও হাল ছাড়েননি, কারণ তার অধ্যবসায় ছিল অটুট।'
+        }
+      }
+    ]
+  }
+];

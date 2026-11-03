@@ -1,19 +1,64 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+    // Helper functions for zero-trust authorization
+    function isSignedIn() {
+      return request.auth != null;
     }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 1. Users collection: Strictly isolate each user's private data
+    match /users/{userId} {
+      // User can ONLY fetch their own private document. Client-side list queries are strictly forbidden.
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      // Registration/Creation:
+      // Must be authenticated and doc ID must match auth UID.
+      // Crucial: User is strictly forbidden from self-assigning role: 'admin', non-active status, or arbitrary credits.
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && (!('role' in request.resource.data) || request.resource.data.role == 'user')
+        && (!('status' in request.resource.data) || request.resource.data.status == 'active')
+        && (!('credits' in request.resource.data) || request.resource.data.credits == 100);
+
+      // Updates:
+      // User can update their personal state (history, favorites, factReadStats, displayName, etc.).
+      // Crucial: Identity and RBAC fields ('role', 'status', 'credits') are strictly immutable from client SDK!
+      // Any attempt to modify, add, or alter 'role', 'status', or 'credits' results in instant PERMISSION_DENIED.
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'status', 'credits']);
+
+      // Deletion: Direct client deletion is forbidden to prevent data loss and orphaned state
+      allow delete: if false;
+    }
+
+    // 2. Custom facts: Publicly readable by all users, writeable exclusively by server-side Firebase Admin SDK
     match /custom_facts/{factId} {
       allow read: if true;
-      allow write: if true; // or require auth if needed, but since server uses client SDK without auth...
+      allow write: if false;
     }
-    match /settings/{settingId} {
+
+    // 3. Settings (announcement, deleted_facts): Publicly readable, writeable exclusively by server-side Firebase Admin SDK
+    match /settings/{docId} {
       allow read: if true;
-      allow write: if true; // allow server to update announcement
+      allow write: if false;
     }
+
+    // 4. Category cache: Publicly readable, writeable exclusively by server-side Firebase Admin SDK
+    match /category_cache/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 5. Global catch-all default deny
     match /{document=**} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
   }
 }

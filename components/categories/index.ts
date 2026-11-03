@@ -25,6 +25,9 @@ import { brainTeasersCategory } from './brain-teasers';
 import { mathematicsCategory } from './mathematics';
 import { unsolvedMysteriesCategory } from './unsolved-mysteries';
 
+import { greatPersonalitiesCategory } from './great-personalities';
+import { bookSummariesCategory } from './book-summaries';
+
 export const CATEGORY_DATA: Category[] = [
   // Group 1: World & Knowledge
   generalKnowledgeCategory,
