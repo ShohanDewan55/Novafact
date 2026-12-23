@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const smartLivingCategory: Category = {
   id: 'smart-living',
   en: 'Smart Living',
-  bn: 'স্মার্ট জীবন',
+  bn: 'স্মার্ট লিভিং',
   ru: 'Умный образ жизни',
   es: 'Vida Inteligente',
   zh: '智慧生活',

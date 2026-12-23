@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const unsolvedMysteriesCategory: Category = {
   id: 'unsolved-mysteries',
   en: 'Unsolved Mysteries',
-  bn: 'অমীমাংসিত রহস্য',
+  bn: 'আনসলভড মিস্ট্রিজ',
   ru: 'Неразгаданные тайны',
   es: 'Misterios sin Resolver',
   zh: '未解之谜',

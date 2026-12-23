@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const mathematicsCategory: Category = {
   id: 'mathematics',
   en: 'Mathematics',
-  bn: 'গণিত',
+  bn: 'ম্যাথমেটিক্স',
   ru: 'Математика',
   es: 'Matemáticas',
   zh: '数学',

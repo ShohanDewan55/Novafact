@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const humanMindBodyCategory: Category = {
   id: 'human-mind-body',
   en: 'Human Mind & Body',
-  bn: 'মানব মন ও শরীর',
+  bn: 'হিউম্যান মাইন্ড অ্যান্ড বডি',
   ru: 'Разум и тело человека',
   es: 'Mente y Cuerpo Humano',
   zh: '人类身心',

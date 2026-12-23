@@ -33,21 +33,21 @@ export const CANONICAL_BOOK_SECTIONS_EN = [
 ];
 
 export const CANONICAL_BOOK_SECTIONS_BN = [
-  'বই পরিচিতি (Book Introduction)',
-  'মূল বক্তব্য (Main Idea)',
-  'প্রধান ধারণা ও যুক্তি (Major Concepts and Arguments)',
-  'গুরুত্বপূর্ণ শিক্ষণীয় বিষয় (Important Lessons)',
-  'বাস্তব জীবনে প্রয়োগ (Brief Practical Application)',
-  'চূড়ান্ত উপলব্ধি (Final Takeaway)'
+  'বইয়ের পরিচিতি',
+  'মূল ভাবনা',
+  'প্রধান ধারণা ও যুক্তি',
+  'গুরুত্বপূর্ণ শিক্ষা',
+  'দৈনন্দিন জীবনের সংক্ষিপ্ত প্রয়োগ',
+  'চূড়ান্ত শিক্ষা'
 ];
 
 /**
- * Rule: Canonical 6-Section Structure Check
+ * Rule: Canonical 6-Section Structure Check (Genre-Aware, Zero Parentheses)
  */
 export const bookStructureRule: QualityRule = {
   id: 'book_structure_check',
   name: 'Canonical 6-Section Structure Check',
-  description: 'Verifies the presence and order of the 6 canonical book summary sections.',
+  description: 'Verifies the presence and order of the 6 canonical genre-appropriate book summary sections.',
   category: 'structure',
   severity: 'critical',
   check: (item: any): AuditIssue[] => {
@@ -75,7 +75,6 @@ export const bookStructureRule: QualityRule = {
         .filter((l) => l.trim().startsWith('## '))
         .map((l) => l.replace(/^##\s+/, '').trim());
 
-      // If text is short (< 150 words) and has no headings, it's an overview blurb, not a structured summary
       const wordCount = content.trim().split(/\s+/).length;
       if (wordCount < 180 && foundHeadings.length === 0) {
         issues.push({
@@ -92,26 +91,31 @@ export const bookStructureRule: QualityRule = {
         return;
       }
 
-      // Check required sections (either in English or Bengali format)
       const missingSections: string[] = [];
       const isEnglish = lang === 'en';
       const isBengali = lang === 'bn';
 
       if (isEnglish) {
-        CANONICAL_BOOK_SECTIONS_EN.forEach((expected) => {
-          const match = foundHeadings.some((h) =>
-            h.toLowerCase().includes(expected.toLowerCase().replace(/^(brief\s+|book\s+)/, ''))
-          );
-          if (!match) missingSections.push(expected);
+        const enKeywordGroups = [
+          ['introduction', 'about the book'],
+          ['main idea', 'central thesis', 'central question', 'core vision'],
+          ['major concepts', 'story and themes', 'poetic themes', 'scientific exploration', 'historical analysis', 'economic', 'philosophical teachings', 'strategic principles', 'narrative'],
+          ['important lessons', 'key insights'],
+          ['practical application', 'deep reflection', 'literary reflection'],
+          ['final takeaway', 'enduring legacy', 'lasting reflection']
+        ];
+        enKeywordGroups.forEach((group, i) => {
+          const match = foundHeadings.some((h) => group.some((kw) => h.toLowerCase().includes(kw)));
+          if (!match) missingSections.push(CANONICAL_BOOK_SECTIONS_EN[i]);
         });
       } else if (isBengali) {
         const bnKeywordGroups = [
-          ['পরিচিতি', 'Introduction'],
-          ['মূল ভাবনা', 'মূল বক্তব্য', 'Main Idea'],
-          ['প্রধান ধারণা', 'যুক্তি', 'Major Concepts'],
-          ['শিক্ষা', 'শিক্ষণীয়', 'Lessons'],
-          ['প্রয়োগ', 'Application'],
-          ['চূড়ান্ত', 'উপলব্ধি', 'Takeaway']
+          ['পরিচিতি', 'পটভূমি'],
+          ['মূল ভাবনা', 'মূল বক্তব্য', 'মূল প্রশ্ন', 'মূল দর্শন', 'মূল বিচার'],
+          ['প্রধান ধারণা', 'যুক্তি', 'কাহিনি', 'গল্পের প্রবাহ', 'কবিতার', 'বৈজ্ঞানিক', 'ঐতিহাসিক', 'অর্থনৈতিক', 'দার্শনিক', 'রণনীতি', 'মতবাদ', 'তত্ত্ব'],
+          ['গুরুত্বপূর্ণ শিক্ষা', 'মূল উপলব্ধি', 'কী শেখা যায়'],
+          ['প্রয়োগ', 'গভীর উপলব্ধি ও প্রতিফলন', 'জীবনবোধ ও প্রতিফলন'],
+          ['চূড়ান্ত', 'চিরন্তন আবেদন']
         ];
         bnKeywordGroups.forEach((group, i) => {
           const match = foundHeadings.some((h) => group.some((kw) => h.includes(kw)));
@@ -129,7 +133,7 @@ export const bookStructureRule: QualityRule = {
           field: `text.${lang}`,
           language: lang,
           canAutoFix: false,
-          suggestedFix: 'Include all 6 canonical sections with accurate content.'
+          suggestedFix: 'Include all 6 genre-appropriate canonical sections.'
         });
       }
     };
@@ -283,3 +287,80 @@ export const bookMetadataAndPurchaseRule: QualityRule = {
     return { modifiedItem, changes };
   }
 };
+
+/**
+ * Rule: Editorial Readability & Psychological Flow Check (BOOK_SUMMARY_STYLE_GUIDE.md)
+ * - No unnecessary bracketed English/Latin terms in Bengali text
+ * - No excessive mid-paragraph bolding (**...**)
+ * - No mechanical chapter/part/numbered ### headings
+ */
+export const bookEditorialReadabilityRule: QualityRule = {
+  id: 'book_editorial_readability_check',
+  name: 'Editorial Readability & Psychological Flow',
+  description: 'Enforces clean prose without bracketed foreign words, mid-paragraph bold clutter, or mechanical chapter headings.',
+  category: 'structure',
+  severity: 'warning',
+  check: (item: any): AuditIssue[] => {
+    const issues: AuditIssue[] = [];
+    const bn = item?.text?.bn;
+    if (!bn || typeof bn !== 'string') return issues;
+
+    const brackets = bn.match(/\([^()\n]*[A-Za-z][^()\n]*\)/g) || [];
+    if (brackets.length > 0) {
+      issues.push({
+        id: 'book_bn_parenthetical_foreign',
+        ruleId: 'book_editorial_readability_check',
+        category: 'structure',
+        severity: 'warning',
+        message: `Found ${brackets.length} bracketed foreign/English phrase(s) in Bengali summary (e.g., ${brackets.slice(0, 3).join(', ')}).`,
+        field: 'text.bn',
+        language: 'bn',
+        canAutoFix: false,
+        suggestedFix: 'Remove bracketed foreign terms and express cleanly in natural Bengali.'
+      });
+    }
+
+    const lines = bn.split('\n');
+    const midParaBolds = lines
+      .filter((l) => !l.trim().startsWith('#'))
+      .reduce((acc, l) => {
+        const cleaned = l.replace(/^\s*[-*•\d.]+\s*\*\*[^*]+\*\*[:：]?/, '');
+        return acc + (cleaned.match(/\*\*[^*\n]+\*\*/g) || []).length;
+      }, 0);
+
+    if (midParaBolds > 4) {
+      issues.push({
+        id: 'book_bn_mid_paragraph_bolds',
+        ruleId: 'book_editorial_readability_check',
+        category: 'structure',
+        severity: 'warning',
+        message: `Found ${midParaBolds} mid-paragraph bold segments in Bengali summary. Keep body prose unbolded for calm reading flow.`,
+        field: 'text.bn',
+        language: 'bn',
+        canAutoFix: false,
+        suggestedFix: 'Remove mid-sentence **bold** formatting; keep bold only on short bullet lead-in labels.'
+      });
+    }
+
+    const h3s = bn.match(/^###\s+.+$/gm) || [];
+    const mechH3 = h3s.filter((h) =>
+      /(অধ্যায়|অধ্যায়|পর্ব|খণ্ড|পত্র|প্রস্তাবনা|ভূমিকা|অংশ|স্তবক|গীত|১\.|২\.|৩\.|৪\.|৫\.|৬\.|৭\.|৮\.|৯\.|^\s*###\s+\d+\.|Chapter|Part)/i.test(h)
+    );
+    if (mechH3.length > 0) {
+      issues.push({
+        id: 'book_bn_mechanical_h3',
+        ruleId: 'book_editorial_readability_check',
+        category: 'structure',
+        severity: 'warning',
+        message: `Found ${mechH3.length} mechanical chapter/part/numbered H3 heading(s) in Bengali summary.`,
+        field: 'text.bn',
+        language: 'bn',
+        canAutoFix: false,
+        suggestedFix: 'Replace mechanical TOC-style H3 headings with engaging thematic titles.'
+      });
+    }
+
+    return issues;
+  }
+};
+

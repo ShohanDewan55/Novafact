@@ -21,6 +21,7 @@ interface UserData {
     history: HistoryData;
     favorites: Fact[];
     factReadStats?: FactReadStats;
+    readItemIds?: string[];
 }
 
 // A list of all valid language keys to ensure only expected data is processed.
@@ -360,6 +361,7 @@ class FirestoreService {
             if (fact.subtitle) payload.subtitle = fact.subtitle;
             if (fact.personalityDetail) payload.personalityDetail = fact.personalityDetail;
             if (fact.bookDetail) payload.bookDetail = fact.bookDetail;
+            if (fact.purchaseLink) payload.purchaseLink = fact.purchaseLink;
 
             const response = await fetch('/api/admin/custom-facts', {
                 method: 'POST',
@@ -464,7 +466,7 @@ class FirestoreService {
         return () => { if (unsubscribeFn) try { unsubscribeFn(); } catch (e) {} };
     }
 
-    async getUserData(uid: string): Promise<{ history: HistoryData, favorites: Fact[], factReadStats: FactReadStats } | null> {
+    async getUserData(uid: string): Promise<{ history: HistoryData, favorites: Fact[], factReadStats: FactReadStats, readItemIds?: string[] } | null> {
         const rehydrateHistory = (rawHist: HistoryData): HistoryData => {
             const hydrated: HistoryData = {};
             if (rawHist && typeof rawHist === 'object') {
@@ -496,6 +498,9 @@ class FirestoreService {
 
                     const rawHistory = data.history || {};
                     const rawFavorites = data.favorites || [];
+                    const readItemIds = Array.isArray(data.readItemIds)
+                        ? data.readItemIds.filter((id: unknown): id is string => typeof id === 'string')
+                        : undefined;
 
                     // If existing Firestore document has bloated history/favorites from before compaction, shrink it immediately
                     if (estimateJsonBytes(rawHistory) > 300000 || estimateJsonBytes(rawFavorites) > 200000) {
@@ -511,13 +516,17 @@ class FirestoreService {
                     const result = {
                         history: rehydrateHistory(rawHistory),
                         favorites: rehydrateFavorites(rawFavorites),
-                        factReadStats: stats
+                        factReadStats: stats,
+                        readItemIds,
                     };
                     // Sync compacted version to local storage so localStorage quota isn't exceeded either
                     try {
                         localStorage.setItem(`novafact_local_history_${uid}`, JSON.stringify(compactHistoryForFirestore(result.history)));
                         localStorage.setItem(`novafact_local_favorites_${uid}`, JSON.stringify(compactFavoritesForFirestore(result.favorites)));
                         localStorage.setItem(`novafact_local_stats_${uid}`, JSON.stringify(stats));
+                        if (readItemIds) {
+                            localStorage.setItem(`novafact_local_read_items_${uid}`, JSON.stringify(readItemIds));
+                        }
                     } catch (e) {
                         // ignore local storage save error
                     }
@@ -533,13 +542,15 @@ class FirestoreService {
             const localHist = localStorage.getItem(`novafact_local_history_${uid}`);
             const localFavs = localStorage.getItem(`novafact_local_favorites_${uid}`);
             const localStats = localStorage.getItem(`novafact_local_stats_${uid}`);
-            if (localHist || localFavs || localStats) {
+            const localReadItems = localStorage.getItem(`novafact_local_read_items_${uid}`);
+            if (localHist || localFavs || localStats || localReadItems) {
                 const parsedStats: FactReadStats = localStats ? JSON.parse(localStats) : { total: 0, dailyLog: {} };
                 userStatsCache.set(uid, parsedStats);
                 return {
                     history: localHist ? rehydrateHistory(JSON.parse(localHist)) : {},
                     favorites: localFavs ? rehydrateFavorites(JSON.parse(localFavs)) : [],
-                    factReadStats: parsedStats
+                    factReadStats: parsedStats,
+                    readItemIds: localReadItems ? JSON.parse(localReadItems) : undefined,
                 };
             }
         } catch (e) {
@@ -705,6 +716,24 @@ class FirestoreService {
             await setDoc(docRef, { favorites: compactedFavorites }, { mergeFields: ['favorites'] });
         } catch (error) {
             logFirestoreError("updating favorites", error);
+        }
+    }
+
+    async updateUserReadItems(uid: string, readItemIds: string[]): Promise<void> {
+        const cleanIds = Array.from(new Set(readItemIds.filter((id): id is string => typeof id === 'string')));
+        try {
+            localStorage.setItem(`novafact_local_read_items_${uid}`, JSON.stringify(cleanIds));
+        } catch (e) {
+            // ignore local storage error
+        }
+
+        if (isQuotaExceeded) return;
+
+        try {
+            const docRef = doc(db, 'users', uid);
+            await setDoc(docRef, { readItemIds: cleanIds }, { mergeFields: ['readItemIds'] });
+        } catch (error) {
+            logFirestoreError("updating readItemIds", error);
         }
     }
 

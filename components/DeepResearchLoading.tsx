@@ -62,6 +62,46 @@ const RESEARCH_STEPS: Record<string, string[]> = {
     'جارٍ ترتيب التسلسل الزمني ومختلف وجهات النظر...',
     'جارٍ تجهيز تقرير البحث النهائي...',
   ],
+  fr: [
+    'Recherche et vérification des sources fiables...',
+    'Recoupement des preuves et des faits clés...',
+    'Collecte du contexte historique et de l\'arrière-plan...',
+    'Synthèse de l\'analyse approfondie et des conclusions...',
+    'Structuration de la chronologie et des perspectives...',
+    'Finalisation du rapport de recherche approfondie...',
+  ],
+  pt: [
+    'Pesquisando e verificando fontes confiáveis...',
+    'Cruzando evidências e fatos principais...',
+    'Reunindo contexto histórico e antecedentes...',
+    'Sintetizando análise detalhada e descobertas...',
+    'Estruturando cronologia e diferentes perspectivas...',
+    'Finalizando o relatório de pesquisa aprofundada...',
+  ],
+  de: [
+    'Zuverlässige Quellen werden gesucht und geprüft...',
+    'Fakten und Belege werden abgeglichen...',
+    'Historischer Hintergrund und Kontext werden gesammelt...',
+    'Tiefgehende Analyse und Kernergebnisse werden erstellt...',
+    'Zeitstrahl und Perspektiven werden strukturiert...',
+    'Abschließender Forschungsbericht wird vorbereitet...',
+  ],
+  ja: [
+    '信頼できる情報源を検索・検証しています...',
+    '事実関係と根拠を照合しています...',
+    '歴史的背景と関連コンテキストを収集しています...',
+    '詳細な分析と重要な知見をまとめています...',
+    '時系列タイムラインと多様な視点を整理しています...',
+    '最終的な詳細調査レポートを作成しています...',
+  ],
+  ko: [
+    '신뢰할 수 있는 출처를 검색 및 검증하는 중...',
+    '핵심 근거와 사실을 교차 확인하는 중...',
+    '역사적 배경과 맥락을 수집하는 중...',
+    '심층 분석과 주요 결과를 종합하는 중...',
+    '연대기 타임라인과 다양한 관점을 정리하는 중...',
+    '최종 심층 연구 보고서를 마무리하는 중...',
+  ],
 };
 
 export const DeepResearchLoading: React.FC<DeepResearchLoadingProps> = ({ language }) => {

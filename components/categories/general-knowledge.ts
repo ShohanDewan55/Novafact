@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const generalKnowledgeCategory: Category = {
   id: 'general-knowledge',
   en: 'General Knowledge',
-  bn: 'সাধারণ জ্ঞান',
+  bn: 'জেনারেল নলেজ',
   ru: 'Общие знания',
   es: 'Conocimiento General',
   zh: '常识',

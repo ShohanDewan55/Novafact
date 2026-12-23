@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const technologyCategory: Category = {
   id: 'technology',
   en: 'Technology',
-  bn: 'প্রযুক্তি',
+  bn: 'টেকনোলজি',
   ru: 'Технологии',
   es: 'Tecnología',
   zh: '技术',

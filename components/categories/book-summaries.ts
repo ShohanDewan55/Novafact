@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const bookSummariesCategory: Category = {
   id: 'book-summaries',
   en: 'Book Summaries',
-  bn: 'বইয়ের সারসংক্ষেপ',
+  bn: 'বুক সামারি',
   ru: 'Краткое содержание книг',
   es: 'Resúmenes de Libros',
   zh: '书籍精要',

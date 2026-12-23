@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const plantsCategory: Category = {
   id: 'plants',
   en: 'Plants',
-  bn: 'উদ্ভিদ',
+  bn: 'প্ল্যান্টস',
   ru: 'Растения',
   es: 'Plantas',
   zh: '植物',

@@ -1,10 +1,11 @@
-import React, { useState, useEffect, useContext, useMemo } from 'react';
+import React, { useState, useContext, useMemo } from 'react';
 import type { Fact, Language, Source } from '../types';
 import { AppContext } from '../context/AppContext';
 import { UI_TEXT } from './constants';
 import DeepResearchLoading from './DeepResearchLoading';
 import MarkdownRenderer from './MarkdownRenderer';
 import { cleanDisplayText } from '../services/formatUtils';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 
 interface ResearchModalProps {
   fact: Fact | null;
@@ -20,16 +21,9 @@ const ResearchModal: React.FC<ResearchModalProps> = ({ fact, onClose }) => {
   const [activeTab, setActiveTab] = useState<TabType>('all');
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const handleEsc = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [onClose]);
+  useModalBehavior(Boolean(fact), onClose);
 
-  if (!fact) return null;
-  const state = researchData[fact.id];
+  const state = fact ? researchData[fact.id] : undefined;
   const structured = state?.structured;
 
   // Extract displayable fact text
@@ -57,6 +51,8 @@ const ResearchModal: React.FC<ResearchModalProps> = ({ fact, onClose }) => {
     const list = [...(structured?.sources || state?.sources || [])];
     return list.filter((s, idx, arr) => idx === arr.findIndex(item => item.uri === s.uri));
   }, [structured?.sources, state?.sources]);
+
+  if (!fact) return null;
 
   const hasTimeline = Boolean(structured?.timeline && structured.timeline.length > 0);
   const hasViewpoints = Boolean(structured?.viewpoints && structured.viewpoints.length > 0);
@@ -93,7 +89,7 @@ const ResearchModal: React.FC<ResearchModalProps> = ({ fact, onClose }) => {
     }
   };
 
-  const topicTitle = cleanDisplayText(structured?.topic || factTitle || (language === 'bn' ? 'গবেষণা ফলাফল' : 'Deep Research Report'));
+  const topicTitle = cleanDisplayText(structured?.topic || factTitle || TEXT.researchResultTitle);
 
   return (
     <div
@@ -317,7 +313,7 @@ const ResearchModal: React.FC<ResearchModalProps> = ({ fact, onClose }) => {
                 <div className="p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-800 shadow-xs">
                   <div className="flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <span>💡</span>
-                    <span>{language === 'bn' ? 'সারসংক্ষেপ' : 'Executive Overview'}</span>
+                    <span>{TEXT.executiveOverview}</span>
                   </div>
                   <p className="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
                     {cleanDisplayText(structured.summary)}
@@ -383,10 +379,10 @@ const ResearchModal: React.FC<ResearchModalProps> = ({ fact, onClose }) => {
                     <span className="text-purple-500">⏱️</span>
                     <span>{TEXT.timeline}</span>
                   </h3>
-                  <div className="relative pl-6 sm:pl-7 border-l-2 border-blue-500/30 dark:border-blue-400/30 space-y-5 my-2">
+                  <div className="relative ps-6 sm:ps-7 border-s-2 border-blue-500/30 dark:border-blue-400/30 space-y-5 my-2">
                     {structured.timeline?.map((item, idx) => (
                       <div key={idx} className="relative group">
-                        <div className="absolute -left-[31px] sm:-left-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-blue-600 dark:bg-blue-400 border-2 border-white dark:border-slate-900 shadow-xs group-hover:scale-125 transition-transform" />
+                        <div className="absolute -start-[31px] sm:-start-[35px] top-1.5 w-3.5 h-3.5 rounded-full bg-blue-600 dark:bg-blue-400 border-2 border-white dark:border-slate-900 shadow-xs group-hover:scale-125 transition-transform" />
                         <div className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
                           {cleanDisplayText(item.period)}
                         </div>

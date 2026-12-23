@@ -1,4 +1,7 @@
 import type { Subject, SubjectTopic, Creature, CreatureOptimalView } from '../types';
+import { PHYSICS_TOPICS, PHYSICS_LEVELS } from './physicsCurriculumData';
+
+export { PHYSICS_LEVELS };
 
 /**
  * Learn Section Data: Subjects, Topics, and Creatures
@@ -9,172 +12,166 @@ export const SUBJECTS: Subject[] = [
   {
     id: 'physics',
     title: {
-      bn: 'পদার্থবিজ্ঞান',
+      bn: 'ফিজিক্স',
       en: 'Physics',
+      ru: 'Физика',
+      es: 'Física',
+      zh: '物理学',
+      hi: 'भौतिकी',
+      ar: 'الفيزياء',
+      fr: 'Physique',
+      pt: 'Física',
+      de: 'Physik',
+      ja: '物理学',
+      ko: '물리학',
     },
     icon: '⚛️',
     description: {
       bn: 'আমাদের চারপাশের জগৎ কীভাবে কাজ করে — বল, গতি, আলো, শব্দ, তাপ — এই সবকিছুর রহস্য জানার বিজ্ঞান।',
       en: 'The science of how our universe works — uncovering the mysteries of force, motion, light, sound, and energy.',
+      ru: 'Наука о том, как устроена наша Вселенная — раскрытие тайн силы, движения, света, звука и энергии.',
+      es: 'La ciencia de cómo funciona nuestro universo: descubriendo los misterios de la fuerza, el movimiento, la luz, el sonido y la energía.',
+      zh: '探索宇宙如何运作的科学——揭开力、运动、光、声音和能量的奥秘。',
+      hi: 'हमारा ब्रह्मांड कैसे काम करता है इसका विज्ञान — बल, गति, प्रकाश, ध्वनि और ऊर्जा के रहस्यों को उजागर करना।',
+      ar: 'علم كيف يعمل كوننا — كشف أسرار القوة والحركة والضوء والصوت والطاقة.',
+      fr: 'La science du fonctionnement de notre univers — percer les mystères de la force, du mouvement, de la lumière, du son et de l’énergie.',
+      pt: 'A ciência de como nosso universo funciona — desvendando os mistérios da força, movimento, luz, som e energia.',
+      de: 'Die Wissenschaft davon, wie unser Universum funktioniert — die Geheimnisse von Kraft, Bewegung, Licht, Schall und Energie entschlüsseln.',
+      ja: '私たちの宇宙がどのように機能するかを解明する科学 — 力、運動、光、音、エネルギーの謎を解き明かします。',
+      ko: '우주가 어떻게 작동하는지 밝히는 과학 — 힘, 운동, 빛, 소리, 에너지의 신비를 탐구합니다.',
     },
   },
   {
     id: 'chemistry',
     title: {
-      bn: 'রসায়ন',
+      bn: 'কেমিস্ট্রি',
       en: 'Chemistry',
+      ru: 'Химия',
+      es: 'Química',
+      zh: '化学',
+      hi: 'रसायन विज्ञान',
+      ar: 'الكيمياء',
+      fr: 'Chimie',
+      pt: 'Química',
+      de: 'Chemie',
+      ja: '化学',
+      ko: '화학',
     },
     icon: '🧪',
     description: {
       bn: 'পদার্থের গঠন, উপাদান এবং রূপান্তরের বিজ্ঞান। অনু-পরমাণু মিলে কীভাবে আমাদের চেনা পৃথিবী তৈরি হলো, তা জানার সহজ পাঠ।',
       en: 'The study of matter, substances, and transformations. Discover how atoms and molecules combine to build everything around us.',
+      ru: 'Изучение материи, веществ и их превращений. Узнайте, как атомы и молекулы соединяются, создавая всё вокруг нас.',
+      es: 'El estudio de la materia, las sustancias y sus transformaciones. Descubre cómo los átomos y moléculas forman todo lo que nos rodea.',
+      zh: '研究物质、成分及其转化的科学。探索原子和分子如何结合并构建我们周围的一切。',
+      hi: 'पदार्थ, तत्वों और उनके रूपांतरण का विज्ञान। जानें कि परमाणु और अणु मिलकर हमारे चारों ओर की दुनिया का निर्माण कैसे करते हैं।',
+      ar: 'دراسة المادة والعناصر وتحولاتها. اكتشف كيف تتحد الذرات والجزيئات لبناء كل شيء حولنا.',
+      fr: 'L’étude de la matière, des substances et de leurs transformations. Découvrez comment les atomes et les molécules s’assemblent.',
+      pt: 'O estudo da matéria, substâncias e transformações. Descubra como átomos e moléculas se combinam para formar tudo ao nosso redor.',
+      de: 'Die Lehre von Materie, Stoffen und Umwandlungen. Entdecken Sie, wie Atome und Moleküle alles um uns herum aufbauen.',
+      ja: '物質、成分、そしてその変化を研究する科学。原子や分子がどのように結びついて世界を作っているのかを学びます。',
+      ko: '물질, 성분 및 변환에 대한 과학. 원자와 분자가 결합하여 우리 주변의 모든 것을 만드는 과정을 알아봅니다.',
     },
   },
   {
     id: 'biology',
     title: {
-      bn: 'জীববিজ্ঞান',
+      bn: 'বায়োলজি',
       en: 'Biology',
+      ru: 'Биология',
+      es: 'Biología',
+      zh: '生物学',
+      hi: 'जीव विज्ञान',
+      ar: 'علم الأحياء',
+      fr: 'Biologie',
+      pt: 'Biologia',
+      de: 'Biologie',
+      ja: '生物学',
+      ko: '생물학',
     },
     icon: '🧬',
     description: {
       bn: 'জীবজগতের জীবনপ্রবাহের বিজ্ঞান। ক্ষুদ্র কোষ থেকে বিশাল তিমি আর মানবদেহের বিস্ময়কর কার্যক্রম জানার চমৎকার ক্ষেত্র।',
       en: 'The science of living organisms and life. Explore how cells, plants, animals, and the human body breathe, grow, and thrive.',
+      ru: 'Наука о живых организмах и жизни. Исследуйте, как клетки, растения, животные и тело человека дышат, растут и развиваются.',
+      es: 'La ciencia de los seres vivos y la vida. Explora cómo las células, plantas, animales y el cuerpo humano crecen y prosperan.',
+      zh: '研究生命与生物体的科学。探索细胞、植物、动物和人体如何呼吸、生长与繁衍。',
+      hi: 'जीवित जीवों और जीवन का विज्ञान। जानें कि कोशिकाएं, पौधे, जानवर और मानव शरीर कैसे सांस लेते हैं, बढ़ते हैं और फलते-फूलते हैं।',
+      ar: 'علم الكائنات الحية والحياة. استكشف كيف تتنفس الخلايا والنباتات والحيوانات وجسم الإنسان وتنمو وتزدهر.',
+      fr: 'La science des organismes vivants et de la vie. Explorez comment les cellules, les plantes, les animaux et le corps humain évoluent.',
+      pt: 'A ciência dos organismos vivos e da vida. Explore como células, plantas, animais e o corpo humano respiram, crescem e prosperam.',
+      de: 'Die Wissenschaft der lebenden Organismen. Erforschen Sie, wie Zellen, Pflanzen, Tiere und der menschliche Körper wachsen und gedeihen.',
+      ja: '生命と生物の科学。細胞、植物、動物、そして人体がどのように呼吸し、成長し、生きているのかを探求します。',
+      ko: '생명체와 생명의 과학. 세포, 식물, 동물, 인체가 어떻게 호흡하고 성장하며 살아가는지 탐구합니다.',
     },
   },
   {
     id: 'space',
     title: {
-      bn: 'মহাকাশবিজ্ঞান',
+      bn: 'স্পেস অ্যান্ড অ্যাস্ট্রোনমি',
       en: 'Space & Astronomy',
+      ru: 'Космос и астрономия',
+      es: 'Espacio y Astronomía',
+      zh: '太空与天文学',
+      hi: 'अंतरिक्ष और खगोल विज्ञान',
+      ar: 'الفضاء وعلم الفلك',
+      fr: 'Espace et Astronomie',
+      pt: 'Espaço e Astronomia',
+      de: 'Weltraum & Astronomie',
+      ja: '宇宙と天文学',
+      ko: '우주 및 천문학',
     },
     icon: '🚀',
     description: {
-      bn: 'পৃথিবীর বায়ুমণ্ডলের বাইরের অপার মহাবিশ্বের সন্ধান। গ্রহ, নক্ষত্র, ব্ল্যাকহোল আর ছায়াপথের রোমাঞ্চকর সব রহস্য।',
+      bn: 'পৃথিবীর বায়ুমণ্ডলের বাইরের অপার মহাবিশ্বের সন্ধান। গ্রহ, নক্ষত্র, ব্ল্যাক হোল আর ছায়াপথের রোমাঞ্চকর সব রহস্য।',
       en: "Journey beyond Earth's atmosphere to uncover the wonders of planets, distant stars, black holes, and vast galaxies.",
+      ru: 'Путешествие за пределы атмосферы Земли к чудесам планет, далёких звёзд, чёрных дыр и необъятных галактик.',
+      es: 'Viaja más allá de la atmósfera terrestre para descubrir las maravillas de los planetas, estrellas lejanas, agujeros negros y galaxias.',
+      zh: '超越地球大气层的探索之旅，揭开行星、遥远恒星、黑洞和浩瀚星系的奇妙奥秘。',
+      hi: 'पृथ्वी के वायुमंडल से परे ग्रहों, दूर के तारों, ब्लैक होल और विशाल आकाशगंगाओं के रहस्यों की रोमांचक खोज।',
+      ar: 'رحلة خارج الغلاف الجوي للأرض لاكتشاف عجائب الكواكب والنجوم البعيدة والثقوب السوداء والمجرات الشاسعة.',
+      fr: 'Voyagez au-delà de l’atmosphère terrestre pour découvrir les merveilles des planètes, des étoiles lointaines, des trous noirs et des galaxies.',
+      pt: 'Viaje além da atmosfera da Terra para descobrir as maravilhas dos planetas, estrelas distantes, buracos negros e vastas galáxias.',
+      de: 'Reisen Sie über die Erdatmosphäre hinaus, um die Wunder von Planeten, fernen Sternen, Schwarzen Löchern und Galaxien zu entdecken.',
+      ja: '地球の大気圏を越えて、惑星、遠い恒星、ブラックホール、そして広大な銀河の驚異を解き明かす旅。',
+      ko: '지구 대기권을 넘어 행성, 머나먼 별, 블랙홀, 광활한 은하계의 경이로움을 발견하는 여정.',
     },
   },
   {
     id: 'computer-science',
     title: {
-      bn: 'কম্পিউটার বিজ্ঞান',
+      bn: 'কম্পিউটার সায়েন্স',
       en: 'Computer Science',
+      ru: 'Информатика',
+      es: 'Ciencias de la Computación',
+      zh: '计算机科学',
+      hi: 'कंप्यूटर विज्ञान',
+      ar: 'علوم الحاسوب',
+      fr: 'Informatique',
+      pt: 'Ciência da Computação',
+      de: 'Informatik',
+      ja: 'コンピュータ科学',
+      ko: '컴퓨터 과학',
     },
     icon: '💻',
     description: {
       bn: 'তথ্যপ্রযুক্তি, কোডিং এবং আধুনিক ডিজিটাল দুনিয়ার চালিকাশক্তি। অ্যালগরিদম কীভাবে কাজ করে আর কম্পিউটার কীভাবে চিন্তা করে তা জানার বিজ্ঞান।',
       en: 'The driving force behind modern digital life. Understand how algorithms work, how code is written, and how computers think.',
+      ru: 'Движущая сила современного цифрового мира. Узнайте, как работают алгоритмы, пишется код и мыслят компьютеры.',
+      es: 'La fuerza impulsora detrás de la vida digital moderna. Comprende cómo funcionan los algoritmos, el código y las computadoras.',
+      zh: '现代数字生活的核心驱动力。了解算法如何运作、代码如何编写以及计算机如何思考。',
+      hi: 'आधुनिक डिजिटल दुनिया की प्रेरक शक्ति। समझें कि एल्गोरिदम कैसे काम करते हैं, कोडिंग कैसे होती है और कंप्यूटर कैसे सोचते हैं।',
+      ar: 'القوة الدافعة وراء الحياة الرقمية الحديثة. افهم كيف تعمل الخوارزميات وكيف تُكتب البرمجيات وكيف تفكر الحواسيب.',
+      fr: 'Le moteur de la vie numérique moderne. Comprenez comment fonctionnent les algorithmes, le code et la pensée informatique.',
+      pt: 'A força motriz por trás da vida digital moderna. Entenda como os algoritmos funcionam, como o código é escrito e como os computadores pensam.',
+      de: 'Die treibende Kraft hinter der modernen digitalen Welt. Verstehen Sie, wie Algorithmen funktionieren und Computer denken.',
+      ja: '現代のデジタル社会を支える原動力。アルゴリズムの仕組み、コードの書き方、コンピュータの思考法を理解します。',
+      ko: '현대 디지털 세상을 이끄는 원동력. 알고리즘의 작동 원리, 코딩 방식, 컴퓨터의 사고 과정을 이해합니다.',
     },
   },
 ];
 
-export const SUBJECT_TOPICS: SubjectTopic[] = [
-  {
-    id: 'physics-what-is-physics',
-    subjectId: 'physics',
-    order: 1,
-    title: {
-      bn: 'পদার্থবিজ্ঞান কী?',
-      en: 'What is Physics?',
-    },
-    content: {
-      bn: `Physics হলো বিজ্ঞানের সেই শাখা যেখানে আমরা জানতে চাই এই বিশ্বজগৎ কীভাবে কাজ করে। পাথর ছুঁড়লে মাটিতে পড়ে কেন? আলো কীভাবে আমাদের চোখে পৌঁছায়? শব্দ কীভাবে বাতাসের মধ্য দিয়ে চলে? — এই ধরনের প্রতিদিনের অসংখ্য প্রশ্নের উত্তর খোঁজে Physics। সহজ কথায়, Physics হলো প্রকৃতির নিয়মকানুন জানার বিজ্ঞান।
-
-চারপাশের সবকিছুই কোনো না কোনো নিয়মে বাঁধা। সকালে সূর্য ওঠে, পানি উপর থেকে নিচে গড়ায়, ফ্যান ঘুরলে বাতাস পাই — এগুলোর কোনোটিই কাকতালীয় নয়। প্রতিটি ঘটনার পেছনে রয়েছে নিখুঁত কার্যকারণ। পদার্থবিজ্ঞানী বা বিজ্ঞানীরা সেই কারণগুলো খুঁজে বের করতে পরীক্ষা-নিরীক্ষা করেন।
-
-পদার্থবিজ্ঞানের সবচেয়ে সুন্দর দিক হলো এটি কোনো জটিল মুখস্থ বিদ্যা নয়। আপনি যখন হাঁটছেন, সাইকেল চালাচ্ছেন, কিংবা চায়ের কাপে চামচ নাড়ছেন — আপনি আসলে পদার্থবিজ্ঞানের নিয়মই ব্যবহার করছেন। আপনার চারপাশের প্রতিদিনের অভিজ্ঞতাকে একটু গভীরভাবে উপলব্ধি করাই হলো Physics।`,
-      en: `Physics is the branch of science dedicated to discovering how our universe actually works. Why does a stone fall back to the ground when thrown? How does light reach our eyes? How does sound travel through the air? Physics searches for answers to these everyday wonders. In simple words, physics is the science of uncovering nature’s fundamental rules.
-
-Everything around us follows clear principles. The sun rises each morning, water always flows downhill, and spinning fan blades produce cool breezes — none of this happens by chance. Behind every ordinary phenomenon lies an elegant cause and effect waiting to be understood.
-
-The greatest beauty of physics is that it isn’t about rote memorization or dry formulas. When you walk down the street, ride a bicycle, or stir sugar into your morning tea, you are putting the laws of physics into action. Physics is simply the joy of seeing the world around you with deeper curiosity.`,
-    },
-  },
-  {
-    id: 'physics-what-is-motion',
-    subjectId: 'physics',
-    order: 2,
-    title: {
-      bn: 'গতি কী?',
-      en: 'What is Motion?',
-    },
-    content: {
-      bn: `সহজ কথায়, কোনো বস্তু সময়ের সাথে সাথে তার অবস্থান পরিবর্তন করলে তাকে গতি বা Motion বলে। আপনি এক জায়গা থেকে অন্য জায়গায় হেঁটে গেলেন, রাস্তা দিয়ে গাড়ি ছুটে চলল, কিংবা গাছের পাতা বাতাসে দুলল — এ সবই গতির উদাহরণ। আমরা যা কিছু নড়াচড়া করতে দেখি, তার মধ্যেই গতি রয়েছে।
-
-তবে মজার ব্যাপার হলো, কোনো কিছু গতিশীল নাকি স্থির — তা নির্ভর করে আপনি কোথা থেকে দেখছেন তার উপর। ধরুন আপনি চলন্ত ট্রেনে বসে আছেন। ট্রেনের ভেতরের সহযাত্রীর চোখে আপনি একদম স্থির বসে আছেন। কিন্তু ট্রেনের বাইরে স্টেশনে দাঁড়িয়ে থাকা একজন মানুষের চোখে আপনি ট্রেনের সাথে প্রচণ্ড গতিতে ছুটে যাচ্ছেন! এই ধারণাকে বলা হয় আপেক্ষিক গতি।
-
-মহাবিশ্বে কোনো কিছুই পুরোপুরি স্থির নয়। আপনি এখন শান্ত হয়ে বসে এই লেখাটি পড়ছেন, অথচ পৃথিবী নিজেই কিন্তু প্রচণ্ড গতিতে নিজের অক্ষে ঘুরছে এবং সূর্যের চারপাশে দৌড়াচ্ছে! তাই গতি হলো প্রকৃতির সবচেয়ে সার্বজনীন ও অবিচ্ছেদ্য এক সত্য।`,
-      en: `In simple terms, motion happens whenever an object changes its position over time. When you walk from one room to another, when cars glide down the highway, or when leaves sway in the wind — all of these are everyday examples of motion. Anything that moves possesses motion.
-
-A fascinating thing about motion is that whether something is moving depends entirely on your point of view. Imagine sitting inside a moving train. To the person sitting right beside you, you look completely still. But to someone standing on the platform outside, you and the train are zooming past at remarkable speed! This concept is known as relative motion.
-
-In fact, nothing in the universe is truly standing still. Even as you sit quietly reading these words, our Earth is spinning on its axis and racing around the sun at tremendous speed! Motion is one of nature’s most universal and inescapable realities.`,
-    },
-  },
-  {
-    id: 'physics-what-is-force',
-    subjectId: 'physics',
-    order: 3,
-    title: {
-      bn: 'বল কী?',
-      en: 'What is Force?',
-    },
-    content: {
-      bn: `সহজ কথায়, কোনো কিছুকে ধাক্কা দেওয়া (Push) কিংবা টেনে ধরা (Pull)-কেই বলে বল বা Force। দরজার হাতল টেনে আপনি দরজা খোলেন, কিংবা ফুটবলকে লাথি দিয়ে বল এগিয়ে দেন — এই প্রতিটি কাজেই আপনি বল প্রয়োগ করছেন। বল ছাড়া কোনো স্থির জিনিসকে নড়ানো যায় না, আবার কোনো চলন্ত জিনিসকে থামানোও যায় না।
-
-বল চোখে দেখা যায় না, কিন্তু বলের প্রভাব আমরা প্রতি মুহূর্তে অনুভব করতে পারি। বল কোনো বস্তুর গতি বাড়িয়ে দিতে পারে, গতি কমিয়ে শূন্যে নামিয়ে আনতে পারে, কিংবা তার গতির দিক বদলে দিতে পারে। এমনকি কোনো বস্তুর আকারও বদলে দিতে পারে — যেমন রাবারের বল হাত দিয়ে চেপে চ্যাপ্টা করা।
-
-প্রকৃতিতে নানা ধরনের বল কাজ করে। যেমন পৃথিবীর অভিকর্ষ বল সবকিছুকে নিচের দিকে টানে, মেঝে ও জুতোর মাঝের ঘর্ষণ বল আমাদের পিছলে না পড়ে নিরাপদে হাঁটতে সাহায্য করে, আর চুম্বকের আকর্ষণ বল লোহাকে টেনে কাছে নিয়ে আসে। বলের কারণেই পুরো মহাবিশ্ব নিয়মের মধ্যে সুশৃঙ্খলভাবে চলছে।`,
-      en: `In everyday terms, a force is simply a push or a pull applied to an object. When you pull open a door or kick a soccer ball across a field, you are applying force. Without force, a still object cannot start moving, and a moving object cannot come to a stop.
-
-We cannot see force directly, but we experience its effects every single second. A force can speed things up, slow things down, change their direction, or even alter an object’s shape — like squeezing a soft rubber ball in your hand.
-
-Nature operates through several remarkable forces. Gravity pulls us gently toward Earth’s center, friction between your shoes and the floor prevents you from slipping, and magnetic forces snap metal clips together. Forces are the invisible hands that keep the cosmos organized and moving.`,
-    },
-  },
-  {
-    id: 'physics-what-is-energy',
-    subjectId: 'physics',
-    order: 4,
-    title: {
-      bn: 'শক্তি কী?',
-      en: 'What is Energy?',
-    },
-    content: {
-      bn: `শক্তি বা Energy হলো কোনো কাজ করার সামর্থ্য। যখন আপনি দৌড়ান, বই পড়েন, কিংবা সাইকেল চালান — আপনার শরীর শক্তি ব্যবহার করে। একইভাবে একটি গাড়ির চলার জন্য পেট্রোল বা ব্যাটারির শক্তি লাগে, আর একটি বাল্ব জ্বালানোর জন্য লাগে বিদ্যুৎ শক্তি। শক্তি ছাড়া মহাবিশ্বের কোনো কিছুই এক চুলও নড়তে পারে না।
-
-শক্তির সবচেয়ে জাদুকরী নিয়মটি হলো: শক্তি কখনো নতুন করে তৈরি করা যায় না, আবার একে কখনো পুরোপুরি ধ্বংসও করা যায় না! শক্তি কেবল এক রূপ থেকে অন্য রূপে রূপান্তরিত হয়। যেমন ফ্যানের সুইচ দিলে বিদ্যুৎ শক্তি বাতাস তৈরি করতে গতি শক্তিতে বদলে যায়; কাঠ পোড়ালে সঞ্চিত রাসায়নিক শক্তি তাপ আর আলো শক্তিতে রূপ নেয়।
-
-আমাদের পৃথিবীর প্রায় সব শক্তির মূল উৎস হলো সূর্য। সূর্য থেকে আসা আলোকশক্তি গ্রহণ করে গাছপালা খাদ্য তৈরি করে, সেই খাবার খেয়ে প্রাণীরা বেঁচে থাকে ও শক্তি পায়। শক্তি এভাবেই জীবনের এক রূপ থেকে অন্য রূপে নিরন্তর বয়ে চলেছে।`,
-      en: `Energy is the ability or capacity to do work. When you run, read, or ride a bicycle, your body consumes energy. In the exact same way, a car needs chemical or electrical energy from fuel or batteries to drive, and a lightbulb requires electrical energy to glow. Without energy, not a single process in the universe can take place.
-
-The most magical law of energy is that it can neither be created out of nothing nor completely destroyed! It simply transforms from one form into another. When you switch on a ceiling fan, electrical energy transforms into motion; when wood burns in a campfire, stored chemical energy transforms into heat and glowing light.
-
-Nearly all energy on Earth traces its origin back to the sun. Plants capture sunlight to grow food, which in turn nourishes animals and humans. Energy is a ceaseless, flowing river that powers every heartbeat and every galaxy.`,
-    },
-  },
-  {
-    id: 'physics-what-is-light',
-    subjectId: 'physics',
-    order: 5,
-    title: {
-      bn: 'আলো কী?',
-      en: 'What is Light?',
-    },
-    content: {
-      bn: `আলো হলো এমন এক ধরনের শক্তি যা আমাদের চোখকে দেখতে সাহায্য করে। অন্ধকার ঘরে চোখ খোলা থাকলেও আমরা কিছুই দেখতে পাই না, কারণ দেখার জন্য আলো অপরিহার্য। কোনো বস্তু থেকে আলো প্রতিফলিত হয়ে যখন আমাদের চোখের রেটিনায় এসে পড়ে, তখনই আমাদের মস্তিষ্ক সেই বস্তুটির ছবি দেখতে পায়।
-
-আলো মহাবিশ্বের সবচেয়ে দ্রুতগতির দূত! শূন্যস্থানে আলোর গতি প্রতি সেকেন্ডে প্রায় ৩ লাখ কিলোমিটার। এই অবিশ্বাস্য গতিতে আলো মাত্র ১ সেকেন্ডে পৃথিবীর চারপাশে সাতবারেরও বেশি ঘুরে আসতে পারে। সূর্য থেকে পৃথিবীর দূরত্ব প্রায় ১৫ কোটি কিলোমিটার, তবুও সূর্যের আলো আমাদের কাছে পৌঁছাতে সময় নেয় মাত্র সোয়া আট মিনিট।
-
-সূর্যের যে আলোকে আমরা সাদা দেখি, তার ভেতরে লুকিয়ে আছে রংধনুর সাতটি অপূর্ব রং — বেগুনি, নীল, আসমানি, সবুজ, হলুদ, কমলা ও লাল। প্রিজম কিংবা বৃষ্টির ফোঁটার ভেতর দিয়ে যাওয়ার সময় এই রংগুলো আলাদা হয়ে ছড়িয়ে পড়ে। আলো শুধু অন্ধকার দূর করে না, এটি আমাদের পৃথিবীকে রঙিন ও জীবন্ত করে তোলে।`,
-      en: `Light is a brilliant form of energy that makes sight possible. In a pitch-black room, your eyes are fully functional yet you see nothing, because vision requires light. When light bounces off an object and enters your eyes, your brain turns those signals into vivid pictures.
-
-Light is the ultimate speed champion of the cosmos! Traveling through empty space at roughly 300,000 kilometers per second, a ray of light could circle the entire Earth more than seven times in the blink of an eye. Even though the sun is 150 million kilometers away, its sunlight reaches your face in just about eight minutes.
-
-The sunlight that looks clear or white to us actually carries all seven colors of the rainbow — red, orange, yellow, green, blue, indigo, and violet. When light passes through raindrops or glass prisms, it splits apart into this magical spectrum. Light doesn't just banish darkness; it paints the world in glorious color.`,
-    },
-  },
-];
+export const SUBJECT_TOPICS: SubjectTopic[] = [...PHYSICS_TOPICS];
 
 export const CREATURES: Creature[] = [
   {
@@ -182,13 +179,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'সিংহ',
       en: 'Lion',
+      ru: 'Лев',
+      es: 'León',
+      zh: '狮子',
+      hi: 'शेर',
+      ar: 'أسد',
+      fr: 'Lion',
+      pt: 'Leão',
+      de: 'Löwe',
+      ja: 'ライオン',
+      ko: '사자',
     },
     scientificName: 'Panthera leo',
     icon: '🦁',
     animalType: 'quadruped',
     imageUrl: 'https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Carnivora',
-    categoryTag: { bn: 'স্তন্যপায়ী • প্রাইম শিকারী', en: 'Mammalia · Prime Predator' },
+    categoryTag: {
+      bn: 'স্তন্যপায়ী • প্রাইম শিকারী',
+      en: 'Mammalia · Prime Predator',
+      ru: 'Млекопитающие • Главный хищник',
+      es: 'Mamífero • Depredador principal',
+      zh: '哺乳动物 • 顶级掠食者',
+      hi: 'स्तनधारी • प्रमुख शिकारी',
+      ar: 'ثدييات • مفترس رئيسي',
+      fr: 'Mammifère • Prédateur majeur',
+      pt: 'Mamífero • Predador Principal',
+      de: 'Säugetier • Spitzenprädator',
+      ja: '哺乳類 • 頂点捕食者',
+      ko: '포유류 • 최상위 포식자',
+    },
     biodata: {
       lifespan: {
         bn: 'বুনো পরিবেশে ১০-১৪ বছর, চিড়িয়াখানায় প্রায় ২০ বছর পর্যন্ত',
@@ -203,7 +223,7 @@ export const CREATURES: Creature[] = [
         en: 'Carnivorous — primarily hunts zebras, antelopes, wildebeest, and buffalo',
       },
       socialLife: {
-        bn: "দলবদ্ধ প্রাণী; এরা 'প্রাইড' (Pride) নামক বড় সামাজিক দলে বসবাস করে",
+        bn: "দলবদ্ধ প্রাণী; এরা 'প্রাইড' নামক বড় সামাজিক দলে বসবাস করে",
         en: 'Highly social; lives in family groups known as prides',
       },
       specialTraits: {
@@ -235,13 +255,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'মানুষ',
       en: 'Human',
+      ru: 'Человек',
+      es: 'Ser humano',
+      zh: '人类',
+      hi: 'मनुष्य',
+      ar: 'إنسان',
+      fr: 'Être humain',
+      pt: 'Ser humano',
+      de: 'Mensch',
+      ja: '人間',
+      ko: '인간',
     },
     scientificName: 'Homo sapiens',
     icon: '👤',
     animalType: 'human',
     imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Primates',
-    categoryTag: { bn: 'হোমিনিডি • বুদ্ধিমান প্রজাতি', en: 'Hominidae · Sapient Species' },
+    categoryTag: {
+      bn: 'হোমিনিডি • বুদ্ধিমান প্রজাতি',
+      en: 'Hominidae · Sapient Species',
+      ru: 'Гоминиды • Разумный вид',
+      es: 'Homínidos • Especie sapiens',
+      zh: '人科 • 智慧物种',
+      hi: 'होमिनिडी • बुद्धिमान प्रजाति',
+      ar: 'القردة العليا • نوع عاقل',
+      fr: 'Hominidés • Espèce sapience',
+      pt: 'Hominídeos • Espécie Sapiens',
+      de: 'Hominiden • Vernunftbegabte Art',
+      ja: 'ヒト科 • 知的生命体',
+      ko: '인류 • 지성종',
+    },
     biodata: {
       lifespan: {
         bn: 'গড়ে ৭০-৭৫ বছর (উন্নত স্বাস্থ্যসেবায় ৮০ বছরেরও বেশি)',
@@ -252,7 +295,7 @@ export const CREATURES: Creature[] = [
         en: 'Adaptable across virtually all global habitats, ecosystems, and urban centers',
       },
       diet: {
-        bn: 'সর্বভুক (Omnivore) — শস্যদানা, শাকসবজি, ফলমূল, মাছ, মাংস ও দুগ্ধজাত খাদ্য',
+        bn: 'সর্বভুক — শস্যদানা, শাকসবজি, ফলমূল, মাছ, মাংস ও দুগ্ধজাত খাদ্য',
         en: 'Omnivorous — grains, vegetables, fruits, meat, fish, and dairy',
       },
       socialLife: {
@@ -288,13 +331,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'হাতি',
       en: 'Elephant',
+      ru: 'Слон',
+      es: 'Elefante',
+      zh: '大象',
+      hi: 'हाथी',
+      ar: 'فيل',
+      fr: 'Éléphant',
+      pt: 'Elefante',
+      de: 'Elefant',
+      ja: 'ゾウ',
+      ko: '코끼리',
     },
     scientificName: 'Loxodonta africana / Elephas maximus',
     icon: '🐘',
     animalType: 'quadruped',
     imageUrl: 'https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Proboscidea',
-    categoryTag: { bn: 'স্তন্যপায়ী • তৃণভোজী', en: 'Mammalia · Herbivore' },
+    categoryTag: {
+      bn: 'স্তন্যপায়ী • তৃণভোজী',
+      en: 'Mammalia · Herbivore',
+      ru: 'Млекопитающие • Травоядное',
+      es: 'Mamífero • Herbívoro',
+      zh: '哺乳动物 • 食草动物',
+      hi: 'स्तनधारी • शाकाहारी',
+      ar: 'ثدييات • عاشب',
+      fr: 'Mammifère • Herbivore',
+      pt: 'Mamífero • Herbívoro',
+      de: 'Säugetier • Pflanzenfresser',
+      ja: '哺乳類 • 草食動物',
+      ko: '포유류 • 초식동물',
+    },
     biodata: {
       lifespan: {
         bn: 'বুনো পরিবেশে ৬০ থেকে ৭০ বছর',
@@ -341,13 +407,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'রয়েল বেঙ্গল টাইগার',
       en: 'Royal Bengal Tiger',
+      ru: 'Королевский бенгальский тигр',
+      es: 'Tigre de Bengala Real',
+      zh: '孟加拉虎',
+      hi: 'रॉयल बंगाल टाइगर',
+      ar: 'نمر البنغال الملكي',
+      fr: 'Tigre royal du Bengale',
+      pt: 'Tigre-de-bengala-real',
+      de: 'Königstiger (Bengaltiger)',
+      ja: 'ベンガルトラ',
+      ko: '로열 벵골 호랑이',
     },
     scientificName: 'Panthera tigris tigris',
     icon: '🐅',
     animalType: 'quadruped',
     imageUrl: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Carnivora',
-    categoryTag: { bn: 'স্তন্যপায়ী • শীর্ষ শিকারী', en: 'Mammalia · Apex Predator' },
+    categoryTag: {
+      bn: 'স্তন্যপায়ী • শীর্ষ শিকারী',
+      en: 'Mammalia · Apex Predator',
+      ru: 'Млекопитающие • Высший хищник',
+      es: 'Mamífero • Superdepredador',
+      zh: '哺乳动物 • 顶级掠食者',
+      hi: 'स्तनधारी • शीर्ष शिकारी',
+      ar: 'ثدييات • مفترس قمة',
+      fr: 'Mammifère • Superprédateur',
+      pt: 'Mamífero • Predador de Topo',
+      de: 'Säugetier • Spitzenprädator',
+      ja: '哺乳類 • 頂点捕食者',
+      ko: '포유류 • 최상위 포식자',
+    },
     biodata: {
       lifespan: {
         bn: 'বুনো পরিবেশে ১০-১২ বছর, আশ্রমে ১৫ বছর পর্যন্ত',
@@ -390,13 +479,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'নীল তিমি',
       en: 'Blue Whale',
+      ru: 'Синий кит',
+      es: 'Ballena azul',
+      zh: '蓝鲸',
+      hi: 'ब्लू व्हेल (नीली व्हेल)',
+      ar: 'الحوت الأزرق',
+      fr: 'Baleine bleue',
+      pt: 'Baleia-azul',
+      de: 'Blauwal',
+      ja: 'シロナガスクジラ',
+      ko: '대왕고래 (흰수염고래)',
     },
     scientificName: 'Balaenoptera musculus',
     icon: '🐋',
     animalType: 'marine',
     imageUrl: 'https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Cetacea',
-    categoryTag: { bn: 'সামুদ্রিক স্তন্যপায়ী • বৃহত্তম প্রাণী', en: 'Marine Mammal · Largest Animal' },
+    categoryTag: {
+      bn: 'সামুদ্রিক স্তন্যপায়ী • বৃহত্তম প্রাণী',
+      en: 'Marine Mammal · Largest Animal',
+      ru: 'Морское млекопитающее • Крупнейшее животное',
+      es: 'Mamífero marino • Animal más grande',
+      zh: '海洋哺乳动物 • 最大动物',
+      hi: 'समुद्री स्तनधारी • सबसे बड़ा प्राणी',
+      ar: 'ثديي بحري • أضخم حيوان',
+      fr: 'Mammifère marin • Plus grand animal',
+      pt: 'Mamífero Marinho • Maior Animal',
+      de: 'Meeressäuger • Größtes Tier',
+      ja: '海洋哺乳類 • 最大の動物',
+      ko: '해양 포유류 • 지구 최대 동물',
+    },
     biodata: {
       lifespan: {
         bn: '৮০ থেকে ৯০ বছর (কিছু ক্ষেত্রে ১০০ বছরেরও বেশি)',
@@ -407,7 +519,7 @@ export const CREATURES: Creature[] = [
         en: 'Open oceanic pelagic waters worldwide, from polar waters to the tropics',
       },
       diet: {
-        bn: 'ফিল্টার ফিডার — প্রতিদিন প্রায় ৪ টন ক্ষুদ্র ক্রিল (Krill) গ্রহণ করে',
+        bn: 'ফিল্টার ফিডার — প্রতিদিন প্রায় ৪ টন ক্ষুদ্র ক্রিল গ্রহণ করে',
         en: 'Filter feeder — consumes roughly 4 metric tons of tiny krill each day',
       },
       socialLife: {
@@ -435,13 +547,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'পেরিগ্রিন বাজপাখি',
       en: 'Peregrine Falcon',
+      ru: 'Сапсан (Сокол)',
+      es: 'Halcón peregrino',
+      zh: '游隼',
+      hi: 'पेरेग्रिन बाज',
+      ar: 'الصقر الشاهين',
+      fr: 'Faucon pèlerin',
+      pt: 'Falcão-peregrino',
+      de: 'Wanderfalke',
+      ja: 'ハヤブサ',
+      ko: '매 (송골매)',
     },
     scientificName: 'Falco peregrinus',
     icon: '🦅',
     animalType: 'bird',
     imageUrl: 'https://images.unsplash.com/photo-1611689342806-0863700ce1e4?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Aves · Falconiformes',
-    categoryTag: { bn: 'পাখি • দ্রুততম শিকারী', en: 'Aves · Fastest Predator' },
+    categoryTag: {
+      bn: 'পাখি • দ্রুততম শিকারী',
+      en: 'Aves · Fastest Predator',
+      ru: 'Птицы • Самый быстрый хищник',
+      es: 'Aves • Depredador más veloz',
+      zh: '鸟纲 • 最快掠食者',
+      hi: 'पक्षी • सबसे तेज़ शिकारी',
+      ar: 'طيور • أسرع مفترس',
+      fr: 'Oiseau • Prédateur le plus rapide',
+      pt: 'Ave • Predador Mais Rápido',
+      de: 'Vögel • Schnellster Jäger',
+      ja: '鳥類 • 最速の捕食者',
+      ko: '조류 • 가장 빠른 포식자',
+    },
     biodata: {
       lifespan: {
         bn: 'বুনো পরিবেশে ১৫ থেকে ১৭ বছর',
@@ -456,11 +591,11 @@ export const CREATURES: Creature[] = [
         en: 'Medium-sized avian prey captured directly in mid-flight',
       },
       socialLife: {
-        bn: 'আজীবন একসঙ্গী (Monogamous) জোড়ায় বাঁচে এবং একই বাসা বংশ পরম্পরায় ব্যবহার করে',
+        bn: 'আজীবন একসঙ্গী জোড়ায় বাঁচে এবং একই বাসা বংশ পরম্পরায় ব্যবহার করে',
         en: 'Monogamous pairs that mate for life and return to identical nesting ledges',
       },
       specialTraits: {
-        bn: 'পৃথিবীর দ্রুততম গতিসম্পন্ন জীব; শিকার ধরতে আকাশ থেকে তীব্র ডাইভ (Stoop) দেওয়ার সময় গতিবেগ ঘণ্টায় ৩৯০ কিমি ছাড়িয়ে যায়',
+        bn: 'পৃথিবীর দ্রুততম গতিসম্পন্ন জীব; শিকার ধরতে আকাশ থেকে তীব্র ডাইভ দেওয়ার সময় গতিবেগ ঘণ্টায় ৩৯০ কিমি ছাড়িয়ে যায়',
         en: 'Fastest living creature on planet Earth; diving stoops reach speeds exceeding 390 km/h (240 mph)',
       },
     },
@@ -480,13 +615,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'দৈত্যাকার পান্ডা',
       en: 'Giant Panda',
+      ru: 'Большая панда',
+      es: 'Panda gigante',
+      zh: '大熊猫',
+      hi: 'विशाल पांडा',
+      ar: 'الباندا العملاقة',
+      fr: 'Panda géant',
+      pt: 'Panda-gigante',
+      de: 'Großer Panda',
+      ja: 'ジャイアントパンダ',
+      ko: '자이언트 판다',
     },
     scientificName: 'Ailuropoda melanoleuca',
     icon: '🐼',
     animalType: 'quadruped',
     imageUrl: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Carnivora',
-    categoryTag: { bn: 'স্তন্যপায়ী • বাঁশভোজী ভল্লুক', en: 'Mammalia · Folivore Bear' },
+    categoryTag: {
+      bn: 'স্তন্যপায়ী • বাঁশভোজী ভল্লুক',
+      en: 'Mammalia · Folivore Bear',
+      ru: 'Млекопитающие • Бамбуковый медведь',
+      es: 'Mamífero • Oso folívoro',
+      zh: '哺乳动物 • 食竹熊类',
+      hi: 'स्तनधारी • बांस खाने वाला भालू',
+      ar: 'ثدييات • دب آكل الخيزران',
+      fr: 'Mammifère • Ours folivore',
+      pt: 'Mamífero • Urso Folívoro',
+      de: 'Säugetier • Bambusbär',
+      ja: '哺乳類 • 竹食のクマ',
+      ko: '포유류 • 대나무 초식 곰',
+    },
     biodata: {
       lifespan: {
         bn: 'বুনো পরিবেশে ২০ বছর, সংরক্ষিত আশ্রমে ৩০ বছর পর্যন্ত',
@@ -505,7 +663,7 @@ export const CREATURES: Creature[] = [
         en: 'Solitary and peaceful; communicates through scent markings and vocal chirps',
       },
       specialTraits: {
-        bn: 'হাতের কব্জিতে একটি অতিরিক্ত পরিবর্তিত হাড় থাকে যা "ছদ্ম বুড়ো আঙুল" (Pseudo-thumb) হিসেবে কাজ করে এবং বাঁশের কঞ্চি ধরে রাখতে সাহায্য করে',
+        bn: 'হাতের কব্জিতে একটি অতিরিক্ত পরিবর্তিত হাড় থাকে যা "ছদ্ম বুড়ো আঙুল" হিসেবে কাজ করে এবং বাঁশের কঞ্চি ধরে রাখতে সাহায্য করে',
         en: 'An elongated radial sesamoid wrist bone functions as an opposable pseudo-thumb for gripping bamboo stalks',
       },
     },
@@ -525,13 +683,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'চিতাবাঘ (চিতা)',
       en: 'Cheetah',
+      ru: 'Гепард',
+      es: 'Guepardo',
+      zh: '猎豹',
+      hi: 'चीता',
+      ar: 'الفهد الصياد (الشيتا)',
+      fr: 'Guépard',
+      pt: 'Guepardo (Chita)',
+      de: 'Gepard',
+      ja: 'チーター',
+      ko: '치타',
     },
     scientificName: 'Acinonyx jubatus',
     icon: '🐆',
     animalType: 'quadruped',
     imageUrl: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Felidae',
-    categoryTag: { bn: 'স্তন্যপায়ী • স্থলভাগের দ্রুততম প্রাণী', en: 'Mammalia · Land Speed Record' },
+    categoryTag: {
+      bn: 'স্তন্যপায়ী • স্থলভাগের দ্রুততম প্রাণী',
+      en: 'Mammalia · Land Speed Record',
+      ru: 'Млекопитающие • Самое быстрое на суше',
+      es: 'Mamífero • Récord de velocidad terrestre',
+      zh: '哺乳动物 • 陆地速度最快',
+      hi: 'स्तनधारी • ज़मीन का सबसे तेज़ प्राणी',
+      ar: 'ثدييات • أسرع حيوان بري',
+      fr: 'Mammifère • Record de vitesse terrestre',
+      pt: 'Mamífero • Mais Rápido em Terra',
+      de: 'Säugetier • Schnellstes Landtier',
+      ja: '哺乳類 • 陸上最速の動物',
+      ko: '포유류 • 육상 최고 속도 동물',
+    },
     biodata: {
       lifespan: {
         bn: 'বুনো পরিবেশে ১০-১২ বছর',
@@ -546,7 +727,7 @@ export const CREATURES: Creature[] = [
         en: 'Carnivorous — Thomson gazelles, impalas, springboks, and hares',
       },
       socialLife: {
-        bn: 'মাদি চিতা একা থাকে, তবে পুরুষ চিতারা ভাইদের সাথে দল (Coalition) গড়ে থাকে',
+        bn: 'মাদি চিতা একা থাকে, তবে পুরুষ চিতারা ভাইদের সাথে দল গড়ে থাকে',
         en: 'Females are solitary; male brothers often form long-lasting lifelong coalitions',
       },
       specialTraits: {
@@ -570,13 +751,36 @@ export const CREATURES: Creature[] = [
     name: {
       bn: 'শিম্পাঞ্জি (প্রাইমেট)',
       en: 'Chimpanzee',
+      ru: 'Шимпанзе',
+      es: 'Chimpancé',
+      zh: '黑猩猩',
+      hi: 'चिंपांज़ी',
+      ar: 'الشمبانزي',
+      fr: 'Chimpanzé',
+      pt: 'Chimpanzé',
+      de: 'Schimpanse',
+      ja: 'チンパンジー',
+      ko: '침팬지',
     },
     scientificName: 'Pan troglodytes',
     icon: '🐒',
     animalType: 'human',
     imageUrl: 'https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&q=80&w=800',
     taxonomicClass: 'Mammalia · Primates',
-    categoryTag: { bn: 'হোমিনিডি • বুদ্ধিমান প্রাইমেট', en: 'Hominidae · Intelligent Primate' },
+    categoryTag: {
+      bn: 'হোমিনিডি • বুদ্ধিমান প্রাইমেট',
+      en: 'Hominidae · Intelligent Primate',
+      ru: 'Гоминиды • Разумный примат',
+      es: 'Homínidos • Primate inteligente',
+      zh: '人科 • 高智商灵长类',
+      hi: 'होमिनिडी • बुद्धिमान प्राइमेट',
+      ar: 'القردة العليا • رئيسي ذكي',
+      fr: 'Hominidés • Primate intelligent',
+      pt: 'Hominídeos • Primata Inteligente',
+      de: 'Hominiden • Intelligenter Primat',
+      ja: 'ヒト科 • 知能の高い霊長類',
+      ko: '인류과 • 지능형 영장류',
+    },
     biodata: {
       lifespan: {
         bn: 'বুনো পরিবেশে ৩৩-৪০ বছর, সংরক্ষিত আশ্রমে ৬০ বছর পর্যন্ত',
@@ -591,7 +795,7 @@ export const CREATURES: Creature[] = [
         en: 'Omnivorous — fruits, leaves, bark, honey, seeds, and small animals',
       },
       socialLife: {
-        bn: 'উচ্চমাত্রায় সামাজিক ও সম্প্রদায়ভিত্তিক দলে (Community) একত্রে বাস করে',
+        bn: 'উচ্চমাত্রায় সামাজিক ও সম্প্রদায়ভিত্তিক দলে একত্রে বাস করে',
         en: 'Fission-fusion communities with intricate social hierarchies and alliances',
       },
       specialTraits: {
@@ -630,7 +834,7 @@ export const CREATURE_OPTIMAL_VIEWS: Record<string, CreatureOptimalView> = {
   human: {
     angleType: 'front',
     angleLabel: { bn: 'সম্মুখ দৃশ্য (Front View)', en: 'Front View' },
-    imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800',
+    imageUrl: '/assets/aistudio/human_inner_transparent.png',
     observationNote: {
       bn: 'সম্মুখ দৃশ্য: মানুষের ক্ষেত্রে মুখের অভিব্যক্তি, দ্বিনেত্র দৃষ্টি এবং স্বাভাবিক ভারসাম্যের শারীরিক গঠন সামনে থেকেই নিখুঁতভাবে বোঝা যায়।',
       en: 'Front View: Human expressive facial symmetry, binocular gaze, and upright bipedal posture are best recognized from the front.',

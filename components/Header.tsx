@@ -68,10 +68,7 @@ const Header: React.FC<HeaderProps> = ({
   const [isLanguageListScrollable, setIsLanguageListScrollable] = useState(false);
   const [showMoreIndicator, setShowMoreIndicator] = useState(false);
 
-  const TEXT = {
-    ...UI_TEXT[language],
-    announcement: language === 'bn' ? 'ঘোষণা' : 'Announcement'
-  };
+  const TEXT = UI_TEXT[language];
 
   useEffect(() => {
     if (systemNotice) {
@@ -273,11 +270,11 @@ const Header: React.FC<HeaderProps> = ({
               )}
             </button>
             {hasUnread && (
-              <span id="menu-badge" className="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 border-2 border-white dark:border-slate-800 animate-pulse pointer-events-none" />
+              <span id="menu-badge" className="absolute top-0 end-0 h-2.5 w-2.5 rounded-full bg-red-500 border-2 border-white dark:border-slate-800 animate-pulse pointer-events-none" />
             )}
             {isMenuOpen && (
                 <div 
-                  className="absolute right-0 mt-2 w-64 bg-white dark:bg-slate-700 rounded-md shadow-lg z-30 ring-1 ring-black ring-opacity-5 animate-fade-in-scale"
+                  className="absolute end-0 mt-2 w-64 bg-white dark:bg-slate-700 rounded-md shadow-lg z-30 ring-1 ring-black ring-opacity-5 animate-fade-in-scale"
                   style={{ animationDuration: '150ms' }}
                 >
                   {menuView === 'main' && (
@@ -318,27 +315,27 @@ const Header: React.FC<HeaderProps> = ({
                            </div>
                         )}
                         <div className="p-1 space-y-1">
-                            <button onClick={() => { setIsMenuOpen(false); setIsUpgradeModalOpen(true); }} className="w-full text-left flex items-center justify-between px-3 py-2.5 text-sm font-bold text-blue-700 dark:text-blue-300 bg-blue-100/90 hover:bg-blue-200/90 dark:bg-blue-900/50 dark:hover:bg-blue-900/75 rounded-md transition-colors" role="menuitem">
+                            <button onClick={() => { setIsMenuOpen(false); setIsUpgradeModalOpen(true); }} className="w-full text-start flex items-center justify-between px-3 py-2.5 text-sm font-bold text-blue-700 dark:text-blue-300 bg-blue-100/90 hover:bg-blue-200/90 dark:bg-blue-900/50 dark:hover:bg-blue-900/75 rounded-md transition-colors" role="menuitem">
                                 <div className="flex items-center gap-3">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
                                     </svg>
-                                    <span>Upgrade to Novafact Pro</span>
+                                    <span>{TEXT.upgradeToPro}</span>
                                 </div>
-                                <span className="shiny-white-btn text-black font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs border border-slate-200 dark:border-slate-700">Upgrade</span>
+                                <span className="shiny-white-btn text-black font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-xs border border-slate-200 dark:border-slate-700">{TEXT.upgrade}</span>
                             </button>
 
                             <div className="border-t border-slate-200 dark:border-slate-600 !my-1"></div>
                             
                             {user ? (
-                              <button onClick={handleSignOut} className="w-full text-left flex items-center gap-3 px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
+                              <button onClick={handleSignOut} className="w-full text-start flex items-center gap-3 px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                                   <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                                 </svg>
                                 <span>{TEXT.signOut}</span>
                               </button>
                             ) : (
-                               <button onClick={handleSignIn} className="w-full text-left flex items-center gap-3 px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
+                               <button onClick={handleSignIn} className="w-full text-start flex items-center gap-3 px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 003 3h4a3 3 0 003-3V7a3 3 0 00-3-3h-4a3 3 0 00-3 3v1" />
                                 </svg>
@@ -348,7 +345,7 @@ const Header: React.FC<HeaderProps> = ({
                             
                             <div className="border-t border-slate-200 dark:border-slate-600 !my-1"></div>
 
-                            <button onClick={handleThemeToggle} className="w-full text-left flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
+                            <button onClick={handleThemeToggle} className="w-full text-start flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
                                 <div className="flex items-center gap-3">
                                   {theme === 'light' ? (
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -359,11 +356,11 @@ const Header: React.FC<HeaderProps> = ({
                                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                                     </svg>
                                   )}
-                                  <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
+                                  <span>{theme === 'light' ? TEXT.darkMode : TEXT.lightMode}</span>
                                 </div>
                             </button>
 
-                            <button onClick={handleAnnouncementClick} className="w-full text-left flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
+                            <button onClick={handleAnnouncementClick} className="w-full text-start flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
                                 <div className="flex items-center gap-3">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                                       <path strokeLinecap="round" strokeLinejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -381,29 +378,29 @@ const Header: React.FC<HeaderProps> = ({
                             </button>
 
                             {(user?.email === 'shohandewan415@gmail.com' || user?.role === 'admin') && (
-                              <button onClick={() => { setIsMenuOpen(false); onNavigateToAdmin?.(); }} className="w-full text-left flex items-center justify-between px-3 py-2 text-sm font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30 rounded-md transition-colors" role="menuitem">
+                              <button onClick={() => { setIsMenuOpen(false); onNavigateToAdmin?.(); }} className="w-full text-start flex items-center justify-between px-3 py-2 text-sm font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30 rounded-md transition-colors" role="menuitem">
                                   <div className="flex items-center gap-3">
                                       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                                         <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                       </svg>
-                                      <span>{language === 'bn' ? 'এডমিন প্যানেল' : 'Admin Panel'}</span>
+                                      <span>{TEXT.adminPanel}</span>
                                   </div>
                               </button>
                             )}
 
-                            <button onClick={() => setMenuView('language')} className="w-full text-left flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
+                            <button onClick={() => setMenuView('language')} className="w-full text-start flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md" role="menuitem">
                                 <div className="flex items-center gap-3">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
                                       <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502" />
                                     </svg>
-                                    <span>Language</span>
+                                    <span>{TEXT.languageLabel}</span>
                                 </div>
                                 <span className="text-sm text-slate-500 dark:text-slate-400">{currentLanguageName}</span>
                             </button>
                             <a 
-                              href="mailto:your-email@example.com?subject=Novafact App Feedback" 
-                              className="w-full text-left flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md"
+                              href="mailto:shohandewan415@gmail.com?subject=Novafact App Feedback" 
+                              className="w-full text-start flex justify-between items-center px-3 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md"
                               role="menuitem"
                             >
                                 <div className="flex items-center gap-3">
@@ -425,7 +422,7 @@ const Header: React.FC<HeaderProps> = ({
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                                 </svg>
                             </button>
-                            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 text-center flex-grow pe-8">Select Language</h3>
+                            <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-200 text-center flex-grow pe-8">{TEXT.selectLanguage}</h3>
                         </div>
                         <div className="relative">
                             <div 
@@ -440,7 +437,7 @@ const Header: React.FC<HeaderProps> = ({
                                     <button
                                     key={code}
                                     onClick={() => handleLanguageSelect(code)}
-                                    className={`w-full text-left flex items-center justify-between px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md ${language === code ? 'bg-slate-100 dark:bg-slate-600' : ''}`}
+                                    className={`w-full text-start flex items-center justify-between px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 rounded-md ${language === code ? 'bg-slate-100 dark:bg-slate-600' : ''}`}
                                     role="menuitem"
                                     >
                                     <div>

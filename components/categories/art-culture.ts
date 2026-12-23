@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const artCultureCategory: Category = {
   id: 'art-culture',
   en: 'Art & Culture',
-  bn: 'শিল্প ও সংস্কৃতি',
+  bn: 'আর্ট অ্যান্ড কালচার',
   ru: 'Искусство и культура',
   es: 'Arte y Cultura',
   zh: '艺术与文化',

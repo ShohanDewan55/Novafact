@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const geographyCategory: Category = {
   id: 'geography',
   en: 'Geography',
-  bn: 'ভূগোল',
+  bn: 'জিওগ্রাফি',
   ru: 'География',
   es: 'Geografía',
   zh: '地理',

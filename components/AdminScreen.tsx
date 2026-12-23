@@ -40,7 +40,7 @@ interface AdminScreenProps {
   onBack?: () => void;
 }
 
-export const AdminScreen: React.FC<AdminScreenProps> = ({ onBack }) => {
+export const AdminScreen: React.FC<AdminScreenProps> = () => {
   const { language } = useContext(AppContext);
   const { user: currentUser } = useContext(AuthContext);
   const isBn = language === 'bn';
@@ -654,26 +654,13 @@ export const AdminScreen: React.FC<AdminScreenProps> = ({ onBack }) => {
     );
   });
 
-  const { headerClasses, headerContentClasses, floatingBackButtonClasses } = useScrollHeader();
+  const { headerClasses, headerContentClasses } = useScrollHeader();
 
   return (
     <div className="max-w-5xl mx-auto p-4 sm:p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 space-y-6">
       {/* Auto-Hiding Sticky Top Header on Scroll */}
       <div className={`${headerClasses} -mx-4 sm:-mx-6 -mt-4 sm:-mt-6 px-4 sm:px-6 py-4 rounded-t-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4`}>
         <div className="flex items-center gap-3">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className={floatingBackButtonClasses}
-              title={isBn ? 'হোমে ফিরে যান' : 'Back to Home'}
-              aria-label="Go back"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-          )}
           <div className={headerContentClasses}>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 sm:h-7 sm:w-7 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

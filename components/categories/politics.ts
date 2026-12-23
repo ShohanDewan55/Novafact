@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const politicsCategory: Category = {
   id: 'politics',
   en: 'Politics',
-  bn: 'রাজনীতি',
+  bn: 'পলিটিক্স',
   ru: 'Политика',
   es: 'Política',
   zh: '政治',

@@ -3,8 +3,8 @@ import type { Category } from '../../types';
 export const animalsCategory: Category = {
   id: 'animals',
   en: 'Animals',
-  bn: 'প্রাণী',
-  ru: 'Животтные',
+  bn: 'অ্যানিমেলস',
+  ru: 'Животные',
   es: 'Animales',
   zh: '动物',
   hi: 'जानवर',

@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const languageLinguisticsCategory: Category = {
   id: 'language-linguistics',
   en: 'Language & Linguistics',
-  bn: 'ভাষা ও ভাষাতত্ত্ব',
+  bn: 'ল্যাঙ্গুয়েজ অ্যান্ড লিঙ্গুইস্টিকস',
   ru: 'Язык и лингвистика',
   es: 'Lenguaje y Lingüística',
   zh: '语言与语言学',

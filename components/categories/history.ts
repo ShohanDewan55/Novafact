@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const historyCategory: Category = {
   id: 'history',
   en: 'History',
-  bn: 'ইতিহাস',
+  bn: 'হিস্ট্রি',
   ru: 'История',
   es: 'Historia',
   zh: '历史',

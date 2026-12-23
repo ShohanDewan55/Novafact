@@ -10,6 +10,11 @@ export function isTextInLanguage(text: string, lang: Language): boolean {
   const trimmed = text.trim();
   if (trimmed.length === 0) return false;
 
+  // Numeric-only or bracketed numeric titles (e.g., "1984", "《1984》", "『1984』") are valid in any script
+  if (/\d/.test(trimmed) && /^[\d\s\-–—:.,!?'"«»《》『』「」()]+$/.test(trimmed)) {
+    return true;
+  }
+
   switch (lang) {
     case 'bn':
       // Bengali Unicode range: 0980-09FF

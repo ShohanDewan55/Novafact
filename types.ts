@@ -198,6 +198,41 @@ export interface Subject {
   title: TranslatedString;
   icon: string;
   description: TranslatedString;
+  categoryLabel?: TranslatedString;
+}
+
+export interface TopicLevelInfo {
+  number?: number | string;
+  name?: TranslatedString;
+  description?: TranslatedString;
+}
+
+export interface TopicImageData {
+  url?: string;
+  alt?: TranslatedString;
+  caption?: TranslatedString;
+}
+
+export interface TopicContentSectionItem {
+  id?: string;
+  heading?: TranslatedString;
+  body: TranslatedString | TranslatedString[];
+  bullets?: TranslatedString[];
+  highlight?: TranslatedString;
+}
+
+export interface TopicRelatedConcept {
+  id: string;
+  title: TranslatedString;
+  summary?: TranslatedString;
+  topicId?: string; // Only set if an actual topic exists in the app
+}
+
+export interface TopicSourceReference {
+  title: TranslatedString | string;
+  publicationOrAuthor?: TranslatedString | string;
+  url?: string;
+  year?: string;
 }
 
 export interface SubjectTopic {
@@ -206,6 +241,23 @@ export interface SubjectTopic {
   title: TranslatedString;
   content: TranslatedString;
   order: number;
+  // Optional Universal Topic Card fields for flexible content architecture
+  topicNumber?: number | string;
+  subtitle?: TranslatedString;
+  categoryLabel?: TranslatedString;
+  level?: TopicLevelInfo;
+  image?: TopicImageData;
+  mainExplanation?: TranslatedString | TranslatedString[];
+  observations?: TopicContentSectionItem | TranslatedString;
+  realWorldExamples?: TopicContentSectionItem | TranslatedString | TranslatedString[];
+  conceptExplanation?: TopicContentSectionItem | TopicContentSectionItem[] | TranslatedString;
+  simpleMeasurements?: TopicContentSectionItem | TranslatedString;
+  importantInformation?: TopicContentSectionItem | TranslatedString;
+  relatedConcepts?: TopicRelatedConcept[];
+  additionalInformation?: TopicContentSectionItem | TranslatedString;
+  moreExamples?: TopicContentSectionItem | TranslatedString | TranslatedString[];
+  interestingFacts?: TranslatedString[];
+  sources?: TopicSourceReference[];
 }
 
 export interface CreatureBiodata {

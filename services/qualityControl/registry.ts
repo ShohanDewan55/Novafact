@@ -15,7 +15,7 @@ import {
   repetitionAndRedundancyRule,
   multilingualParityAndFallbackRule
 } from './rules/commonRules';
-import { bookStructureRule, bookMetadataAndPurchaseRule } from './rules/bookRules';
+import { bookStructureRule, bookMetadataAndPurchaseRule, bookEditorialReadabilityRule } from './rules/bookRules';
 import { personIdentityAndBiodataRule } from './rules/personRules';
 import { animalBiologicalRules } from './rules/animalRules';
 import { subjectQualityRule, topicQualityRule } from './rules/subjectTopicRules';
@@ -146,7 +146,7 @@ class QualityRegistry {
           }
         ]
       },
-      rules: [bookStructureRule, bookMetadataAndPurchaseRule]
+      rules: [bookStructureRule, bookMetadataAndPurchaseRule, bookEditorialReadabilityRule]
     });
 
     // 2. Personality / Biography

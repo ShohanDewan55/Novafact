@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const brainTeasersCategory: Category = {
   id: 'brain-teasers',
   en: 'Knowledge Quizzes',
-  bn: 'জ্ঞানমূলক প্রশ্ন',
+  bn: 'নলেজ কুইজ',
   ru: 'Интеллектуальные викторины',
   es: 'Cuestionarios de conocimiento',
   zh: '知识问答',

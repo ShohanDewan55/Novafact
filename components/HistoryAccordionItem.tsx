@@ -18,11 +18,11 @@ const HistoryAccordionItem: React.FC<HistoryAccordionItemProps> = ({ title, fact
     <div className="bg-white dark:bg-slate-800 rounded-lg shadow-md overflow-hidden">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-5 flex justify-between items-center text-left hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
+        className="w-full p-5 flex justify-between items-center text-start hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
       >
         <h3 className="text-xl font-semibold text-slate-700 dark:text-slate-200">{title}</h3>
         <div className="flex items-center">
-            <span className="text-sm font-medium text-slate-500 dark:text-slate-400 mr-3">{facts.length} {TEXT.factsCount}</span>
+            <span className="text-sm font-medium text-slate-500 dark:text-slate-400 me-3">{facts.length} {TEXT.factsCount}</span>
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className={`h-6 w-6 text-slate-500 dark:text-slate-400 transition-transform duration-300 ${isOpen ? 'transform rotate-180' : ''}`}

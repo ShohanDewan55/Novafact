@@ -19,41 +19,161 @@ const getTranslated = (textObj?: TranslatedString, currentLang: Language = 'en')
   return textObj[currentLang] || textObj.en || textObj.bn || Object.values(textObj)[0] || '';
 };
 
+const LEARN_SCREEN_TEXT: Record<Language, {
+  subjectsTitle: string;
+  subjectsSub: string;
+  subjectsCardDesc: string;
+  creaturesTitle: string;
+  creaturesSub: string;
+  creaturesCardDesc: string;
+  discoverTitle: string;
+  discoverSub: string;
+}> = {
+  en: {
+    subjectsTitle: 'Subjects',
+    subjectsSub: 'Select a discipline to explore detailed lessons',
+    subjectsCardDesc: 'Foundational sciences, cosmos, and technology',
+    creaturesTitle: 'Creatures',
+    creaturesSub: 'Select a creature to view full biodata and facts',
+    creaturesCardDesc: 'Fascinating wildlife, marine giants, and biodata',
+    discoverTitle: 'Discover',
+    discoverSub: 'Explore curated sciences and the living world',
+  },
+  bn: {
+    subjectsTitle: 'সাবজেক্ট',
+    subjectsSub: 'যেকোনো সাবজেক্টে ক্লিক করে বিস্তারিত পাঠসমূহ জানুন',
+    subjectsCardDesc: 'ফিজিক্স, কেমিস্ট্রি, বায়োলজি ও স্পেসের পাঠ',
+    creaturesTitle: 'ক্রিয়েচার্স',
+    creaturesSub: 'যেকোনো প্রাণীর কার্ডে চাপ দিয়ে জীবনবৃত্তান্ত ও মজার তথ্য দেখুন',
+    creaturesCardDesc: 'বিচিত্র জীবজগৎ ও স্তন্যপায়ী প্রাণীদের জীবনবৃত্তান্ত',
+    discoverTitle: 'ডিসকভার',
+    discoverSub: 'জ্ঞান ও প্রকৃতির বিস্ময় এক্সপ্লোর করুন',
+  },
+  ru: {
+    subjectsTitle: 'Предметы',
+    subjectsSub: 'Выберите дисциплину для изучения подробных уроков',
+    subjectsCardDesc: 'Фундаментальные науки, космос и технологии',
+    creaturesTitle: 'Животные',
+    creaturesSub: 'Выберите животное, чтобы увидеть биоданные и факты',
+    creaturesCardDesc: 'Удивительная дикая природа, морские гиганты и биоданные',
+    discoverTitle: 'Открытия',
+    discoverSub: 'Исследуйте мир науки и живой природы',
+  },
+  es: {
+    subjectsTitle: 'Temas',
+    subjectsSub: 'Selecciona una disciplina para explorar lecciones detalladas',
+    subjectsCardDesc: 'Ciencias fundamentales, cosmos y tecnología',
+    creaturesTitle: 'Criaturas',
+    creaturesSub: 'Selecciona un animal para ver su perfil biológico y datos',
+    creaturesCardDesc: 'Vida silvestre fascinante, gigantes marinos y perfil biológico',
+    discoverTitle: 'Descubrir',
+    discoverSub: 'Explora las ciencias y el mundo vivo',
+  },
+  zh: {
+    subjectsTitle: '学科',
+    subjectsSub: '选择一个学科以探索详细课程',
+    subjectsCardDesc: '基础科学、宇宙与现代科技',
+    creaturesTitle: '生物',
+    creaturesSub: '点击任意动物卡片查看完整档案与趣味知识',
+    creaturesCardDesc: '奇妙野生动物、海洋巨兽与生物档案',
+    discoverTitle: '发现',
+    discoverSub: '探索科学知识与自然界的奥秘',
+  },
+  hi: {
+    subjectsTitle: 'विषय',
+    subjectsSub: 'विस्तृत पाठ पढ़ने के लिए किसी भी विषय का चयन करें',
+    subjectsCardDesc: 'भौतिकी, रसायन, जीव विज्ञान और अंतरिक्ष के पाठ',
+    creaturesTitle: 'प्राणी',
+    creaturesSub: 'पूरा बायोडाटा और रोचक तथ्य देखने के लिए किसी प्राणी को चुनें',
+    creaturesCardDesc: 'अद्भुत वन्यजीव और स्तनधारी प्राणियों का जीवन परिचय',
+    discoverTitle: 'खोज',
+    discoverSub: 'ज्ञान और प्रकृति के आश्चर्यों को एक्सप्लोर करें',
+  },
+  ar: {
+    subjectsTitle: 'المواد',
+    subjectsSub: 'اختر مادة لاستكشاف الدروس التفصيلية',
+    subjectsCardDesc: 'العلوم الأساسية والفضاء والتكنولوجيا',
+    creaturesTitle: 'الكائنات الحية',
+    creaturesSub: 'اختر كائناً لعرض البيانات الحيوية والحقائق الكاملة',
+    creaturesCardDesc: 'الحياة البرية المذهلة والعماليق البحرية والبيانات الحيوية',
+    discoverTitle: 'اكتشف',
+    discoverSub: 'استكشف العلوم المختارة وعالم الأحياء',
+  },
+  fr: {
+    subjectsTitle: 'Matières',
+    subjectsSub: 'Sélectionnez une discipline pour explorer des leçons détaillées',
+    subjectsCardDesc: 'Sciences fondamentales, cosmos et technologie',
+    creaturesTitle: 'Créatures',
+    creaturesSub: 'Sélectionnez un animal pour voir son profil biologique et ses faits',
+    creaturesCardDesc: 'Faune fascinante, géants marins et données biologiques',
+    discoverTitle: 'Découvrir',
+    discoverSub: 'Explorez les sciences et le monde vivant',
+  },
+  pt: {
+    subjectsTitle: 'Disciplinas',
+    subjectsSub: 'Selecione uma disciplina para explorar lições detalhadas',
+    subjectsCardDesc: 'Ciências fundamentais, cosmos e tecnologia',
+    creaturesTitle: 'Criaturas',
+    creaturesSub: 'Selecione um animal para ver dados biológicos e fatos completos',
+    creaturesCardDesc: 'Vida selvagem fascinante, gigantes marinhos e dados biológicos',
+    discoverTitle: 'Descobrir',
+    discoverSub: 'Explore as ciências e o mundo vivo',
+  },
+  de: {
+    subjectsTitle: 'Fächer',
+    subjectsSub: 'Wähle ein Fachgebiet, um detaillierte Lektionen zu erkunden',
+    subjectsCardDesc: 'Grundlagenwissenschaften, Kosmos und Technologie',
+    creaturesTitle: 'Lebewesen',
+    creaturesSub: 'Wähle ein Tier für vollständige Biodaten und Fakten',
+    creaturesCardDesc: 'Faszinierende Tierwelt, Meeresriesen und Biodaten',
+    discoverTitle: 'Entdecken',
+    discoverSub: 'Erkunde Wissenschaften und die lebendige Natur',
+  },
+  ja: {
+    subjectsTitle: '科目',
+    subjectsSub: '分野を選択して詳しいレッスンを学ぶ',
+    subjectsCardDesc: '基礎科学、宇宙、テクノロジー',
+    creaturesTitle: '生き物',
+    creaturesSub: '動物を選択して詳細な生態データと豆知識を見る',
+    creaturesCardDesc: '魅力的な野生動物、海の巨大生物、生態データ',
+    discoverTitle: '発見',
+    discoverSub: '科学と自然界の驚異を探索する',
+  },
+  ko: {
+    subjectsTitle: '과목',
+    subjectsSub: '상세 강의를 탐색할 학문 분야를 선택하세요',
+    subjectsCardDesc: '기초 과학, 우주 및 기술',
+    creaturesTitle: '생물',
+    creaturesSub: '생물을 선택하여 전체 생태 정보와 사실을 확인하세요',
+    creaturesCardDesc: '흥미로운 야생 동물, 해양 거대 생물 및 생태 정보',
+    discoverTitle: '발견',
+    discoverSub: '엄선된 과학과 생물의 세계를 탐험하세요',
+  },
+};
+
 const LearnScreen: React.FC<LearnScreenProps> = ({
   selectedSection,
   onSelectSection,
-  onBackToMain,
   onSelectSubject,
   onSelectCreature,
-  onBack,
 }) => {
   const { language } = useContext(AppContext);
-  const isBn = language === 'bn';
+  const text = LEARN_SCREEN_TEXT[language] || LEARN_SCREEN_TEXT.en;
 
-  const { headerClasses, headerContentClasses, floatingBackButtonClasses } = useScrollHeader({ resetTrigger: selectedSection });
+  const { headerClasses, headerContentClasses } = useScrollHeader({ resetTrigger: selectedSection });
 
   // 1. Subjects Sub-page View
   if (selectedSection === 'subjects') {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
-        {/* Sticky Header with Back Button */}
+        {/* Sticky Header */}
         <div className={`${headerClasses} -mx-4 sm:-mx-6 px-4 sm:px-6 py-3.5 flex items-center gap-3.5`}>
-          <button
-            type="button"
-            onClick={onBackToMain}
-            className={floatingBackButtonClasses}
-            aria-label="Go back to discovery hub"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
           <div className={`flex-1 min-w-0 ${headerContentClasses}`}>
             <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-              {isBn ? 'বিষয়' : 'Subjects'}
+              {text.subjectsTitle}
             </h1>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              {isBn ? 'যেকোনো বিষয়ে ক্লিক করে বিস্তারিত পাঠসমূহ জানুন' : 'Select a discipline to explore detailed lessons'}
+              {text.subjectsSub}
             </p>
           </div>
         </div>
@@ -105,24 +225,14 @@ const LearnScreen: React.FC<LearnScreenProps> = ({
   if (selectedSection === 'creatures') {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
-        {/* Sticky Header with Back Button */}
+        {/* Sticky Header */}
         <div className={`${headerClasses} -mx-4 sm:-mx-6 px-4 sm:px-6 py-3.5 flex items-center gap-3.5`}>
-          <button
-            type="button"
-            onClick={onBackToMain}
-            className={floatingBackButtonClasses}
-            aria-label="Go back to discovery hub"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
           <div className={`flex-1 min-w-0 ${headerContentClasses}`}>
             <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-              {isBn ? 'প্রাণী' : 'Creatures'}
+              {text.creaturesTitle}
             </h1>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-              {isBn ? 'যেকোনো প্রাণীর কার্ডে চাপ দিয়ে জীবনবৃত্তান্ত ও মজার তথ্য দেখুন' : 'Select a creature to view full biodata and facts'}
+              {text.creaturesSub}
             </p>
           </div>
         </div>
@@ -142,38 +252,24 @@ const LearnScreen: React.FC<LearnScreenProps> = ({
     );
   }
 
-  // 3. Primary "আবিষ্কার" Hub with Exactly Two Distinct Cards: বিষয় & প্রাণী
+  // 3. Primary Hub
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-6">
       {/* Top Header */}
       <div className={`${headerClasses} -mx-4 sm:-mx-6 px-4 sm:px-6 py-3.5 flex items-center gap-3.5`}>
-        {onBack && (
-          <button
-            type="button"
-            onClick={onBack}
-            className={floatingBackButtonClasses}
-            aria-label="Go back"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-        )}
         <div className={`flex-1 ${headerContentClasses}`}>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {isBn ? 'আবিষ্কার' : 'Discover'}
+            {text.discoverTitle}
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            {isBn
-              ? 'জ্ঞান ও প্রকৃতির বিস্ময় অন্বেষণ করুন'
-              : 'Explore curated sciences and the living world'}
+            {text.discoverSub}
           </p>
         </div>
       </div>
 
-      {/* Two Main Options: বিষয় ও প্রাণী (Styled consistently with the app's card design) */}
+      {/* Two Main Options */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
-        {/* Option 1: বিষয় */}
+        {/* Option 1: সাবজেক্ট */}
         <button
           type="button"
           onClick={() => onSelectSection('subjects')}
@@ -188,10 +284,10 @@ const LearnScreen: React.FC<LearnScreenProps> = ({
 
             <div className="flex flex-col min-w-0">
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors truncate">
-                {isBn ? 'বিষয়' : 'Subjects'}
+                {text.subjectsTitle}
               </h2>
               <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium line-clamp-1 mt-1">
-                {isBn ? 'পদার্থ, রসায়ন, জীববিজ্ঞান ও মহাকাশের পাঠ' : 'Foundational sciences, cosmos, and technology'}
+                {text.subjectsCardDesc}
               </span>
             </div>
           </div>
@@ -218,10 +314,10 @@ const LearnScreen: React.FC<LearnScreenProps> = ({
 
             <div className="flex flex-col min-w-0">
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate">
-                {isBn ? 'প্রাণী' : 'Creatures'}
+                {text.creaturesTitle}
               </h2>
               <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium line-clamp-1 mt-1">
-                {isBn ? 'বিচিত্র জীবজগৎ ও স্তন্যপায়ী প্রাণীদের জীবনবৃত্তান্ত' : 'Fascinating wildlife, marine giants, and biodata'}
+                {text.creaturesCardDesc}
               </span>
             </div>
           </div>

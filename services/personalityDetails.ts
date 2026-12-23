@@ -30,7 +30,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       en: 'Fearless, open-hearted, and deeply empathetic. Shaped by his service in the British Indian Army (49th Bengalee Regiment) during World War I, he stood firmly against injustice and treated people of all faiths as equals.'
     },
     mainWork: {
-      bn: 'কবিতা, গান ও পত্রিকার লেখার মাধ্যমে ব্রিটিশ শাসনের অন্যায়ের প্রতিবাদ করেন। তিন হাজারেরও বেশি গান লিখে ও সুর দিয়ে বাংলা গানে "নজরুলগীতি" নামে এক নতুন ধারার সূচনা করেন।',
+      bn: 'মাত্র বাইশ বছরের সক্রিয় সাহিত্যজীবনে তিনি কবিতা, গান, উপন্যাস, নাটক ও সাংবাদিকতায় অসাধারণ প্রতিভার স্বাক্ষর রাখেন। বিশেষ করে "ধূমকেতু" (১৯২২) ও "লাঙল" (১৯২৫) পত্রিকা পরিচালনার মাধ্যমে তিনি সাধারণ মানুষের মনে স্বাধীনতার আকাঙ্ক্ষা জাগিয়ে তোলেন।',
       en: 'Led anti-colonial resistance through poetry and fearless journalism ("Dhumketu", "Langal") while transforming Bengali music by composing over 3,000 songs ("Nazrul Geeti").'
     },
     achievements: {
@@ -48,7 +48,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       ]
     },
     challengesAndCriticisms: {
-      bn: 'ছোটবেলায় বাবাকে হারিয়ে চরম অভাবের মধ্যে তাঁকে রুটির দোকানে ও যাত্রাদলে কাজ করতে হয়েছিল। পরে ব্রিটিশ সরকার তাঁর ৫টি বই নিষিদ্ধ করে ও তাঁকে জেলে পাঠায়, যেখানে তিনি টানা ৪০ দিন অনশন করেন। সব ধর্মের মিলনের কথা বলায় কট্টরপন্থীদের সমালোচনার মুখে পড়েন এবং প্রিয় পুত্র বুলবুলের মৃত্যু ও দারিদ্র্যে অনেক কষ্ট পান।',
+      bn: 'শৈশবে বাবাকে হারিয়ে চরম দারিদ্র্যের কারণে তাঁকে লেটো গানের দলে এবং রুটির দোকানে কাজ করে জীবিকা চালাতে হয়। পরবর্তীতে বিদ্রোহী লেখার কারণে ব্রিটিশ সরকার তাঁর পাঁচটি বই নিষিদ্ধ করে এবং তাঁকে কারাবরণ করতে হয়। পাশাপাশি অসাম্প্রদায়িক ও প্রথাবিরোধী লেখার কারণে হিন্দু ও মুসলিম উভয় সম্প্রদায়ের রক্ষণশীলদের তীব্র সমালোচনার মুখে তাঁকে পড়তে হয় এবং প্রিয় শিশুপুত্র বুলবুলের অকালমৃত্যু ও আজীবন আর্থিক অনটন তাঁর ব্যক্তিগত জীবনকে গভীর বেদনায় ভরে তোলে।',
       en: 'Losing his father early, he worked in a folk theater troupe and a bakery to survive. British authorities banned five of his books and imprisoned him for sedition, during which he held a 40-day hunger strike. He also faced criticism from orthodox groups for his non-sectarian writings, endured severe poverty, and suffered the tragic death of his young son Bulbul.'
     },
     legacy: {
@@ -69,7 +69,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       en: 'Deeply compassionate, fearless, and intimately connected to ordinary people. He remembered grassroots workers by name, shared his own food during famines, and spoke in a warm, resonant voice that moved millions.'
     },
     mainWork: {
-      bn: '১৯৫২ সালের ভাষা আন্দোলন ও ১৯৬৬ সালের ছয় দফা স্বায়ত্তশাসন আন্দোলন থেকে শুরু করে ১৯৭০ সালের নির্বাচনে নিরঙ্কুশ বিজয় এবং ১৯৭১ সালের মহান মুক্তিযুদ্ধের মাধ্যমে স্বাধীন বাংলাদেশ প্রতিষ্ঠায় তিনি মূল নেতৃত্ব দেন।',
+      bn: 'ছাত্রজীবন থেকেই তিনি সাধারণ মানুষের অধিকার ও গণতান্ত্রিক রাজনীতির পক্ষে সোচ্চার ছিলেন। নিয়মতান্ত্রিক রাজনীতির পথ ধরে ধাপে ধাপে জনমত গঠন করে তিনি পূর্ব বাংলার স্বাধিকার আন্দোলনকে চূড়ান্ত স্বাধীনতার লক্ষ্যে পৌঁছে দেন।',
       en: 'Dedicated his entire life to the democratic and economic rights of Bengalis—from the 1952 Language Movement and the 1966 Six-Point Charter of Autonomy to leading the 1970 election landslide and the 1971 Liberation War.'
     },
     achievements: {
@@ -87,7 +87,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       ]
     },
     challengesAndCriticisms: {
-      bn: 'জনগণের অধিকারের জন্য লড়াই করতে গিয়ে তিনি জীবনের ৪,৬৮২ দিন (প্রায় ১৩ বছর) কারাগারে কাটিয়েছেন এবং ১৯৬৮ ও ১৯৭১ সালে দুবার ফাঁসির আদেশের মুখোমুখি হয়েছেন। স্বাধীনতার পর যুদ্ধবিধ্বস্ত অর্থনীতি পুনর্গঠন ও ১৯৭৪ সালের দুর্ভিক্ষ মোকাবিলা করতে হয় এবং ১৯৭৫ সালে একদলীয় শাসনব্যবস্থা (বাকশাল) প্রবর্তন নিয়ে সমালোচনার সৃষ্টি হয়। ১৯৭৫ সালের ১৫ আগস্ট এক সামরিক অভ্যুত্থানে তিনি সপরিবারে নিহত হন।',
+      bn: 'জনগণের অধিকারের জন্য লড়াই করতে গিয়ে তিনি জীবনের ৪,৬৮২ দিন (প্রায় ১৩ বছর) পাকিস্তানের কারাগারে কাটিয়েছেন এবং ১৯৬৮ সালের আগরতলা মামলা ও ১৯৭১ সালে সামরিক আদালতে দুবার ফাঁসির আদেশের মুখোমুখি হয়েছেন। তবুও কোনো ভয়ভীতি বা প্রলোভনের কাছে তিনি কখনো মাথানত করেননি। ১৯৭৫ সালের ১৫ আগস্ট এক সামরিক অভ্যুত্থানে তিনি সপরিবারে নিহত হন।',
       en: 'Spent 4,682 days (nearly 13 years) in Pakistani prisons and faced death sentences in the 1968 Agartala case and 1971 treason trial. After independence, he confronted a war-ruined economy, the 1974 famine, and political criticism over the 1975 Fourth Amendment (BAKSHAL) before his assassination on 15 August 1975.'
     },
     legacy: {
@@ -108,7 +108,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       en: 'A deeply reflective, nature-loving humanist who disliked rigid classroom walls, valued creative freedom, and believed in uniting Eastern spiritual wisdom with Western scientific inquiry.'
     },
     mainWork: {
-      bn: 'বাংলা কবিতা, ছোটগল্প ও উপন্যাসকে আধুনিক রূপ দেওয়া, দুই হাজারের বেশি গান রচনা, ষাট বছর বয়সের পর দুই হাজারেরও বেশি ছবি আঁকা এবং শান্তিনিকেতনে বিশ্বভারতী বিশ্ববিদ্যালয় ও কৃষকদের জন্য কৃষি ব্যাংক প্রতিষ্ঠা করা।',
+      bn: 'কবিতা, উপন্যাস, ছোটগল্প, নাটক, প্রবন্ধ ও সঙ্গীত—সাহিত্যের প্রতিটি শাখাকেই তিনি একক প্রতিভায় আধুনিক রূপ দিয়েছেন। এমনকি জীবনের শেষ ভাগে ষাট বছর বয়সের পর তিনি দুই হাজারেরও বেশি আধুনিক চিত্রকর্ম আঁকেন।',
       en: 'Modernized Bengali poetry, novels, and short stories; composed over 2,200 songs; created over 2,000 paintings in his sixties; and founded Visva-Bharati University and rural reconstruction banks for farmers.'
     },
     achievements: {
@@ -147,15 +147,15 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       en: 'Endlessly curious, humble, anti-authoritarian, and witty. Whenever stuck on a hard equation, he played Mozart on his beloved violin "Lina", and he famously declined the presidency of Israel in 1952.'
     },
     mainWork: {
-      bn: '১৯০৫ সালে আলোক-তড়িৎ ক্রিয়া, পরমাণুর অস্তিত্বের প্রমাণ, বিশেষ আপেক্ষিকতা ও ভর-শক্তির সূত্র (E=mc²) প্রকাশ করেন; ১৯১৫ সালে মহাকর্ষের সাধারণ আপেক্ষিকতা তত্ত্ব এবং বাঙালি বিজ্ঞানী সত্যেন্দ্রনাথ বসুর সাথে মিলে বোস-আইনস্টাইন পরিসংখ্যান গড়ে তোলেন।',
+      bn: 'বিশ শতকের শুরুতে চিরায়ত পদার্থবিজ্ঞানের সীমাবদ্ধতা দূর করে তিনি কোয়ান্টাম তত্ত্ব ও আপেক্ষিকতার নতুন দিগন্ত উন্মোচন করেন। পাশাপাশি বাঙালি বিজ্ঞানী সত্যেন্দ্রনাথ বসুর সাথে মিলে তিনি "বোস-আইনস্টাইন কনডেনসেট" ও কোয়ান্টাম পরিসংখ্যানের তাত্ত্বিক ভিত্তি গড়ে তোলেন।',
       en: 'Transformed physics through his 1905 "Miracle Year" papers (photoelectric effect, Brownian motion, Special Relativity, and E=mc²), his 1915 General Theory of Relativity, and Bose-Einstein quantum statistics.'
     },
     achievements: {
       bn: [
         'সুইজারল্যান্ডের পেটেন্ট অফিসে সাধারণ কেরানি হিসেবে কাজের ফাঁকে ১৯০৫ সালে ৪টি ঐতিহাসিক গবেষণাপত্র প্রকাশ করেন',
         '১৯১৫ সালে সাধারণ আপেক্ষিকতা তত্ত্ব দেন, যা ১৯১৯ সালের সূর্যগ্রহণের সময় তারার আলোর বাঁক পর্যবেক্ষণে প্রমাণিত হয়',
-        'আলোক-তড়িৎ ক্রিয়ার সূত্র আবিষ্কারের জন্য ১৯২১ সালে পদার্থবিজ্ঞানে নোবেল পুরস্কার লাভ করেন',
-        'মহাকর্ষীয় তরঙ্গ ও কৃষ্ণগহ্বরের যে ভবিষ্যদ্বাণী তিনি করেছিলেন, তা ১০০ বছর পর ২০১৫ ও ২০১৯ সালে প্রমাণিত হয়'
+        'ফটোইলেকট্রিক ইফেক্ট বা আলোক-তড়িৎ ক্রিয়ার সূত্র আবিষ্কারের জন্য ১৯২১ সালে পদার্থবিজ্ঞানে নোবেল পুরস্কার লাভ করেন',
+        'মহাকর্ষীয় তরঙ্গ ও ব্ল্যাকহোলের যে ভবিষ্যদ্বাণী তিনি করেছিলেন, তা ১০০ বছর পর ২০১৫ ও ২০১৯ সালে প্রমাণিত হয়'
       ],
       en: [
         'Published four groundbreaking papers in 1905 while working as a technical clerk at the Swiss Patent Office',
@@ -169,7 +169,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       en: 'Forced into exile in 1933 when the Nazi regime confiscated his property and burned his books. Fearing Nazi Germany would build an atomic bomb, he signed the 1939 letter to President Roosevelt—a decision he later called his "one great mistake" after Hiroshima, dedicating his final years to nuclear disarmament and the 1955 Russell-Einstein Manifesto.'
     },
     legacy: {
-      bn: 'আজকের সৌরবিদ্যুৎ (সোলার প্যানেল), লেজার প্রযুক্তি ও কৃত্রিম উপগ্রহের দিকনির্দেশনা (জিপিএস) সরাসরি তাঁর আবিষ্কারের ওপর দাঁড়িয়ে আছে। মেধা, কৌতূহল ও বিশ্বশান্তির প্রতীক হিসেবে তিনি বিশ্বে সমাদৃত।',
+      bn: 'আজকের সোলার প্যানেল, লেজার প্রযুক্তি ও জিপিএস নেভিগেশন সরাসরি তাঁর আবিষ্কারের ওপর দাঁড়িয়ে আছে। মেধা, কৌতূহল ও বিশ্বশান্তির প্রতীক হিসেবে তিনি বিশ্বে সমাদৃত।',
       en: 'His equations power modern solar panels, lasers, and GPS satellites, while his name remains the universal symbol of human curiosity, scientific genius, and moral conscience.'
     }
   },
@@ -182,11 +182,11 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       keyContribution: { bn: 'রকেট ও ক্ষেপণাস্ত্র প্রযুক্তি বিকাশ এবং তরুণ সমাজকে অনুপ্রাণিত করা', en: 'Satellite Launch Vehicles, Missile Technology & Youth Inspiration' }
     },
     personalityTraits: {
-      bn: 'তিনি ছিলেন অত্যন্ত বিনয়ী, সাদাসিধে ও শিক্ষার্থীদের প্রতি নিবেদিতপ্রাণ মানুষ। ভারতের রাষ্ট্রপতি হয়েও তিনি খুবই সাধারণ জীবনযাপন করতেন; তাঁর নিজস্ব কোনো বাড়ি বা গাড়ি ছিল না এবং রাষ্ট্রপতির মেয়াদ শেষে মাত্র দুটি সুটকেস ও নিজের বইপত্র নিয়ে ভবন ত্যাগ করেছিলেন।',
+      bn: 'তিনি ছিলেন অত্যন্ত বিনয়ী, সাদাসিধে ও শিক্ষার্থীদের প্রতি নিবেদিতপ্রাণ মানুষ। ভারতের রাষ্ট্রপতি হয়েও তিনি খুবই সাধারণ জীবনযাপন করতেন; তাঁর নিজস্ব কোনো বাড়ি বা বিলাসবহুল সম্পত্তি ছিল না এবং আজীবন তিনি নিজেকে একজন শিক্ষক হিসেবে পরিচয় দিতেই সবচেয়ে বেশি ভালোবাসতেন।',
       en: 'Extraordinarily humble, disciplined, and devoted to students. Even as President of India, he lived austerely, owned no property or television, and left the presidential palace with just two suitcases of clothes and his books.'
     },
     mainWork: {
-      bn: 'ভারতের প্রথম নিজস্ব উপগ্রহ উৎক্ষেপণ রকেট তৈরি ও মহাকাশ গবেষণায় নেতৃত্ব দেন, সাধারণ মানুষের জন্য স্বল্পমূল্যের হার্টের রিং ও পোলিও আক্রান্ত শিশুদের জন্য হালকা কৃত্রিম পায়ের ব্রেস উদ্ভাবন করেন এবং ভারতের ১১তম রাষ্ট্রপতি হিসেবে দায়িত্ব পালন করেন।',
+      bn: 'ভারতের মহাকাশ গবেষণা ও প্রতিরক্ষা প্রযুক্তিকে পরনির্ভরশীলতা থেকে মুক্ত করে নিজস্ব ভিত্তির ওপর দাঁড় করানোয় তিনি মূল নেতৃত্ব দেন। পাশাপাশি মহাকাশ গবেষণার উন্নত প্রযুক্তিকে তিনি সাধারণ মানুষের স্বল্পমূল্যের চিকিৎসা ও গ্রামীণ উন্নয়নে প্রয়োগ করেন।',
       en: 'Directed India\'s first indigenous satellite launch vehicle (SLV-III), led national aerospace and defense programs, co-invented low-cost heart stents and 400g carbon leg braces for polio-affected children, and served as the 11th President of India.'
     },
     achievements: {
@@ -204,7 +204,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       ]
     },
     challengesAndCriticisms: {
-      bn: 'দরিদ্র পরিবারে জন্ম হওয়ায় শৈশবে পড়াশোনার খরচ চালাতে তাঁকে খবরের কাগজ বিক্রি করতে হয়েছিল এবং মাত্র ১টি আসনের ব্যবধানে (৮টি আসনের বিপরীতে ৯ম হওয়ায়) তাঁর বৈমানিক হওয়ার স্বপ্ন ভেঙে যায়। ১৯৭৯ সালে তাঁর নেতৃত্বে প্রথম রকেট উৎক্ষেপণ ব্যর্থ হয়ে বঙ্গোপসাগরে পড়ে যায়, তবে এক বছর পরই তিনি সফল হন। এছাড়া ১৯৯৮ সালের পোখরান পারমাণবিক পরীক্ষায় সমন্বয়কের ভূমিকা পালন করায় শান্তিবাদী মহলে বিতর্ক হয়েছিল।',
+      bn: 'আর্থিক অনটনের কারণে শৈশবে পড়াশোনার খরচ চালাতে তাঁকে কঠোর পরিশ্রম করতে হয়েছিল এবং মাত্র ১টি আসনের ব্যবধানে (৮টি আসনের বিপরীতে ৯ম হওয়ায়) তাঁর বৈমানিক হওয়ার স্বপ্ন ভেঙে যায়। ১৯৭৯ সালে তাঁর নেতৃত্বে প্রথম রকেট উৎক্ষেপণ ব্যর্থ হয়ে বঙ্গোপসাগরে পড়ে যায়, তবে হতাশ না হয়ে এক বছর পরই তিনি সফল হন। এছাড়া ১৯৯৮ সালের পোখরান পারমাণবিক পরীক্ষায় সমন্বয়কের ভূমিকা পালন করায় আন্তর্জাতিক শান্তিবাদী মহলে বিতর্ক হয়েছিল।',
       en: 'Born into poverty in Rameswaram, he sold newspapers as a boy to support his family and had his childhood dream of becoming a fighter pilot crushed when he placed 9th for 8 seats. In August 1979, his first SLV-3 launch failed and crashed into the Bay of Bengal before his triumph a year later, and his coordination of the 1998 Pokhran-II nuclear tests drew debate from international peace advocates.'
     },
     legacy: {
@@ -279,7 +279,7 @@ export function getPersonalityDetail(
     },
     personalityTraits: {
       bn: `${titleBn} ছিলেন অত্যন্ত প্রভাবশালী ব্যক্তিত্ব। তাঁর চরিত্র ও আদর্শ বিভিন্ন দৃষ্টিকোণ থেকে বিশ্লেষিত হয়।`,
-      en: `${titleBn} was an influential historical figure whose personality and choices are analyzed through diverse perspectives.`
+      en: `${titleEn} was an influential historical figure whose personality and choices are analyzed through diverse perspectives.`
     },
     mainWork: {
       bn: textBn || `${titleBn} ইতিহাসের গতিপথে বড় প্রভাব ফেলে গেছেন যা আজও আলোচিত ও পর্যালোচিত হয়।`,

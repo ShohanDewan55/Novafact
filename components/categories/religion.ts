@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const religionCategory: Category = {
   id: 'religion',
   en: 'Religion',
-  bn: 'ধর্ম',
+  bn: 'রিলিজিয়ন',
   ru: 'Религия',
   es: 'Religión',
   zh: '宗教',

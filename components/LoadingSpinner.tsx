@@ -25,7 +25,7 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ text }) => {
               <circle className="dot-3" cx="105" cy="15" r="15" />
           </svg>
       </div>
-       <p className="mt-4 text-slate-600 text-lg">{text}</p>
+       <p className="mt-4 text-slate-600 dark:text-slate-300 text-lg">{text}</p>
     </div>
   );
 };

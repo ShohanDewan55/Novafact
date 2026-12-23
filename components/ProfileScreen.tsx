@@ -163,12 +163,10 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
-                {language === 'bn' ? 'লগইন বা সাইন আপ করুন' : 'Sign in to Novafact'}
+                {TEXT.signInOrUp}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                {language === 'bn'
-                  ? 'আপনার প্রিয় তথ্য এবং হিস্ট্রি সংরক্ষণ করতে সাইন ইন করুন।'
-                  : 'Sync your favorites, reading history, and personalized facts across devices.'}
+                {TEXT.signInToSync}
               </p>
             </div>
             <button
@@ -176,7 +174,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               type="button"
               className="px-6 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm rounded-xl shadow-md transition-all active:scale-95"
             >
-              {language === 'bn' ? 'সাইন ইন / সাইন আপ' : 'Sign In / Sign Up'}
+              {TEXT.signInOrUp}
             </button>
           </div>
         )}
@@ -198,13 +196,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="text-xl">🌐</span>
               <div>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                  {language === 'bn' ? 'ভাষা পরিবর্তন' : 'Language'}
+                  {TEXT.languageLabel}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">{currentLanguageObj.name} ({currentLanguageObj.englishName})</p>
               </div>
             </div>
             <div className="flex items-center gap-2 text-slate-400 dark:text-slate-500 text-sm">
-              <span>›</span>
+              <span className="inline-block rtl:rotate-180">›</span>
             </div>
           </button>
 
@@ -214,7 +212,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="text-xl">{theme === 'dark' ? '🌙' : '☀️'}</span>
               <div>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                  {theme === 'dark' ? (language === 'bn' ? 'ডার্ক মোড' : 'Dark Mode') : (language === 'bn' ? 'লাইট মোড' : 'Light Mode')}
+                  {theme === 'dark' ? TEXT.darkMode : TEXT.lightMode}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   {language === 'bn' ? 'অ্যাপের থিম পরিবর্তন করুন' : 'Switch app theme'}
@@ -256,7 +254,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </p>
               </div>
             </div>
-            <span className="text-slate-400 dark:text-slate-500 text-sm">›</span>
+            <span className="inline-block rtl:rotate-180 text-slate-400 dark:text-slate-500 text-sm">›</span>
           </button>
 
           {/* Favorites */}
@@ -274,7 +272,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </p>
               </div>
             </div>
-            <span className="text-slate-400 dark:text-slate-500 text-sm">›</span>
+            <span className="inline-block rtl:rotate-180 text-slate-400 dark:text-slate-500 text-sm">›</span>
           </button>
         </div>
       </div>
@@ -283,7 +281,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {isAdmin && onNavigateToAdmin && (
         <div className="space-y-2">
           <h3 className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider px-2">
-            {language === 'bn' ? 'এডমিন সেকশন' : 'Admin Control'}
+            {TEXT.adminPanel}
           </h3>
           <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-amber-200 dark:border-amber-800/60 overflow-hidden">
             <button
@@ -295,14 +293,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 <span className="text-xl">⚙️</span>
                 <div>
                   <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
-                    {language === 'bn' ? 'এডমিন মাস্টার কন্ট্রোল প্যানেল' : 'Admin Master Control Panel'}
+                    {TEXT.adminPanel}
                   </p>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     {language === 'bn' ? 'ইউজার, অ্যানালিটিক্স ও ডাটাবেস ম্যানেজমেন্ট' : 'Manage users, custom facts & notices'}
                   </p>
                 </div>
               </div>
-              <span className="text-amber-500 font-bold text-sm">›</span>
+              <span className="inline-block rtl:rotate-180 text-amber-500 font-bold text-sm">›</span>
             </button>
           </div>
         </div>
@@ -311,7 +309,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {/* 5. Others */}
       <div className="space-y-2">
         <h3 className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-2">
-          {language === 'bn' ? 'অন্যান্য' : 'More'}
+          {TEXT.more}
         </h3>
         <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/70 divide-y divide-slate-100 dark:divide-slate-700/60 overflow-hidden">
           {/* Announcement Modal trigger */}
@@ -324,14 +322,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               <span className="text-xl">📢</span>
               <div>
                 <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                  {language === 'bn' ? 'সিস্টেম ঘোষণা' : 'System Announcements'}
+                  {TEXT.systemAnnouncement}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {systemNotice ? (language === 'bn' ? 'নতুন বার্তা রয়েছে' : 'Active announcement available') : (language === 'bn' ? 'কোনো সক্রিয় বার্তা নেই' : 'No active announcements')}
+                  {systemNotice ? TEXT.officialUpdatesSub : TEXT.noActiveAnnouncements}
                 </p>
               </div>
             </div>
-            <span className="text-slate-400 dark:text-slate-500 text-sm">›</span>
+            <span className="inline-block rtl:rotate-180 text-slate-400 dark:text-slate-500 text-sm">›</span>
           </button>
 
           {/* Feedback */}
@@ -348,7 +346,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 </p>
               </div>
             </div>
-            <span className="text-slate-400 dark:text-slate-500 text-sm">›</span>
+            <span className="inline-block rtl:rotate-180 text-slate-400 dark:text-slate-500 text-sm">›</span>
           </a>
         </div>
       </div>
@@ -362,7 +360,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             className="w-full py-3.5 px-4 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/20 dark:hover:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 rounded-2xl font-bold text-sm transition-colors flex items-center justify-center gap-2"
           >
             <span>🚪</span>
-            <span>{language === 'bn' ? 'সাইন আউট করুন' : 'Sign Out'}</span>
+            <span>{TEXT.signOut}</span>
           </button>
         </div>
       )}
@@ -380,7 +378,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700">
               <h3 className="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                 <span>🌐</span>
-                <span>{language === 'bn' ? 'ভাষা নির্বাচন করুন' : 'Select Language'}</span>
+                <span>{TEXT.selectLanguage}</span>
               </h3>
               <button
                 onClick={() => setShowLanguageModal(false)}

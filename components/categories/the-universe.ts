@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const theUniverseCategory: Category = {
   id: 'the-universe',
   en: 'The Universe',
-  bn: 'মহাবিশ্ব',
+  bn: 'দ্য ইউনিভার্স',
   ru: 'Вселенная',
   es: 'El Universo',
   zh: '宇宙',

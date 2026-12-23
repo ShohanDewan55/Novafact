@@ -13,6 +13,8 @@ import { MULTILINGUAL_PERSONALITIES, type MultilingualBiodata } from '../service
 import { useScrollHeader } from '../hooks/useScrollHeader';
 import MarkdownRenderer from './MarkdownRenderer';
 import { cleanDisplayText } from '../services/formatUtils';
+import { UI_TEXT } from './constants';
+import { GLOSSARY_VERSION, matchesSearchWithAliases } from '../services/terminologyGlossary';
 
 interface Props {
   onBack: () => void;
@@ -20,6 +22,8 @@ interface Props {
   isLoading?: boolean;
   onSignInClick?: () => void;
   selectedPersonalityId?: string | null;
+  onSelectPersonality?: (personId: string) => void;
+  onClosePersonality?: () => void;
 }
 
 const PERSONALITY_TEXT: Record<Language, {
@@ -68,7 +72,7 @@ const PERSONALITY_TEXT: Record<Language, {
   },
   bn: {
     back: 'ফিরে যান',
-    badge: 'মহৎ ব্যক্তিত্ব',
+    badge: 'গ্রেট পার্সোনালিটি',
     biodata: 'বায়োডাটা',
     quickBiodata: 'এক নজরে বায়োডাটা',
     lifespan: 'কত বছর বেঁচে ছিলেন',
@@ -80,9 +84,9 @@ const PERSONALITY_TEXT: Record<Language, {
     achievementsTitle: 'জীবনের বড় বড় সফলতা ও অর্জন',
     challengesTitle: 'বিতর্কিত পদক্ষেপ, নীতিগত সমালোচনা ও বৈরী দৃষ্টিভঙ্গি',
     legacyTitle: 'কেন তিনি বিখ্যাত এবং মানুষ কেন মনে রাখে?',
-    heading: 'মহৎ ব্যক্তিত্ব',
+    heading: 'গ্রেট পার্সোনালিটিজ',
     subheading: 'ইতিহাসের মহান মানুষদের জীবনী ও অবদান',
-    searchPlaceholder: 'ব্যক্তিদের অনুসন্ধান করুন',
+    searchPlaceholder: 'পার্সোনালিটি সার্চ করুন...',
     notFound: 'কিছু পাওয়া যায়নি।',
     translateBtn: 'AI দিয়ে অনুবাদ করুন',
     translatingBtn: 'অনুবাদ হচ্ছে...',
@@ -104,7 +108,7 @@ const PERSONALITY_TEXT: Record<Language, {
     legacyTitle: 'वे क्यों प्रसिद्ध और स्मरणीय हैं?',
     heading: 'महान हस्तियां',
     subheading: 'ऐतिहासिक हस्तियों की जीवनियां और योगदान',
-    searchPlaceholder: 'हस्तियों को खोजें...',
+    searchPlaceholder: 'हस्तियां सर्च करें...',
     notFound: 'कोई व्यक्तित्व नहीं मिला।',
     translateBtn: 'हिंदी में अनुवाद करें (AI)',
     translatingBtn: 'अनुवाद हो रहा है...',
@@ -192,7 +196,7 @@ const PERSONALITY_TEXT: Record<Language, {
     legacyTitle: 'لماذا يُذكر إلى اليوم؟',
     heading: 'شخصيات عظيمة',
     subheading: 'السير الذاتية وإسهامات الشخصيات',
-    searchPlaceholder: 'بحث عن الشخصيات...',
+    searchPlaceholder: 'ابحث عن الشخصيات...',
     notFound: 'لم يتم العثور على أي شخصية.',
     translateBtn: 'ترجمة إلى العربية (AI)',
     translatingBtn: 'جارٍ الترجمة...',
@@ -279,7 +283,7 @@ const PERSONALITY_TEXT: Record<Language, {
     challengesTitle: '批判や論争',
     legacyTitle: 'なぜ今も記憶されるのか？',
     heading: '偉大な人物',
-    subheading: '歴史的偉人の伝记と功績',
+    subheading: '歴史的偉人の伝記と功績',
     searchPlaceholder: '人物を検索...',
     notFound: '人物が見つかりませんでした。',
     translateBtn: '日本語に翻訳 (AI)',
@@ -428,11 +432,11 @@ export const getPersonalityDesign = (id: string, titleEn: string = '', titleBn: 
 };
 
 export const PersonalitiesScreen: React.FC<Props> = ({ 
-  onBack, 
   customFacts, 
   isLoading,
   onSignInClick,
   selectedPersonalityId,
+  onSelectPersonality,
 }) => {
   const { language, favorites, onToggleFavorite, readItemIds, onToggleRead, setIsSearching, onShowToast } = useContext(AppContext);
   const { user } = useContext(AuthContext);
@@ -441,12 +445,14 @@ export const PersonalitiesScreen: React.FC<Props> = ({
   
   const [searchQuery, setSearchQuery] = useState('');
   const [isInputFocused, setIsInputFocused] = useState(false);
-  const [selectedMind, setSelectedMind] = useState<Fact | null>(null);
+  const [localSelectedMindId, setLocalSelectedMindId] = useState<string | null>(null);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [showBiodata, setShowBiodata] = useState(false);
   const [translatedMap, setTranslatedMap] = useState<Record<string, Record<string, string>>>({});
   const [isTranslating, setIsTranslating] = useState(false);
   const [showTranslated, setShowTranslated] = useState(true);
+
+  const effectivePersonId = selectedPersonalityId !== undefined ? selectedPersonalityId : localSelectedMindId;
 
   useEffect(() => {
     if (!activeMenuId) return;
@@ -456,25 +462,29 @@ export const PersonalitiesScreen: React.FC<Props> = ({
   }, [activeMenuId]);
 
   useEffect(() => {
-    const isActivelySearching = searchQuery.trim().length > 0 || isInputFocused;
+    const isActivelySearching = !effectivePersonId && isInputFocused;
     setIsSearching(isActivelySearching);
     return () => {
       setIsSearching(false);
     };
-  }, [searchQuery, isInputFocused, setIsSearching]);
+  }, [effectivePersonId, isInputFocused, setIsSearching]);
 
   const handleOpenMind = (person: Fact) => {
-    setSelectedMind(person);
+    setShowBiodata(false);
+    setActiveMenuId(null);
+    if (onSelectPersonality) {
+      onSelectPersonality(person.id);
+    } else {
+      setLocalSelectedMindId(person.id);
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      window.dispatchEvent(new CustomEvent('novafact:programmatic-scroll', { detail: { y: 0 } }));
+    }
   };
 
   useEffect(() => {
-    if (selectedPersonalityId && customFacts.length > 0) {
-      const found = customFacts.find(f => f.id === selectedPersonalityId);
-      if (found) {
-        handleOpenMind(found);
-      }
-    }
-  }, [selectedPersonalityId, customFacts]);
+    setShowBiodata(false);
+    setActiveMenuId(null);
+  }, [selectedPersonalityId]);
 
   const personalities = customFacts.filter(f => {
     if (!f.category || typeof f.category !== 'string') return false;
@@ -509,16 +519,21 @@ export const PersonalitiesScreen: React.FC<Props> = ({
     const titleBn = typeof p.title === 'string' ? p.title.toLowerCase() : (p.title?.bn?.toLowerCase() || '');
     const titleLoc = getVal(p.title, p.id, 'title').toLowerCase();
     const subtitleLoc = getVal(p.subtitle, p.id, 'subtitle').toLowerCase();
-    return titleEn.includes(q) || titleBn.includes(q) || titleLoc.includes(q) || subtitleLoc.includes(q);
+    return (
+      matchesSearchWithAliases(titleEn, q, language) ||
+      matchesSearchWithAliases(titleBn, q, language) ||
+      matchesSearchWithAliases(titleLoc, q, language) ||
+      matchesSearchWithAliases(subtitleLoc, q, language)
+    );
   });
 
   const handleSharePersonality = (person: Fact, name?: string, subtitle?: string, bioText?: string) => {
-    const isBn = language === 'bn';
+    const uiText = UI_TEXT[language] || UI_TEXT.en;
     const personName = cleanDisplayText(name || getVal(person.title, person.id, 'title') || person.id);
     const profession = cleanDisplayText(subtitle || getVal(person.subtitle, person.id, 'subtitle') || '');
     const rawDesc = bioText || (typeof person.text === 'object' ? getVal(person.text) : (person.text || ''));
     const desc = typeof rawDesc === 'string' ? cleanDisplayText(rawDesc) : '';
-    const footer = isBn ? 'আরো তথ্য জানতে ডাউনলোড করুন Novafact app' : 'Download Novafact app to learn more';
+    const footer = uiText.downloadAppFooter;
     
     const lines: string[] = [personName];
     if (profession) lines.push(profession);
@@ -531,21 +546,22 @@ export const PersonalitiesScreen: React.FC<Props> = ({
       navigator.share({ title: `Novafact - ${personName}`, text: shareText }).catch(() => {});
     } else {
       navigator.clipboard.writeText(shareText);
-      onShowToast(isBn ? 'তথ্য কপি করা হয়েছে!' : 'Copied to clipboard!');
+      onShowToast(uiText.copied);
     }
   };
 
-  const activeMind = selectedMind ? (personalities.find(p => p.id === selectedMind.id) || selectedMind) : null;
+  const activeMind = effectivePersonId
+    ? (personalities.find(p => p.id === effectivePersonId) || customFacts.find(f => f.id === effectivePersonId) || null)
+    : null;
   const { 
-    headerClasses: detailHeaderClasses, 
-    headerContentClasses: detailContentClasses, 
-    floatingBackButtonClasses: detailBackButtonClasses 
-  } = useScrollHeader({ resetTrigger: activeMind?.id });
+    isAtTop: isDetailAtTop,
+    isVisible: isDetailVisible,
+  } = useScrollHeader({ resetTrigger: activeMind?.id || 'none' });
   const { 
-    headerClasses: listHeaderClasses, 
-    headerContentClasses: listContentClasses, 
-    floatingBackButtonClasses: listBackButtonClasses 
-  } = useScrollHeader({ resetTrigger: 'personality_list' });
+    isAtTop: isListAtTop,
+    isVisible: isListVisible,
+    headerContentClasses: listContentClasses 
+  } = useScrollHeader({ resetTrigger: activeMind ? 'personality_detail' : 'personality_list' });
 
   // Restore cached translation from localStorage
   useEffect(() => {
@@ -553,7 +569,7 @@ export const PersonalitiesScreen: React.FC<Props> = ({
       const cacheKey = `${activeMind.id}_${language}`;
       if (!translatedMap[cacheKey]) {
         try {
-          const cached = localStorage.getItem(`novafact_pers_${cacheKey}`);
+          const cached = localStorage.getItem(`novafact_pers_v${GLOSSARY_VERSION}_${cacheKey}`);
           if (cached) {
             setTranslatedMap(prev => ({ ...prev, [cacheKey]: JSON.parse(cached) }));
           }
@@ -615,7 +631,7 @@ export const PersonalitiesScreen: React.FC<Props> = ({
           [cacheKey]: trObj
         }));
         try {
-          localStorage.setItem(`novafact_pers_${cacheKey}`, JSON.stringify(trObj));
+          localStorage.setItem(`novafact_pers_v${GLOSSARY_VERSION}_${cacheKey}`, JSON.stringify(trObj));
         } catch {}
         setShowTranslated(true);
       } catch (err) {
@@ -682,7 +698,6 @@ export const PersonalitiesScreen: React.FC<Props> = ({
     const lessonsLearnedList = getStrictDeepList(deepProfile.lessonsLearned);
     const historicalNuanceText = getStrictDeepText(deepProfile.historicalNuance, 'historicalNuance');
     const relatedPeopleList = getStrictDeepList(deepProfile.relatedPeople);
-    const relatedBooksList = getStrictDeepList(deepProfile.relatedBooks);
     const relatedTopicsList = getStrictDeepList(deepProfile.relatedTopics);
     const timelineEvents = (deepProfile.timeline || [])
       .map(item => ({
@@ -690,7 +705,6 @@ export const PersonalitiesScreen: React.FC<Props> = ({
         text: item.event?.[language]?.trim() || ''
       }))
       .filter(item => item.year && item.text);
-    const verifiedSources = deepProfile.sources || [];
 
     const rawMindText = typeof activeMind.text === 'string'
       ? activeMind.text
@@ -729,20 +743,34 @@ export const PersonalitiesScreen: React.FC<Props> = ({
     });
 
     const findMatchedPersonality = (personLabel: string): Fact | undefined => {
-      const cleanLabel = personLabel.replace(/\(.*?\)/g, '').trim().toLowerCase();
+      const cleanLabel = personLabel.replace(/\(.*?\)/g, '').trim().normalize('NFC').toLowerCase();
       if (!cleanLabel) return undefined;
 
       return personalities.find(p => {
         if (p.id === activeMind.id) return false;
-        const tEn = (typeof p.title === 'string' ? p.title : (p.title?.en || '')).toLowerCase();
-        const tBn = (typeof p.title === 'string' ? p.title : (p.title?.bn || '')).toLowerCase();
-        const tLoc = (MULTILINGUAL_PERSONALITIES[p.id]?.title?.[language] || '').toLowerCase();
 
-        if ((tEn && (cleanLabel.includes(tEn) || tEn.includes(cleanLabel))) ||
-            (tBn && (cleanLabel.includes(tBn) || tBn.includes(cleanLabel))) ||
-            (tLoc && (cleanLabel.includes(tLoc) || tLoc.includes(cleanLabel)))) {
-          return true;
+        const candidateTitles: string[] = [];
+        if (typeof p.title === 'string') {
+          candidateTitles.push(p.title);
+        } else if (p.title && typeof p.title === 'object') {
+          Object.values(p.title).forEach(t => {
+            if (typeof t === 'string' && t.trim()) candidateTitles.push(t);
+          });
         }
+        const mlTitles = MULTILINGUAL_PERSONALITIES[p.id]?.title;
+        if (mlTitles) {
+          Object.values(mlTitles).forEach(t => {
+            if (typeof t === 'string' && t.trim()) candidateTitles.push(t);
+          });
+        }
+
+        const matchedByTitle = candidateTitles.some(rawTitle => {
+          const normTitle = rawTitle.normalize('NFC').toLowerCase().trim();
+          if (!normTitle) return false;
+          if (cleanLabel.includes(normTitle) || normTitle.includes(cleanLabel)) return true;
+          return matchesSearchWithAliases(normTitle, cleanLabel, language);
+        });
+        if (matchedByTitle) return true;
 
         if (p.id === 'pers-tagore' && /(tagore|রবীন্দ্রনাথ|ঠাকুর|тагор|泰戈尔|طاغور|タゴール|타고르)/i.test(cleanLabel)) return true;
         if (p.id === 'pers-kazi-nazrul' && /(nazrul|নজরুল|назрул|纳兹鲁尔|نذر الإسلام|ナズルル|나즈룰)/i.test(cleanLabel)) return true;
@@ -754,42 +782,45 @@ export const PersonalitiesScreen: React.FC<Props> = ({
       });
     };
 
+    const isDetailMenuOpen = activeMenuId === 'detail_' + activeMind.id;
+    const showDetailMenuControl = isDetailAtTop || isDetailVisible || isDetailMenuOpen;
+
     return (
       <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 animate-fade-in">
-        {/* Auto-Hiding Sticky Top Header on Scroll */}
-        <div className={`${detailHeaderClasses} -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 mb-6 flex items-center justify-between`}>
-          <button
-            type="button"
-            onClick={() => setSelectedMind(null)}
-            className={detailBackButtonClasses}
-            aria-label="Go back"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
-          {/* 3-dot menu button in detail view - only visible when at the very top */}
-          <div className={`relative ${detailContentClasses}`}>
+        {/* Sticky Top Header: Solid bar at top, compact floating 3-dot control on upward scroll */}
+        <div
+          className={`sticky top-0 z-30 transition-all duration-300 ease-in-out -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 mb-6 flex items-center justify-end ${
+            isDetailAtTop
+              ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xs border-b border-slate-200/80 dark:border-slate-800 translate-y-0 opacity-100'
+              : showDetailMenuControl
+              ? 'bg-transparent border-transparent shadow-none translate-y-0 opacity-100 pointer-events-none'
+              : 'bg-transparent border-transparent shadow-none -translate-y-full opacity-0 pointer-events-none'
+          }`}
+        >
+          <div className="relative pointer-events-auto">
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                setActiveMenuId(activeMenuId === 'detail_' + activeMind.id ? null : 'detail_' + activeMind.id);
+                setActiveMenuId(isDetailMenuOpen ? null : 'detail_' + activeMind.id);
               }}
-              className="p-2 rounded-full text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-              aria-label="Options"
-              title={isBn ? "বিকল্প মেনু" : "Options"}
+              className={`p-2 rounded-full transition-colors cursor-pointer ${
+                isDetailAtTop
+                  ? 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  : 'bg-white/90 dark:bg-slate-800/90 backdrop-blur-md text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-slate-700/80 shadow-md'
+              }`}
+              aria-label={(UI_TEXT[language] || UI_TEXT.en).optionsMenu}
+              title={(UI_TEXT[language] || UI_TEXT.en).optionsMenu}
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 12a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0-14a1 1 0 110-2 1 1 0 010 2z" />
               </svg>
             </button>
 
-            {activeMenuId === 'detail_' + activeMind.id && (
+            {isDetailMenuOpen && (
               <div 
                 onClick={(e) => e.stopPropagation()}
-                className="absolute right-0 top-full mt-1.5 w-36 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-1 z-50 animate-fade-in text-[11px] font-medium"
+                className="absolute end-0 top-full mt-1.5 w-36 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-1 z-50 animate-fade-in text-[11px] font-medium"
               >
                 {/* Toggle Read */}
                 <button
@@ -798,15 +829,15 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                     onToggleRead(activeMind.id);
                     setActiveMenuId(null);
                   }}
-                  className="w-full px-2.5 py-1.5 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  className="w-full px-2.5 py-1.5 text-start flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                 >
                   <svg className={`w-3.5 h-3.5 shrink-0 ${readItemIds?.includes(activeMind.id) ? 'text-emerald-500' : 'text-slate-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                   <span className="truncate">
                     {readItemIds?.includes(activeMind.id) 
-                      ? (isBn ? 'পড়া বাকি' : 'Mark Unread')
-                      : (isBn ? 'পড়া হয়েছে' : 'Mark as Read')
+                      ? (UI_TEXT[language] || UI_TEXT.en).markUnread
+                      : (UI_TEXT[language] || UI_TEXT.en).markAsRead
                     }
                   </span>
                 </button>
@@ -818,15 +849,15 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                     onToggleFavorite(activeMind);
                     setActiveMenuId(null);
                   }}
-                  className="w-full px-2.5 py-1.5 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  className="w-full px-2.5 py-1.5 text-start flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                 >
                   <span className={`text-xs shrink-0 leading-none ${favorites.some(f => f.id === activeMind.id) ? 'text-amber-500' : 'text-slate-400'}`}>
                     {favorites.some(f => f.id === activeMind.id) ? '★' : '☆'}
                   </span>
                   <span className="truncate">
                     {favorites.some(f => f.id === activeMind.id) 
-                      ? (isBn ? 'ফেভারিট সরান' : 'Remove Fav')
-                      : (isBn ? 'ফেভারিটে যোগ' : 'Add to Fav')
+                      ? (UI_TEXT[language] || UI_TEXT.en).removeFav
+                      : (UI_TEXT[language] || UI_TEXT.en).addToFav
                     }
                   </span>
                 </button>
@@ -838,12 +869,12 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                     handleSharePersonality(activeMind, name, subtitle, articleMarkdown);
                     setActiveMenuId(null);
                   }}
-                  className="w-full px-2.5 py-1.5 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                  className="w-full px-2.5 py-1.5 text-start flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12s-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
                   </svg>
-                  <span className="truncate">{isBn ? 'শেয়ার করুন' : 'Share'}</span>
+                  <span className="truncate">{(UI_TEXT[language] || UI_TEXT.en).share}</span>
                 </button>
               </div>
             )}
@@ -852,7 +883,7 @@ export const PersonalitiesScreen: React.FC<Props> = ({
 
         <div className="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden shadow-xl border border-slate-200 dark:border-slate-700 space-y-0">
           {/* Top Banner Header */}
-          <div className={`p-6 sm:p-8 w-full bg-gradient-to-r ${design.bg} text-white relative flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left`}>
+          <div className={`p-6 sm:p-8 w-full bg-gradient-to-r ${design.bg} text-white relative flex flex-col sm:flex-row items-center gap-6 text-center sm:text-start`}>
             <div className="w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0">
               {design.svg}
             </div>
@@ -947,184 +978,67 @@ export const PersonalitiesScreen: React.FC<Props> = ({
               <MarkdownRenderer text={articleMarkdown} cleanEditorial />
             </div>
 
-            {/* Footer: Clickable Related Personalities, Related Topics & Verified Sources */}
-            {(relatedPeopleList.length > 0 || relatedTopicsList.length > 0 || verifiedSources.length > 0) && (
-              <div className="pt-8 mt-8 border-t border-slate-200 dark:border-slate-700/80 space-y-6">
-                {(relatedPeopleList.length > 0 || relatedTopicsList.length > 0) && (
-                  <div className="space-y-4">
-                    <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                      <span>{deepLabels.connectionsHeading}</span>
-                    </h3>
+            {/* Footer: Clickable Related Personalities & Related Topics */}
+            {(relatedPeopleList.length > 0 || relatedTopicsList.length > 0) && (
+              <div className="pt-8 mt-8 border-t border-slate-200 dark:border-slate-700/80 space-y-4">
+                <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                  <span>{deepLabels.connectionsHeading}</span>
+                </h3>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {relatedPeopleList.length > 0 && (
-                        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70">
-                          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
-                            {deepLabels.relatedPeopleTitle}
-                          </div>
-                          <div className="flex flex-wrap gap-1.5">
-                            {relatedPeopleList.map((personName, idx) => {
-                              const matchedPerson = findMatchedPersonality(personName);
-                              if (matchedPerson) {
-                                return (
-                                  <button
-                                    key={idx}
-                                    type="button"
-                                    onClick={() => {
-                                      handleOpenMind(matchedPerson);
-                                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                                    }}
-                                    className="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
-                                    title={isBn ? 'ট্যাপ করে প্রোফাইল দেখুন' : 'Tap to open profile'}
-                                  >
-                                    <span>{personName}</span>
-                                    <span className="text-[10px]">↗</span>
-                                  </button>
-                                );
-                              }
-                              return (
-                                <span
-                                  key={idx}
-                                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium"
-                                >
-                                  {personName}
-                                </span>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-
-                      {relatedTopicsList.length > 0 && (
-                        <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70">
-                          <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
-                            {deepLabels.relatedTopicsTitle}
-                          </div>
-                          <div className="flex flex-wrap gap-1.5">
-                            {relatedTopicsList.map((topicName, idx) => (
-                              <span
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {relatedPeopleList.length > 0 && (
+                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70">
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                        {deepLabels.relatedPeopleTitle}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {relatedPeopleList.map((personName, idx) => {
+                          const matchedPerson = findMatchedPersonality(personName);
+                          if (matchedPerson) {
+                            return (
+                              <button
                                 key={idx}
-                                className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium"
+                                type="button"
+                                onClick={() => handleOpenMind(matchedPerson)}
+                                className="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-900 dark:text-amber-300 border border-amber-500/30 text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                                title={(UI_TEXT[language] || UI_TEXT.en).clickToView}
                               >
-                                {topicName}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      )}
+                                <span>{personName}</span>
+                                <span className="text-[10px] inline-block rtl:-scale-x-100">↗</span>
+                              </button>
+                            );
+                          }
+                          return (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium"
+                            >
+                              {personName}
+                            </span>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                {verifiedSources.length > 0 && (
-                  <div>
-                    <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2 mb-3">
-                      <span>{deepLabels.sourcesTitle}</span>
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {(isBn
-                        ? (() => {
-                            const bnSourcesMap: Record<string, Array<{ title: string; authorOrOrg?: string; year?: string }>> = {
-                              'pers-kazi-nazrul': [
-                                {
-                                  title: 'কাজী নজরুল ইসলাম: জীবন ও সাহিত্য',
-                                  authorOrOrg: 'রফিকুল ইসলাম (বাংলা একাডেমি ও কবি নজরুল ইনস্টিটিউট)',
-                                },
-                                {
-                                  title: 'নজরুল-রচনাবলী (খণ্ড ১–১২)',
-                                  authorOrOrg: 'বাংলা একাডেমি, ঢাকা',
-                                  year: '১৯৯৩',
-                                },
-                                {
-                                  title: 'কাজী নজরুল ইসলাম (জীবনী ও বিশ্বকোষীয় নিবন্ধ)',
-                                  authorOrOrg: 'বাংলাপিডিয়া ও এনসাইক্লোপিডিয়া ব্রিটানিকা',
-                                },
-                              ],
-                              'pers-bangabandhu': [
-                                {
-                                  title: 'অসমাপ্ত আত্মজীবনী ও কারাগারের রোজনামচা',
-                                  authorOrOrg: 'শেখ মুজিবুর রহমান (দি ইউনিভার্সিটি প্রেস লিমিটেড ও বাংলা একাডেমি)',
-                                  year: '২০১২, ২০১৭',
-                                },
-                                {
-                                  title: 'বাংলাদেশের স্বাধীনতা যুদ্ধ: দলিলপত্র (খণ্ড ১–১৫)',
-                                  authorOrOrg: 'গণপ্রজাতন্ত্রী বাংলাদেশ সরকার',
-                                  year: '১৯৮২',
-                                },
-                                {
-                                  title: 'শেখ মুজিবুর রহমান (জীবনী ও বিশ্বকোষীয় নিবন্ধ)',
-                                  authorOrOrg: 'বাংলাপিডিয়া ও এনসাইক্লোপিডিয়া ব্রিটানিকা',
-                                },
-                              ],
-                              'pers-tagore': [
-                                {
-                                  title: 'রবীন্দ্রজীবনী (খণ্ড ১–৪)',
-                                  authorOrOrg: 'প্রভাতকুমার মুখোপাধ্যায় (বিশ্বভারতী গ্রন্থনবিভাগ)',
-                                },
-                                {
-                                  title: 'সাহিত্যে নোবেল পুরস্কার ১৯১৩ (আর্কাইভ ও সাইটেশন)',
-                                  authorOrOrg: 'দ্য নোবেল ফাউন্ডেশন, স্টকহোম',
-                                  year: '১৯১৩',
-                                },
-                                {
-                                  title: 'রবীন্দ্রনাথ ঠাকুর (জীবনী ও বিশ্বকোষীয় নিবন্ধ)',
-                                  authorOrOrg: 'বাংলাপিডিয়া ও এনসাইক্লোপিডিয়া ব্রিটানিকা',
-                                },
-                              ],
-                              'pers-einstein': [
-                                {
-                                  title: 'আলবার্ট আইনস্টাইন: পদার্থবিজ্ঞানে নোবেল পুরস্কার ১৯২১',
-                                  authorOrOrg: 'দ্য নোবেল ফাউন্ডেশন ও রয়্যাল সুইডিশ একাডেমি অব সায়েন্সেস',
-                                  year: '১৯২১',
-                                },
-                                {
-                                  title: 'দ্য কালেক্টেড পেপারস অব আলবার্ট আইনস্টাইন',
-                                  authorOrOrg: 'প্রিন্সটন ইউনিভার্সিটি প্রেস ও হিব্রু ইউনিভার্সিটি আর্কাইভস',
-                                },
-                                {
-                                  title: 'আইনস্টাইন: হিজ লাইফ অ্যান্ড ইউনিভার্স',
-                                  authorOrOrg: 'ওয়াল্টার আইজ্যাকসন (সাইমন অ্যান্ড শুস্টার)',
-                                  year: '২০০৭',
-                                },
-                              ],
-                              'pers-apjadbul': [
-                                {
-                                  title: 'উইংস অব ফায়ার (অগ্নিপক্ষ: আত্মজীবনী)',
-                                  authorOrOrg: 'এ. পি. জে. আব্দুল কালাম ও অরুণ তিওয়ারি (ইউনিভার্সিটিজ প্রেস)',
-                                  year: '১৯৯৯',
-                                },
-                                {
-                                  title: 'ড. এ. পি. জে. আব্দুল কালাম: প্রাক্তন রাষ্ট্রপতিদের আর্কাইভ',
-                                  authorOrOrg: 'রাষ্ট্রপতি ভবন ও ইসরো আর্কাইভ, ভারত সরকার',
-                                },
-                                {
-                                  title: 'এ. পি. জে. আব্দুল কালাম (জীবনী ও বিশ্বকোষীয় নিবন্ধ)',
-                                  authorOrOrg: 'এনসাইক্লোপিডিয়া ব্রিটানিকা',
-                                },
-                              ],
-                            };
-                            return bnSourcesMap[activeMind.id] || verifiedSources;
-                          })()
-                        : verifiedSources
-                      ).map((src, idx) => (
-                        <div
-                          key={idx}
-                          className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-700/60 text-xs"
-                        >
-                          <div className="font-bold text-slate-800 dark:text-slate-200 leading-snug">
-                            {src.title}
-                          </div>
-                          {(src.authorOrOrg || src.year) && (
-                            <div className="text-slate-500 dark:text-slate-400 mt-1">
-                              {src.authorOrOrg}
-                              {src.authorOrOrg && src.year ? ` (${src.year})` : src.year || ''}
-                            </div>
-                          )}
-                        </div>
-                      ))}
+                  {relatedTopicsList.length > 0 && (
+                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70">
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                        {deepLabels.relatedTopicsTitle}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {relatedTopicsList.map((topicName, idx) => (
+                          <span
+                            key={idx}
+                            className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium"
+                          >
+                            {topicName}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
             )}
           </div>
@@ -1133,32 +1047,31 @@ export const PersonalitiesScreen: React.FC<Props> = ({
     );
   }
 
+  const showCompactSearch = !isListAtTop && (isListVisible || isInputFocused);
+  const stickyListHeaderClass = isListAtTop
+    ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-xs border-b border-slate-200/80 dark:border-slate-800 translate-y-0 opacity-100'
+    : showCompactSearch
+    ? 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-xs border-b border-slate-200/70 dark:border-slate-800/80 translate-y-0 opacity-100'
+    : 'bg-transparent border-transparent shadow-none -translate-y-full opacity-0 pointer-events-none';
+
   return (
     <div className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 animate-fade-in pb-20 sm:pb-28">
-      {/* Auto-Hiding Sticky Top Header on Scroll */}
-      <div className={`${listHeaderClasses} -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4`}>
-        <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={onBack}
-            className={listBackButtonClasses}
-            aria-label="Go back"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <div className={listContentClasses}>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
-              {text.heading}
-            </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              {text.subheading}
-            </p>
+      {/* Sticky Top Header: Full at top, compact search reveals on upward scroll */}
+      <div className={`sticky top-0 z-30 transition-all duration-300 ease-in-out ${stickyListHeaderClass} -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 mb-8 flex flex-col md:flex-row md:items-center ${isListAtTop ? 'justify-between gap-4' : 'justify-end'}`}>
+        {isListAtTop && (
+          <div className="flex items-center gap-4">
+            <div className={listContentClasses}>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100">
+                {text.heading}
+              </h1>
+              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                {text.subheading}
+              </p>
+            </div>
           </div>
-        </div>
+        )}
 
-        <div className={`relative w-full sm:w-64 md:w-64 ${listContentClasses}`}>
+        <div className={`relative w-full ${isListAtTop ? 'sm:w-64 md:w-64' : 'sm:w-72'}`}>
           <input
             type="text"
             placeholder={text.searchPlaceholder}
@@ -1166,19 +1079,20 @@ export const PersonalitiesScreen: React.FC<Props> = ({
             onFocus={() => setIsInputFocused(true)}
             onBlur={() => setIsInputFocused(false)}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 dark:text-white outline-none transition-shadow shadow-sm"
+            className="w-full ps-10 pe-9 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl text-sm focus:ring-2 focus:ring-amber-500 dark:text-white outline-none transition-shadow shadow-sm"
           />
-          <svg className="w-5 h-5 text-slate-400 absolute left-3 top-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-5 h-5 text-slate-400 absolute start-3 top-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           {searchQuery && (
             <button
               type="button"
+              onMouseDown={(e) => e.preventDefault()}
               onClick={() => {
                 setSearchQuery('');
                 setIsInputFocused(false);
               }}
-              className="absolute right-2.5 top-2.5 p-0.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+              className="absolute end-2.5 top-2.5 p-0.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
               aria-label="Clear search"
               title="Clear search"
             >
@@ -1201,7 +1115,7 @@ export const PersonalitiesScreen: React.FC<Props> = ({
           return (
             <div
               key={person.id}
-              className="group relative flex flex-col text-left"
+              className="group relative flex flex-col text-start"
             >
               {/* Full portrait/editorial cover card */}
               <div 
@@ -1212,17 +1126,17 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                 
                 {/* Mark on cover when marked as read */}
                 {isRead && (
-                  <div className="absolute top-2.5 right-2.5 z-20 flex items-center gap-1 bg-emerald-600/95 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full shadow-md border border-emerald-300/40 backdrop-blur-xs">
+                  <div className="absolute top-2.5 end-2.5 z-20 flex items-center gap-1 bg-emerald-600/95 text-white text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full shadow-md border border-emerald-300/40 backdrop-blur-xs">
                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>{isBn ? 'পড়া হয়েছে' : 'Read'}</span>
+                    <span>{(UI_TEXT[language] || UI_TEXT.en).readBadge}</span>
                   </div>
                 )}
 
                 {/* Mark when in favorites */}
                 {isFav && (
-                  <div className="absolute top-2.5 left-3 z-20 flex items-center justify-center w-5 h-5 rounded-full bg-amber-500/90 text-white text-[11px] font-bold shadow-md">
+                  <div className="absolute top-2.5 start-3 z-20 flex items-center justify-center w-5 h-5 rounded-full bg-amber-500/90 text-white text-[11px] font-bold shadow-md">
                     ★
                   </div>
                 )}
@@ -1258,8 +1172,8 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                       setActiveMenuId(activeMenuId === person.id ? null : person.id);
                     }}
                     className="p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition-colors cursor-pointer"
-                    aria-label="Options"
-                    title={isBn ? "বিকল্প মেনু" : "Options"}
+                    aria-label={(UI_TEXT[language] || UI_TEXT.en).optionsMenu}
+                    title={(UI_TEXT[language] || UI_TEXT.en).optionsMenu}
                   >
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 12a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0-14a1 1 0 110-2 1 1 0 010 2z" />
@@ -1269,7 +1183,7 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                   {activeMenuId === person.id && (
                     <div 
                       onClick={(e) => e.stopPropagation()}
-                      className="absolute right-0 bottom-full mb-1.5 w-36 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-1 z-50 animate-fade-in text-[11px] font-medium"
+                      className="absolute end-0 bottom-full mb-1.5 w-36 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 py-1 z-50 animate-fade-in text-[11px] font-medium"
                     >
                       {/* Toggle Read */}
                       <button
@@ -1278,15 +1192,15 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                           onToggleRead(person.id);
                           setActiveMenuId(null);
                         }}
-                        className="w-full px-2.5 py-1.5 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                        className="w-full px-2.5 py-1.5 text-start flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                       >
                         <svg className={`w-3.5 h-3.5 shrink-0 ${isRead ? 'text-emerald-500' : 'text-slate-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         <span className="truncate">
                           {isRead 
-                            ? (isBn ? 'পড়া বাকি' : 'Mark Unread')
-                            : (isBn ? 'পড়া হয়েছে' : 'Mark as Read')
+                            ? (UI_TEXT[language] || UI_TEXT.en).markUnread
+                            : (UI_TEXT[language] || UI_TEXT.en).markAsRead
                           }
                         </span>
                       </button>
@@ -1298,15 +1212,15 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                           onToggleFavorite(person);
                           setActiveMenuId(null);
                         }}
-                        className="w-full px-2.5 py-1.5 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                        className="w-full px-2.5 py-1.5 text-start flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                       >
                         <span className={`text-xs shrink-0 leading-none ${isFav ? 'text-amber-500' : 'text-slate-400'}`}>
                           {isFav ? '★' : '☆'}
                         </span>
                         <span className="truncate">
                           {isFav 
-                            ? (isBn ? 'ফেভারিট সরান' : 'Remove Fav')
-                            : (isBn ? 'ফেভারিটে যোগ' : 'Add to Fav')
+                            ? (UI_TEXT[language] || UI_TEXT.en).removeFav
+                            : (UI_TEXT[language] || UI_TEXT.en).addToFav
                           }
                         </span>
                       </button>
@@ -1318,12 +1232,12 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                           handleSharePersonality(person, name, subtitle);
                           setActiveMenuId(null);
                         }}
-                        className="w-full px-2.5 py-1.5 text-left flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                        className="w-full px-2.5 py-1.5 text-start flex items-center gap-2 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
                       >
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12s-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
                         </svg>
-                        <span className="truncate">{isBn ? 'শেয়ার করুন' : 'Share'}</span>
+                        <span className="truncate">{(UI_TEXT[language] || UI_TEXT.en).share}</span>
                       </button>
                     </div>
                   )}

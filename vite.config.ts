@@ -18,6 +18,35 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
+      },
+      build: {
+        rollupOptions: {
+          output: {
+            manualChunks(id) {
+              if (id.includes('node_modules/firebase') || id.includes('node_modules/@firebase')) {
+                return 'vendor-firebase';
+              }
+              if (id.includes('node_modules/lucide-react')) {
+                return 'vendor-icons';
+              }
+              if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+                return 'vendor-react';
+              }
+              if (id.includes('services/bookSummaries/') || id.includes('services/multilingualBookSummaries')) {
+                return 'data-books';
+              }
+              if (id.includes('services/personalityDeepProfilesData') || id.includes('services/personalityDeepData')) {
+                return 'data-personalities';
+              }
+              if (id.includes('services/multilingualOfficialData')) {
+                return 'data-official';
+              }
+              if (id.includes('services/fallbackData')) {
+                return 'data-fallback';
+              }
+            }
+          }
+        }
       }
     };
 });

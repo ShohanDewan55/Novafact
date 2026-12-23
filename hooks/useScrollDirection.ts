@@ -16,6 +16,7 @@ export const useScrollDirection = ({
   const [scrollDirection, setScrollDirection] = useState<ScrollDirection>('up');
   const prevScrollY = useRef<number>(0);
   const rafId = useRef<number | null>(null);
+  const programmaticGuardUntilRef = useRef<number>(0);
 
   // Force 'up' whenever the resetTrigger (like currentView or selectedCategory) changes
   useEffect(() => {
@@ -26,12 +27,28 @@ export const useScrollDirection = ({
   useEffect(() => {
     prevScrollY.current = window.scrollY || 0;
 
+    const handleProgrammaticScroll = () => {
+      if (rafId.current !== null) {
+        window.cancelAnimationFrame(rafId.current);
+        rafId.current = null;
+      }
+      programmaticGuardUntilRef.current = performance.now() + 100;
+      prevScrollY.current = window.scrollY || 0;
+      setScrollDirection('up');
+    };
+
     const handleScroll = () => {
       if (rafId.current !== null) return;
 
       rafId.current = window.requestAnimationFrame(() => {
         rafId.current = null;
         const currentScrollY = window.scrollY || 0;
+
+        if (performance.now() < programmaticGuardUntilRef.current) {
+          prevScrollY.current = currentScrollY;
+          setScrollDirection('up');
+          return;
+        }
 
         // When near the top of the page, always show header and nav
         if (currentScrollY <= topThreshold) {
@@ -59,9 +76,11 @@ export const useScrollDirection = ({
       });
     };
 
+    window.addEventListener('novafact:programmatic-scroll', handleProgrammaticScroll);
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
+      window.removeEventListener('novafact:programmatic-scroll', handleProgrammaticScroll);
       window.removeEventListener('scroll', handleScroll);
       if (rafId.current !== null) {
         window.cancelAnimationFrame(rafId.current);

@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const worldNewsCategory: Category = {
   id: 'world-news',
   en: 'World News',
-  bn: 'বিশ্ব সংবাদ',
+  bn: 'ওয়ার্ল্ড নিউজ',
   ru: 'Мировые новости',
   es: 'Noticias del Mundo',
   zh: '世界新闻',

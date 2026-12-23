@@ -294,22 +294,13 @@ export const ChimpanzeeSymbol: React.FC<{ className?: string }> = ({ className =
   </svg>
 );
 
-/**
- * Human (হোমো সেপিয়েন্স / মানুষ - Homo sapiens)
- * Key Zoological / Anthropological Identifiers:
- * Cerebral cranium, thinking posture / Vitruvian cognitive orbit
- */
 export const HumanSymbol: React.FC<{ className?: string }> = ({ className = 'w-10 h-10' }) => (
-  <svg className={className} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    {/* Cerebral Cranium (High Cognitive Forehead & Neural Vault) */}
-    <circle cx="24" cy="18" r="8" fill="currentColor" fillOpacity="0.15" stroke="currentColor" strokeWidth="2.2" />
-    {/* Cognitive / Abstract Thought Orbit */}
-    <ellipse cx="24" cy="18" rx="14" ry="5.5" stroke="currentColor" strokeWidth="1.6" transform="rotate(-20 24 18)" strokeDasharray="3 2" strokeOpacity="0.75" />
-    {/* Neck and Symmetrical Torso Posture */}
-    <path d="M20 28L15 32L17 42H31L33 32L28 28" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" fill="currentColor" fillOpacity="0.1" />
-    {/* Central Spine / Consciousness Pillar */}
-    <line x1="24" y1="26" x2="24" y2="40" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.8" />
-  </svg>
+  <img
+    src="/assets/aistudio/human_inner_transparent.png"
+    alt="Human"
+    className={`${className} object-contain select-none dark:brightness-0 dark:invert`}
+    draggable={false}
+  />
 );
 
 /**

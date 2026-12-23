@@ -1,6 +1,7 @@
 import React, { useState, useContext, memo } from 'react';
 import { UI_TEXT, CATEGORY_DATA } from './constants';
 import { AppContext } from '../context/AppContext';
+import { resolveSearchAliases } from '../services/terminologyGlossary';
 
 interface HomeScreenProps {
   onSelectCategory: (category: string) => void;
@@ -15,18 +16,26 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectCategory, systemNotice 
   const TEXT = UI_TEXT[language];
 
   React.useEffect(() => {
-    const isActivelySearching = searchTerm.trim().length > 0 || isInputFocused;
-    setIsSearching(isActivelySearching);
+    setIsSearching(isInputFocused);
     return () => {
       setIsSearching(false);
     };
-  }, [searchTerm, isInputFocused, setIsSearching]);
+  }, [isInputFocused, setIsSearching]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (searchTerm.trim()) {
+    const raw = searchTerm.trim();
+    if (raw) {
       setIsSearching(false);
-      onSelectCategory(searchTerm.trim());
+      const aliases = resolveSearchAliases(raw, language);
+      const matchedCat = CATEGORY_DATA.find((cat) => {
+        const catEn = cat.en.toLowerCase();
+        const catLocal = (cat[language] || '').toLowerCase();
+        const rawLower = raw.toLowerCase();
+        if (catEn === rawLower || catLocal === rawLower) return true;
+        return aliases.includes(catEn) || (catLocal && aliases.includes(catLocal));
+      });
+      onSelectCategory(matchedCat ? matchedCat.en : raw);
     }
   };
 
@@ -42,17 +51,18 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onSelectCategory, systemNotice 
               onFocus={() => setIsInputFocused(true)}
               onBlur={() => setIsInputFocused(false)}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder={language === 'bn' ? 'ফ্যাক্ট অনুসন্ধান করুন' : TEXT.searchPlaceholder}
-              className="w-full px-4 py-3 pr-10 border border-slate-300 dark:border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200"
+              placeholder={TEXT.searchPlaceholder}
+              className="w-full px-4 py-3 pe-10 border border-slate-300 dark:border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-200"
             />
             {searchTerm && (
               <button
                 type="button"
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   setSearchTerm('');
                   setIsInputFocused(false);
                 }}
-                className="absolute right-3 top-3.5 p-0.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                className="absolute end-3 top-3.5 p-0.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer"
                 aria-label="Clear search"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

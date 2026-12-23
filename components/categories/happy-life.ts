@@ -3,11 +3,11 @@ import type { Category } from '../../types';
 export const happyLifeCategory: Category = {
   id: 'happy-life',
   en: 'Happy Life',
-  bn: 'সুখী জীবন',
+  bn: 'হ্যাপি লাইফ',
   ru: 'Счастливая жизнь',
   es: 'Vida Feliz',
   zh: '快乐生活',
-  hi: 'सुखी জীবন',
+  hi: 'सुखी जीवन',
   ar: 'حياة سعيدة',
   fr: 'Vie Heureuse',
   pt: 'Vida Feliz',

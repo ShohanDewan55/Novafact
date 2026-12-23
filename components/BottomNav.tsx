@@ -6,7 +6,7 @@ import { useScrollDirection } from '../hooks/useScrollDirection';
 export type BottomNavTab = 'home' | 'books' | 'subjects' | 'explore' | 'learn' | 'discover' | 'personalities';
 
 interface BottomNavProps {
-  activeTab: BottomNavTab;
+  activeTab: BottomNavTab | null;
   onTabChange: (tab: BottomNavTab) => void;
   resetScrollTrigger?: any;
 }
@@ -27,7 +27,7 @@ const NAV_LABELS: Record<string, Record<Language, string>> = {
     ko: '홈',
   },
   books: {
-    bn: 'বই',
+    bn: 'বুকস',
     en: 'Books',
     ru: 'Книги',
     es: 'Libros',
@@ -41,7 +41,7 @@ const NAV_LABELS: Record<string, Record<Language, string>> = {
     ko: '책',
   },
   subjects: {
-    bn: 'বিষয়',
+    bn: 'সাবজেক্ট',
     en: 'Subjects',
     ru: 'Предметы',
     es: 'Temas',
@@ -74,7 +74,7 @@ const NAV_LABELS: Record<string, Record<Language, string>> = {
     ru: 'Обзор',
     es: 'Explorar',
     zh: '探索',
-    hi: 'एक्सप्लोর',
+    hi: 'एक्सप्लोर',
     ar: 'استكشاف',
     fr: 'Explorer',
     pt: 'Explorar',
@@ -88,7 +88,7 @@ const NAV_LABELS: Record<string, Record<Language, string>> = {
     ru: 'Обзор',
     es: 'Explorar',
     zh: '探索',
-    hi: 'एक्सप्लोর',
+    hi: 'एक्सप्लोर',
     ar: 'استكشاف',
     fr: 'Explorer',
     pt: 'Explorar',
@@ -97,7 +97,7 @@ const NAV_LABELS: Record<string, Record<Language, string>> = {
     ko: '탐색',
   },
   personalities: {
-    bn: 'ব্যক্তিত্ব',
+    bn: 'পার্সোনালিটিজ',
     en: 'Personalities',
     ru: 'Личности',
     es: 'Personalidades',

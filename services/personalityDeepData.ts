@@ -720,7 +720,7 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
       writer: 'Bedeutende literarische und musikalische Werke',
       scientist: 'Forschung und wissenschaftliche Entdeckungen',
       political_leader: 'Historische Bewegungen und Staatskunst',
-      philosopher: 'philosophische Hauptwerke',
+      philosopher: 'Philosophische Hauptwerke',
       artist: 'Meisterwerke und künstlerischer Stil',
       entrepreneur: 'Unternehmungen und Innovationen',
       general: 'Hauptwerke und Beiträge'
@@ -744,7 +744,7 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
       general: '主な業績と貢献'
     },
     ideasAndAchievements: '中心思想と主な栄誉',
-    timeline: '生涯の主な出来事（年表）',
+    timeline: '生涯の主な出来事',
     impactAndRelevance: '社会的影響と現代的意義',
     criticismAndContext: '苦難と歴史的背景',
     lessons: '生涯から学ぶ教訓'
@@ -809,6 +809,38 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
   const labels = DEEP_PERSONALITY_LABELS[language] || DEEP_PERSONALITY_LABELS.en;
   const cleanH = cleanEditorial ? (CLEAN_EDITORIAL_HEADINGS[language] || CLEAN_EDITORIAL_HEADINGS.en) : undefined;
   const stripParens = (s: string) => s.replace(/\s*\([^)]*\)/g, '').replace(/[?？]$/g, '').trim();
+
+  const localizeTimelineYear = (yearStr: string): string => {
+    const trimmed = yearStr.trim();
+    if (language !== 'bn') return trimmed;
+    const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    return trimmed.replace(/[0-9]/g, d => bnDigits[Number(d)]);
+  };
+
+  const formatEditorialBullet = (raw: string): string => {
+    const cleaned = raw.trim().replace(/^[*•-]\s*/, '').trim();
+    if (!cleaned) return '';
+    if (cleaned.startsWith('**')) return `* ${cleaned}`;
+    const dashIdx = cleaned.indexOf(' — ');
+    const asciiColonIdx = cleaned.indexOf(':');
+    const fullColonIdx = cleaned.indexOf('：');
+    const colonIdx = asciiColonIdx > 0 && (fullColonIdx === -1 || asciiColonIdx < fullColonIdx)
+      ? asciiColonIdx
+      : fullColonIdx;
+    if (dashIdx > 0 && (colonIdx === -1 || dashIdx < colonIdx)) {
+      const head = cleaned.slice(0, dashIdx).trim();
+      const tail = cleaned.slice(dashIdx + 3).trim();
+      return `* **${head}** — ${tail}`;
+    }
+    if (colonIdx > 0 && colonIdx < 80) {
+      const head = cleaned.slice(0, colonIdx).trim();
+      const colonChar = cleaned[colonIdx];
+      const tail = cleaned.slice(colonIdx + 1).trim();
+      return `* **${head}${colonChar}** ${tail}`;
+    }
+    return `* ${cleaned}`;
+  };
+
   const sections: string[] = [];
 
   // 1. Why Are They Important? (Core significance in 2–3 lines)
@@ -848,7 +880,7 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     workParts.push(workText.trim());
   }
   if (signatureWorksList.length > 0) {
-    workParts.push(signatureWorksList.map(item => `* ${item.trim()}`).join('\n'));
+    workParts.push(signatureWorksList.map(formatEditorialBullet).filter(Boolean).join('\n'));
   }
   if (workParts.length > 0) {
     sections.push(`## ${workHeading}\n\n${workParts.join('\n\n')}`);
@@ -863,12 +895,15 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     const norm = cleaned.toLowerCase().slice(0, 36);
     if (!seenNormalized.has(norm)) {
       seenNormalized.add(norm);
-      combinedIdeasAndHonors.push(`* ${cleaned}`);
+      combinedIdeasAndHonors.push(formatEditorialBullet(cleaned));
     }
   };
 
-  coreIdeasList.forEach(addUniqueBullet);
-  achievementsList.forEach(addUniqueBullet);
+  if (coreIdeasList.length > 0) {
+    coreIdeasList.forEach(addUniqueBullet);
+  } else {
+    achievementsList.forEach(addUniqueBullet);
+  }
 
   if (combinedIdeasAndHonors.length > 0) {
     const ideasHeading = cleanH
@@ -881,7 +916,7 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
 
   // 5. Chronological Key Life Events (Timeline)
   if (timelineEvents.length > 0) {
-    const timelineLines = timelineEvents.map(ev => `* **${ev.year.trim()}:** ${ev.text.trim()}`);
+    const timelineLines = timelineEvents.map(ev => `* **${localizeTimelineYear(ev.year)}:** ${ev.text.trim()}`);
     const h5 = cleanH ? cleanH.timeline : (cleanEditorial ? stripParens(labels.timelineTitle) : labels.timelineTitle);
     sections.push(`## ${h5}\n\n${timelineLines.join('\n')}`);
   }
@@ -895,6 +930,7 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     impactParagraphs.push(relevanceTodayText.trim());
   }
   if (
+    impactParagraphs.length < 2 &&
     whyImportantText.trim() &&
     legacyText.trim() &&
     legacyText.trim() !== whyImportantText.trim() &&
@@ -927,7 +963,7 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
 
   // 8. What Can We Learn From Their Life?
   if (lessonsLearnedList.length > 0) {
-    const lessonBullets = lessonsLearnedList.map(item => `* ${item.trim()}`).join('\n');
+    const lessonBullets = lessonsLearnedList.map(formatEditorialBullet).filter(Boolean).join('\n');
     const h8 = cleanH ? cleanH.lessons : (cleanEditorial ? stripParens(labels.lessonsTitle) : labels.lessonsTitle);
     sections.push(`## ${h8}\n\n${lessonBullets}`);
   }

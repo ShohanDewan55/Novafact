@@ -33,7 +33,7 @@ export const BookPurchaseRecommendationBox: React.FC<BookPurchaseRecommendationB
   return (
     <div className="mt-10 mb-6 p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-amber-500/[0.07] via-orange-500/[0.04] to-slate-100/80 dark:from-slate-800/90 dark:via-slate-800/60 dark:to-slate-900 border border-amber-300/50 dark:border-slate-700 shadow-sm relative overflow-hidden transition-all">
       {/* Decorative subtle background icon */}
-      <div className="absolute -right-4 -bottom-4 text-amber-500/10 dark:text-amber-400/5 pointer-events-none select-none">
+      <div className="absolute -end-4 -bottom-4 text-amber-500/10 dark:text-amber-400/5 pointer-events-none select-none">
         <svg className="w-36 h-36" fill="currentColor" viewBox="0 0 24 24">
           <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 21l3.52-.93C9.36 20.64 10.64 21 12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-1.2 0-2.33-.32-3.32-.88l-.24-.14-2.47.65.66-2.4-.15-.25C5.9 14.98 5.6 13.52 5.6 12c0-3.53 2.87-6.4 6.4-6.4s6.4 2.87 6.4 6.4-2.87 6.4-6.4 6.4z" />
         </svg>
@@ -94,7 +94,7 @@ export const BookPurchaseRecommendationBox: React.FC<BookPurchaseRecommendationB
               <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
             <span>{i18n.buyButton}</span>
-            <svg className="w-4 h-4 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-4 h-4 ms-0.5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </a>

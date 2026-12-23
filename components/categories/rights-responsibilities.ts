@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const rightsResponsibilitiesCategory: Category = {
   id: 'rights-responsibilities',
   en: 'Rights & Responsibilities',
-  bn: 'অধিকার ও কর্তব্য',
+  bn: 'রাইটস অ্যান্ড রেসপনসিবিলিটিজ',
   ru: 'Права и обязанности',
   es: 'Derechos y Responsabilidades',
   zh: '权利与责任',

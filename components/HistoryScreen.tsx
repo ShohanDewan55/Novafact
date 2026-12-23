@@ -2,9 +2,20 @@ import React, { useContext } from 'react';
 import HistoryAccordionItem from './HistoryAccordionItem';
 import type { HistoryData, FactReadStats } from '../types';
 import { UI_TEXT, ALL_CATEGORIES_FOR_LOOKUP } from './constants';
+import { bookSummariesCategory } from './categories/book-summaries';
+import { greatPersonalitiesCategory } from './categories/great-personalities';
 import { AppContext } from '../context/AppContext';
 import { formatBigNumber } from '../services/formatUtils';
 import { useScrollHeader } from '../hooks/useScrollHeader';
+
+const EXCLUDED_HISTORY_CATS = new Set<string>(
+  [
+    ...Object.values(bookSummariesCategory),
+    ...Object.values(greatPersonalitiesCategory),
+  ]
+    .filter((v): v is string => typeof v === 'string')
+    .map(v => v.toLowerCase())
+);
 
 interface HistoryScreenProps {
   history: HistoryData;
@@ -17,7 +28,6 @@ interface HistoryScreenProps {
 
 const HistoryScreen: React.FC<HistoryScreenProps> = ({ 
   history, 
-  onBack, 
   onClearHistory,
   factReadStats,
   isLoadingStats = false,
@@ -28,8 +38,15 @@ const HistoryScreen: React.FC<HistoryScreenProps> = ({
   const TEXT = UI_TEXT[language];
 
   const isBookOrPersonalityCat = (catName: string) => {
-    const c = catName.toLowerCase();
-    return c.includes('book') || c.includes('বই') || c.includes('personalit') || c.includes('ব্যক্তিত্ব') || c.includes('minds');
+    const c = catName.toLowerCase().trim();
+    return (
+      EXCLUDED_HISTORY_CATS.has(c) ||
+      c.includes('book') ||
+      c.includes('বই') ||
+      c.includes('personalit') ||
+      c.includes('ব্যক্তিত্ব') ||
+      c.includes('minds')
+    );
   };
 
   const historyCategories = Object.keys(history).filter(cat => !isBookOrPersonalityCat(cat) && Array.isArray(history[cat]) && history[cat].length > 0);
@@ -52,22 +69,13 @@ const HistoryScreen: React.FC<HistoryScreenProps> = ({
     return num.toLocaleString();
   };
 
-  const { headerClasses, headerContentClasses, floatingBackButtonClasses } = useScrollHeader();
+  const { headerClasses, headerContentClasses } = useScrollHeader();
 
   return (
     <div>
-      {/* Auto-Hiding Sticky Header with Back Button on Scroll */}
+      {/* Auto-Hiding Sticky Header on Scroll */}
       <div className={`${headerClasses} -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 py-3.5 mb-6 flex items-center justify-between gap-3 sm:gap-4 flex-wrap`}>
         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-          <button
-            onClick={onBack}
-            className={floatingBackButtonClasses}
-            aria-label="Go back"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
           {/* Title and stats - Only visible when at top */}
           <div className={`flex items-center gap-2.5 sm:gap-3 flex-wrap ${headerContentClasses}`}>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-slate-100">
@@ -76,10 +84,10 @@ const HistoryScreen: React.FC<HistoryScreenProps> = ({
             {isLoggedIn && (
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 border border-blue-200 dark:border-blue-800 shadow-xs">
-                  Total: {isLoadingStats && !factReadStats ? '...' : formatBigNumber(totalCount, language)}
+                  {TEXT.totalLabel} {isLoadingStats && !factReadStats ? '...' : formatBigNumber(totalCount, language)}
                 </span>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-bold bg-amber-50 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shadow-xs">
-                  Today: {isLoadingStats && !factReadStats ? '...' : formatNumber(todayCount)}
+                  {TEXT.todayLabel} {isLoadingStats && !factReadStats ? '...' : formatNumber(todayCount)}
                 </span>
               </div>
             )}
@@ -89,7 +97,7 @@ const HistoryScreen: React.FC<HistoryScreenProps> = ({
           <div className={headerContentClasses}>
             <button
               onClick={onClearHistory}
-              className="p-2 sm:p-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 shrink-0 ml-auto cursor-pointer flex items-center gap-1 text-xs font-semibold"
+              className="p-2 sm:p-2.5 bg-red-500 hover:bg-red-600 text-white rounded-xl shadow-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-1 shrink-0 ms-auto cursor-pointer flex items-center gap-1 text-xs font-semibold"
               aria-label={TEXT.clearHistory}
               title={TEXT.clearHistory}
             >

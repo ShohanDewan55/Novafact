@@ -10,10 +10,11 @@ import { GoogleGenAI, Type } from '@google/genai';
 import { initializeApp as initializeAdminApp, getApps as getAdminApps } from 'firebase-admin/app';
 import { getFirestore as getAdminFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getAuth as getAdminAuth } from 'firebase-admin/auth';
-import { CATEGORY_DATA } from './components/constants';
+import { CATEGORY_DATA, UI_TEXT } from './components/constants';
 import type { Language, Fact, Source, TranslatedString } from './types';
 import { getCategorySources } from './services/categorySources';
 import { aiGeneralRateLimiter, aiDeepResearchRateLimiter } from './utils/rateLimiter';
+import { GLOSSARY_VERSION, buildTerminologyInstruction, isCacheGlossaryValid } from './services/terminologyGlossary';
 
 // Initialize Firebase Admin SDK for server-side operations
 const adminApp = getAdminApps().length === 0
@@ -250,6 +251,8 @@ const buildSystemInstruction = (
         systemInstructionParts.push("Please avoid generating facts that are too similar to the following, which the user has recently seen:");
         systemInstructionParts.push(recentFacts.map(f => `- ${f}`).join('\n'));
     }
+
+    systemInstructionParts.push(buildTerminologyInstruction(language, category));
     
     return systemInstructionParts.join('\n');
 };
@@ -261,7 +264,7 @@ app.post("/api/fact-of-the-day", aiGeneralRateLimiter, async (req, res) => {
         if (!language) {
             return res.status(400).json({ error: "Language is required" });
         }
-        const prompt = `Provide a single, interesting, and surprising fact. This will be displayed as the 'Fact of the Day'. The fact can be from any category like science, history, or nature. CRITICAL: The fact MUST be written exclusively in ${getLanguageName(language)}.`;
+        const prompt = `Provide a single, interesting, and surprising fact. This will be displayed as the 'Fact of the Day'. The fact can be from any category like science, history, or nature. CRITICAL: The fact MUST be written exclusively in ${getLanguageName(language)}.\n${buildTerminologyInstruction(language as Language, 'Fact of the Day')}`;
         const client = getAiClient();
         
         try {
@@ -292,6 +295,7 @@ async function translateFactTo12Languages(englishText: string, client: GoogleGen
     if (!englishText || !englishText.trim()) return {};
     try {
         const prompt = `You are a professional translator. Translate the following fact into 12 languages: en (English), bn (Bengali), ru (Russian), es (Spanish), zh (Chinese), hi (Hindi), ar (Arabic), fr (French), pt (Portuguese), de (German), ja (Japanese), ko (Korean).
+${buildTerminologyInstruction('bn', 'Science', englishText)}
 
 English fact: "${englishText}"
 
@@ -351,6 +355,7 @@ async function translateTextsTo12Languages(texts: string[], client: GoogleGenAI)
     const chunkPromises = chunks.map(async (chunk): Promise<Partial<Record<Language, string>>[]> => {
         try {
             const prompt = `You are a professional translator. Translate the given list of texts into the following 12 languages: en (English), bn (Bengali), ru (Russian), es (Spanish), zh (Chinese), hi (Hindi), ar (Arabic), fr (French), pt (Portuguese), de (German), ja (Japanese), ko (Korean).
+${buildTerminologyInstruction('bn', 'Science', chunk.join(' '))}
 
 If a text is already in one of these languages, keep its meaning and translate it to the others. Return a JSON object containing a 'translations' array. The array must have the exact same length (${chunk.length}) and order as the input 'texts' array. Each item in the array must be an object with language codes as keys (en, bn, ru, es, zh, hi, ar, fr, pt, de, ja, ko) and the translated string as the value.
 
@@ -512,11 +517,12 @@ app.post("/api/generate-facts", aiGeneralRateLimiter, async (req, res) => {
             }
 
             if (cachedFactsPool.length > 0) {
-                // Step 3: Check user's requested language key from cache with strict language validation
+                // Step 3: Check user's requested language key from cache with strict language & glossaryVersion validation
                 const unseenFacts = cachedFactsPool.filter(fact => {
                     if (!fact || !fact.text) return false;
                     const text = fact.text[language as Language];
-                    return text && typeof text === 'string' && isTextInLanguage(text, language as Language) && !recentFacts.includes(text);
+                    const versionValid = language === 'en' || isCacheGlossaryValid((fact as any).glossaryVersion);
+                    return versionValid && text && typeof text === 'string' && isTextInLanguage(text, language as Language) && !recentFacts.includes(text);
                 });
                 
                 if (unseenFacts.length >= 10) {
@@ -525,10 +531,11 @@ app.post("/api/generate-facts", aiGeneralRateLimiter, async (req, res) => {
                     return res.json({ facts: selectedFacts, sources: buildSourcesForResponse(selectedFacts), isMedical });
                 }
 
-                // If cache has English facts that are missing the requested language, translate them on-demand
+                // If cache has English facts that are missing the requested language or have stale glossaryVersion, translate them on-demand
                 const candidatesNeedingTranslation = cachedFactsPool.filter(fact => {
                     if (!fact || !fact.text) return false;
-                    const hasCurrentLang = typeof fact.text[language as Language] === 'string' && isTextInLanguage(fact.text[language as Language]!, language as Language);
+                    const versionValid = language === 'en' || isCacheGlossaryValid((fact as any).glossaryVersion);
+                    const hasCurrentLang = versionValid && typeof fact.text[language as Language] === 'string' && isTextInLanguage(fact.text[language as Language]!, language as Language);
                     const enText = fact.text.en || (typeof fact.text === 'string' ? fact.text : '');
                     return !hasCurrentLang && enText && !recentFacts.includes(enText);
                 });
@@ -545,14 +552,16 @@ app.post("/api/generate-facts", aiGeneralRateLimiter, async (req, res) => {
                                 // Fast path: translate immediately into user's requested language
                                 if (language === 'en') {
                                     f.text.en = enText;
+                                    (f as any).glossaryVersion = GLOSSARY_VERSION;
                                 } else {
                                     const directRes = await callGeminiWithRetry(client, {
-                                        contents: [{ role: "user", parts: [{ text: `Translate the following fact into ${getLanguageName(language)}. Return ONLY the translated sentence, nothing else:\n\n${enText}` }] }],
+                                        contents: [{ role: "user", parts: [{ text: `Translate the following fact into ${getLanguageName(language)}.\n${buildTerminologyInstruction(language as Language, category, enText)}\nReturn ONLY the translated sentence, nothing else:\n\n${enText}` }] }],
                                         config: { temperature: 0.2 }
                                     });
                                     const directText = directRes.text?.trim();
                                     if (directText && isTextInLanguage(directText, language as Language)) {
                                         f.text[language as Language] = directText;
+                                        (f as any).glossaryVersion = GLOSSARY_VERSION;
                                     }
                                 }
 
@@ -627,6 +636,7 @@ app.post("/api/generate-facts", aiGeneralRateLimiter, async (req, res) => {
                 if (customPrompt) {
                     searchInstructionParts[0] = customPrompt;
                 }
+                searchInstructionParts.push(buildTerminologyInstruction(language as Language, category, topic));
 
                 const response = await callGeminiWithRetry(client, {
                     contents: `Find 10 facts about ${topic}.`,
@@ -748,8 +758,9 @@ app.post("/api/generate-facts", aiGeneralRateLimiter, async (req, res) => {
                                     id: generateId(),
                                     text: textObj,
                                     category: category,
-                                    createdAt: new Date().toISOString()
-                                };
+                                    createdAt: new Date().toISOString(),
+                                    glossaryVersion: GLOSSARY_VERSION,
+                                } as Fact;
                             });
 
                             // Save immediate facts to cache and instantly send to client
@@ -797,7 +808,7 @@ app.post("/api/detailed-explanation", aiGeneralRateLimiter, async (req, res) => 
         if (!factText || !language) {
             return res.status(400).json({ error: "factText and language are required" });
         }
-        const prompt = `Provide a brief, one-paragraph explanation of the following fact. Keep it simple and easy to understand for a general audience. The explanation should be in ${getLanguageName(language)}. Fact: "${factText}"`;
+        const prompt = `Provide a brief, one-paragraph explanation of the following fact. Keep it simple and easy to understand for a general audience. The explanation should be in ${getLanguageName(language)}.\n${buildTerminologyInstruction(language as Language, 'Explanation', factText)}\nFact: "${factText}"`;
         const client = getAiClient();
 
         try {
@@ -812,7 +823,7 @@ app.post("/api/detailed-explanation", aiGeneralRateLimiter, async (req, res) => 
         }
 
         const fallbackExplanations: Record<string, string> = {
-            'bn': `"${factText}" - এটি বৈজ্ঞানিক ও ঐতিহাসিক গবেষণায় একটি সুপ্রতিষ্ঠিত তথ্য। বিস্তারিত আরও জানতে লাইব্রেরি সেকশনটি ঘুরে দেখুন।`,
+            'bn': `"${factText}" - এটি বৈজ্ঞানিক ও ঐতিহাসিক গবেষণায় একটি সুপ্রতিষ্ঠিত তথ্য। বিস্তারিত আরও জানতে এক্সপ্লোর সেকশনটি ঘুরে দেখুন।`,
             'en': `"${factText}" - This is a well-documented factual observation supported across historical and scientific research.`,
         };
         const explanation = fallbackExplanations[language] || fallbackExplanations['en'];
@@ -833,13 +844,13 @@ app.post("/api/translate", aiGeneralRateLimiter, async (req, res) => {
             return res.status(400).json({ error: "Text and targetLanguage are required" });
         }
         
-        const cacheKey = `${targetLanguage}:${text.trim()}`;
+        const cacheKey = `${GLOSSARY_VERSION}:${targetLanguage}:${text.trim()}`;
         if (translationMemoryCache.has(cacheKey)) {
-            return res.json({ translation: translationMemoryCache.get(cacheKey) });
+            return res.json({ translation: translationMemoryCache.get(cacheKey), glossaryVersion: GLOSSARY_VERSION });
         }
 
         const langName = getLanguageName(targetLanguage as Language);
-        const prompt = `Translate the following text to ${langName}. The translation must be simple, accurate, natural, and easy to understand. Do not add any extra commentary or notes, just return the translated text. If the text is already in ${langName}, simply return it as is. \n\nText: ${text}`;
+        const prompt = `Translate the following text to ${langName}. The translation must be simple, accurate, natural, and easy to understand. Do not add any extra commentary or notes, just return the translated text. If the text is already in ${langName}, simply return it as is.\n${buildTerminologyInstruction(targetLanguage as Language, 'Translation', text)}\n\nText: ${text}`;
         
         const client = getAiClient();
         const response = await callGeminiWithRetry(client, {
@@ -904,33 +915,33 @@ function buildResearchMarkdown(
     },
     language: Language
 ): string {
-    const isBn = language === 'bn';
-    let md = `## ${data.topic || (isBn ? 'গবেষণার সারসংক্ষেপ' : 'Executive Overview')}\n\n`;
+    const t = UI_TEXT[language] || UI_TEXT.en;
+    let md = `## ${data.topic || t.executiveOverview}\n\n`;
     if (data.summary) {
         md += `${data.summary}\n\n`;
     }
     if (data.detailedAnalysis) {
-        md += `## ${isBn ? 'বিস্তারিত বিশ্লেষণ' : 'Detailed Analysis'}\n\n${data.detailedAnalysis}\n\n`;
+        md += `## ${t.detailedAnalysis}\n\n${data.detailedAnalysis}\n\n`;
     }
     if (data.keyFacts && data.keyFacts.length > 0) {
-        md += `## ${isBn ? 'গুরুত্বপূর্ণ তথ্য' : 'Key Facts & Findings'}\n\n`;
+        md += `## ${t.keyFacts}\n\n`;
         data.keyFacts.forEach(kf => {
             md += `* ${kf}\n`;
         });
         md += '\n';
     }
     if (data.context) {
-        md += `## ${isBn ? 'প্রাসঙ্গিক প্রেক্ষাপট' : 'Context & Background'}\n\n${data.context}\n\n`;
+        md += `## ${t.context}\n\n${data.context}\n\n`;
     }
     if (data.timeline && data.timeline.length > 0) {
-        md += `## ${isBn ? 'টাইমলাইন ও ক্রমবিকাশ' : 'Timeline & Milestones'}\n\n`;
-        data.timeline.forEach(t => {
-            md += `* **${t.period}**: ${t.description}\n`;
+        md += `## ${t.timeline}\n\n`;
+        data.timeline.forEach(item => {
+            md += `* **${item.period}**: ${item.description}\n`;
         });
         md += '\n';
     }
     if (data.viewpoints && data.viewpoints.length > 0) {
-        md += `## ${isBn ? 'বিভিন্ন দৃষ্টিকোণ ও মতবাদ' : 'Perspectives & Viewpoints'}\n\n`;
+        md += `## ${t.viewpoints}\n\n`;
         data.viewpoints.forEach(v => {
             md += `* **${v.title}**: ${v.explanation}\n`;
         });
@@ -1015,6 +1026,7 @@ CATEGORY: "${category || 'General'}"
 TITLE: "${factTitle || ''}"
 
 You MUST write all output strictly in ${langName}.
+${buildTerminologyInstruction(language as Language, category || 'Research', factText)}
 You must strictly address and return a JSON object with these exact keys:
 1. "topic": A concise and elegant title for this research subject in ${langName}.
 2. "summary": A 2-3 sentence executive summary synthesizing the core subject in ${langName}.
@@ -1158,7 +1170,8 @@ MANDATORY RULES & QUALITY STANDARDS:
    - ## [Final Takeaway in ${targetLangName}]
 10. LENGTH: Maintain a balanced depth of approximately 900–1400 words when sufficient information is available. Avoid filler and repetition.
 11. PRACTICAL APPLICATION: Keep the practical application section brief, actionable, and placed near the end without dominating the summary.
-12. LANGUAGE FIDELITY: Write EXCLUSIVELY in ${targetLangName}. Use natural native phrasing, correct grammar, spelling, and punctuation. Never mix languages or rely on English fallback words.`;
+12. LANGUAGE FIDELITY: Write EXCLUSIVELY in ${targetLangName}. Use natural native phrasing, correct grammar, spelling, and punctuation. Never mix languages or rely on English fallback words.
+${buildTerminologyInstruction(language as Language, 'Book Summary', bookTitle)}`;
 
         const client = getAiClient();
         const response = await callGeminiWithRetry(client, {
@@ -1205,6 +1218,8 @@ MANDATORY QUALITY & ANTI-HALLUCINATION RULES:
    - ## [Impact on Society & Relevance Today in ${targetLangName}] (1–2 paragraphs on how their work changed society and why they still matter today)
    - ## [Historical Context & Criticisms in ${targetLangName}] (Include ONLY if there are documented historical criticisms or debates; omit for living persons or if none are reliably documented)
    - ## [What We Can Learn From Their Life in ${targetLangName}] (3 concrete bullet points "* ..." tied to real events in their life, avoiding generic clichés)
+
+${buildTerminologyInstruction(language as Language, 'Biography', `${personName} ${subtitle}`)}
 
 Return ONLY valid JSON with these exact keys:
 {
@@ -1503,7 +1518,7 @@ app.post("/api/admin/users/:uid/control", verifyAdminToken, async (req, res) => 
 // New Admin Route: Custom fact save (create/update)
 app.post("/api/admin/custom-facts", verifyAdminToken, async (req, res) => {
     try {
-        const { id, category, text, title, subtitle, imageUrl, date, personalityDetail, bookDetail } = req.body;
+        const { id, category, text, title, subtitle, imageUrl, date, personalityDetail, bookDetail, purchaseLink } = req.body;
         if (!id || !category || !text) {
             return res.status(400).json({ error: "id, category, and text are required" });
         }
@@ -1520,6 +1535,7 @@ app.post("/api/admin/custom-facts", verifyAdminToken, async (req, res) => {
         if (subtitle) payload.subtitle = subtitle;
         if (personalityDetail) payload.personalityDetail = personalityDetail;
         if (bookDetail) payload.bookDetail = bookDetail;
+        if (purchaseLink) payload.purchaseLink = purchaseLink;
 
         await firestoreDb.collection('custom_facts').doc(id).set(payload, { merge: true });
         res.json({ success: true, factId: id });
@@ -1787,24 +1803,38 @@ app.get(['/novafact-source-code.zip', '/code.zip', '/public/novafact-source-code
 });
 
 // Vite Setup
-async function startServer() {
-  if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
-      appType: "spa",
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*all', (req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
-  }
+let viteMiddleware: any = null;
+const viteReadyPromise =
+  process.env.NODE_ENV !== "production"
+    ? createViteServer({
+        server: { middlewareMode: true, hmr: false },
+        appType: "spa",
+      }).then((vite) => {
+        viteMiddleware = vite.middlewares;
+        return vite;
+      })
+    : Promise.resolve(null);
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server running on port ${PORT}`);
+if (process.env.NODE_ENV !== "production") {
+  app.use(async (req, res, next) => {
+    try {
+      if (!viteMiddleware) {
+        await viteReadyPromise;
+      }
+      return viteMiddleware(req, res, next);
+    } catch (err) {
+      next(err);
+    }
+  });
+} else {
+  const distPath = path.join(process.cwd(), 'dist');
+  app.use(express.static(distPath));
+  app.get('*all', (req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
   });
 }
 
-startServer();
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
+});
+

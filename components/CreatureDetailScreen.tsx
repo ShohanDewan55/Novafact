@@ -68,30 +68,241 @@ const BIODATA_FIELDS: Array<{
 }> = [
   {
     key: 'lifespan',
-    label: { bn: 'গড় আয়ু', en: 'Lifespan' },
+    label: {
+      bn: 'গড় আয়ু',
+      en: 'Lifespan',
+      ru: 'Продолжительность жизни',
+      es: 'Esperanza de vida',
+      zh: '平均寿命',
+      hi: 'औसत आयु',
+      ar: 'متوسط العمر',
+      fr: 'Espérance de vie',
+      pt: 'Expectativa de Vida',
+      de: 'Lebenserwartung',
+      ja: '平均寿命',
+      ko: '평균 수명',
+    },
   },
   {
     key: 'habitat',
-    label: { bn: 'আবাসস্থল ও ভৌগোলিক বিস্তার', en: 'Habitat & Geographic Range' },
+    label: {
+      bn: 'আবাসস্থল ও ভৌগোলিক বিস্তার',
+      en: 'Habitat & Geographic Range',
+      ru: 'Среда обитания и ареал',
+      es: 'Hábitat y distribución geográfica',
+      zh: '栖息地与地理分布',
+      hi: 'आवास और भौगोलिक विस्तार',
+      ar: 'الموطن والنطاق الجغرافي',
+      fr: 'Habitat et répartition géographique',
+      pt: 'Habitat e Distribuição Geográfica',
+      de: 'Lebensraum & Verbreitung',
+      ja: '生息地と地理的分布',
+      ko: '서식지 및 지리적 분포',
+    },
   },
   {
     key: 'diet',
-    label: { bn: 'খাদ্যাভ্যাস ও পুষ্টি', en: 'Diet & Feeding' },
+    label: {
+      bn: 'খাদ্যাভ্যাস ও পুষ্টি',
+      en: 'Diet & Feeding',
+      ru: 'Рацион и питание',
+      es: 'Dieta y alimentación',
+      zh: '饮食与习性',
+      hi: 'आहार और पोषण',
+      ar: 'النظام الغذائي والتغذية',
+      fr: 'Régime alimentaire',
+      pt: 'Dieta e Alimentação',
+      de: 'Ernährung & Nahrung',
+      ja: '食性と栄養',
+      ko: '식성 및 영양',
+    },
   },
   {
     key: 'socialLife',
-    label: { bn: 'সামাজিক আচরণ ও জীবনপদ্ধতি', en: 'Social Structure & Behavior' },
+    label: {
+      bn: 'সামাজিক আচরণ ও জীবনপদ্ধতি',
+      en: 'Social Structure & Behavior',
+      ru: 'Социальная структура и поведение',
+      es: 'Estructura social y comportamiento',
+      zh: '社会结构与行为',
+      hi: 'सामाजिक व्यवहार और जीवनशैली',
+      ar: 'السلوك الاجتماعي ونمط الحياة',
+      fr: 'Structure sociale et comportement',
+      pt: 'Estrutura Social e Comportamento',
+      de: 'Sozialverhalten & Lebensweise',
+      ja: '社会構造と行動',
+      ko: '사회적 행동 및 생활 방식',
+    },
   },
   {
     key: 'specialTraits',
-    label: { bn: 'অনন্য অভিযোজন ও শারীরিক বৈশিষ্ট্য', en: 'Key Adaptations & Traits' },
+    label: {
+      bn: 'অনন্য অভিযোজন ও শারীরিক বৈশিষ্ট্য',
+      en: 'Key Adaptations & Traits',
+      ru: 'Уникальные адаптации и особенности',
+      es: 'Adaptaciones clave y rasgos físicos',
+      zh: '独特适应性与身体特征',
+      hi: 'अद्वितीय अनुकूलन और शारीरिक विशेषताएं',
+      ar: 'التكيفات الفريدة والخصائص الجسدية',
+      fr: 'Adaptations clés et caractéristiques',
+      pt: 'Adaptações Principais e Características',
+      de: 'Besondere Anpassungen & Merkmale',
+      ja: '独自の適応と身体的特徴',
+      ko: '고유한 적응 및 신체적 특징',
+    },
     isFullWidth: true,
   },
 ];
 
+const CREATURE_UI_TEXT: Record<Language, {
+  physicalScale: string;
+  naturalWeight: string;
+  velocityForce: string;
+  taxonomy: string;
+  anatomicalObs: string;
+  authenticBiodata: string;
+  fascinatingFacts: string;
+  notFound: string;
+  goBack: string;
+}> = {
+  en: {
+    physicalScale: 'Physical Scale',
+    naturalWeight: 'Natural Weight',
+    velocityForce: 'Velocity / Force',
+    taxonomy: 'Taxonomy',
+    anatomicalObs: 'Anatomical Perspective Observation:',
+    authenticBiodata: 'Authentic Biodata',
+    fascinatingFacts: 'Fascinating Facts',
+    notFound: 'Creature information not found.',
+    goBack: 'Go Back',
+  },
+  bn: {
+    physicalScale: 'শারীরিক পরিমাপ',
+    naturalWeight: 'প্রাকৃতিক ওজন',
+    velocityForce: 'গতি / শক্তি',
+    taxonomy: 'শ্রেণীবিন্যাস',
+    anatomicalObs: 'শারীরিক গঠন ও ভিউ পর্যবেক্ষণ:',
+    authenticBiodata: 'প্রামাণ্য জীববৃত্তান্ত',
+    fascinatingFacts: 'বিস্ময়কর ও চিত্তাকর্ষক তথ্য',
+    notFound: 'প্রাণীর তথ্য পাওয়া যায়নি।',
+    goBack: 'ফিরে যান',
+  },
+  ru: {
+    physicalScale: 'Размеры тела',
+    naturalWeight: 'Естественный вес',
+    velocityForce: 'Скорость / Сила',
+    taxonomy: 'Таксономия',
+    anatomicalObs: 'Анатомическое наблюдение:',
+    authenticBiodata: 'Биологические данные',
+    fascinatingFacts: 'Удивительные факты',
+    notFound: 'Информация о существе не найдена.',
+    goBack: 'Назад',
+  },
+  es: {
+    physicalScale: 'Escala física',
+    naturalWeight: 'Peso natural',
+    velocityForce: 'Velocidad / Fuerza',
+    taxonomy: 'Taxonomía',
+    anatomicalObs: 'Observación anatómica:',
+    authenticBiodata: 'Biodatos auténticos',
+    fascinatingFacts: 'Datos fascinantes',
+    notFound: 'No se encontró información de la criatura.',
+    goBack: 'Volver',
+  },
+  zh: {
+    physicalScale: '体型尺寸',
+    naturalWeight: '自然体重',
+    velocityForce: '速度 / 力量',
+    taxonomy: '生物分类',
+    anatomicalObs: '解剖视角观察：',
+    authenticBiodata: '权威生物档案',
+    fascinatingFacts: '奇妙事实',
+    notFound: '未找到该生物的信息。',
+    goBack: '返回',
+  },
+  hi: {
+    physicalScale: 'शारीरिक माप',
+    naturalWeight: 'प्राकृतिक वज़न',
+    velocityForce: 'गति / शक्ति',
+    taxonomy: 'वर्गीकरण',
+    anatomicalObs: 'शारीरिक संरचना और दृश्य अवलोकन:',
+    authenticBiodata: 'प्रामाणिक जीवन-विवरण',
+    fascinatingFacts: 'रोचक और अद्भुत तथ्य',
+    notFound: 'प्राणी की जानकारी नहीं मिली।',
+    goBack: 'वापस जाएं',
+  },
+  ar: {
+    physicalScale: 'المقياس الجسدي',
+    naturalWeight: 'الوزن الطبيعي',
+    velocityForce: 'السرعة / القوة',
+    taxonomy: 'التصنيف العلمي',
+    anatomicalObs: 'ملاحظة المنظور التشريحي:',
+    authenticBiodata: 'البيانات الحيوية الموثقة',
+    fascinatingFacts: 'حقائق مذهلة',
+    notFound: 'لم يتم العثور على معلومات الكائن.',
+    goBack: 'رجوع',
+  },
+  fr: {
+    physicalScale: 'Échelle physique',
+    naturalWeight: 'Poids naturel',
+    velocityForce: 'Vitesse / Force',
+    taxonomy: 'Taxonomie',
+    anatomicalObs: 'Observation anatomique :',
+    authenticBiodata: 'Biodonnées authentiques',
+    fascinatingFacts: 'Faits fascinants',
+    notFound: 'Informations sur la créature introuvables.',
+    goBack: 'Retour',
+  },
+  pt: {
+    physicalScale: 'Escala Física',
+    naturalWeight: 'Peso Natural',
+    velocityForce: 'Velocidade / Força',
+    taxonomy: 'Taxonomia',
+    anatomicalObs: 'Observação Anatômica:',
+    authenticBiodata: 'Biodados Autênticos',
+    fascinatingFacts: 'Fatos Fascinantes',
+    notFound: 'Informações da criatura não encontradas.',
+    goBack: 'Voltar',
+  },
+  de: {
+    physicalScale: 'Körpermaße',
+    naturalWeight: 'Natürliches Gewicht',
+    velocityForce: 'Geschwindigkeit / Kraft',
+    taxonomy: 'Taxonomie',
+    anatomicalObs: 'Anatomische Beobachtung:',
+    authenticBiodata: 'Authentische Biodaten',
+    fascinatingFacts: 'Faszinierende Fakten',
+    notFound: 'Informationen zum Lebewesen nicht gefunden.',
+    goBack: 'Zurück',
+  },
+  ja: {
+    physicalScale: '身体スケール',
+    naturalWeight: '自然体重',
+    velocityForce: '速度 / 威力',
+    taxonomy: '分類',
+    anatomicalObs: '解剖学的観察：',
+    authenticBiodata: '公式バイオデータ',
+    fascinatingFacts: '興味深い事実',
+    notFound: '生物の情報が見つかりませんでした。',
+    goBack: '戻る',
+  },
+  ko: {
+    physicalScale: '신체 크기',
+    naturalWeight: '자연 체중',
+    velocityForce: '속도 / 힘',
+    taxonomy: '분류학',
+    anatomicalObs: '해부학적 관찰:',
+    authenticBiodata: '생물학적 데이터',
+    fascinatingFacts: '흥미로운 사실',
+    notFound: '생물 정보를 찾을 수 없습니다.',
+    goBack: '뒤로 가기',
+  },
+};
+
 const CreatureDetailScreen: React.FC<CreatureDetailScreenProps> = ({ creatureId, onBack }) => {
   const { language } = useContext(AppContext);
   const isBn = language === 'bn';
+  const ui = CREATURE_UI_TEXT[language] || CREATURE_UI_TEXT.en;
 
   const creature = useMemo(() => {
     return CREATURES.find(c => c.id === creatureId);
@@ -111,24 +322,13 @@ const CreatureDetailScreen: React.FC<CreatureDetailScreenProps> = ({ creatureId,
   const dynamicNote = creature ? getCreatureDynamicObservationNote(creature, isBn) : '';
   const noteText = getTranslated(viewData.observationNote, language) || dynamicNote;
 
-  const { isAtTop, headerClasses, headerContentClasses, floatingBackButtonClasses } = useScrollHeader({ resetTrigger: creatureId });
+  const { headerClasses, headerContentClasses } = useScrollHeader({ resetTrigger: creatureId });
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-24 animate-fade-in">
       {/* Dynamic Auto-Hiding Top Navigation Header on Scroll */}
       <div className={`${headerClasses} -mx-4 sm:-mx-6 px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3`}>
         <div className="flex items-center gap-3 min-w-0">
-          <button
-            type="button"
-            onClick={onBack}
-            className={floatingBackButtonClasses}
-            aria-label="Go back"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
           {/* Title - Only visible when at top */}
           <div className={`flex items-center gap-2.5 min-w-0 ${headerContentClasses}`}>
             <h1 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
@@ -164,19 +364,19 @@ const CreatureDetailScreen: React.FC<CreatureDetailScreenProps> = ({ creatureId,
             {/* Specimen Dimensions & Metrics Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-slate-100 dark:divide-slate-800 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850/50 text-xs">
               <div className="p-3.5 text-center">
-                <span className="text-[10px] text-slate-400 block font-mono">{isBn ? 'শারীরিক পরিমাপ' : 'Physical Scale'}</span>
+                <span className="text-[10px] text-slate-400 block font-mono">{ui.physicalScale}</span>
                 <span className="font-bold text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">{metrics.scale}</span>
               </div>
               <div className="p-3.5 text-center">
-                <span className="text-[10px] text-slate-400 block font-mono">{isBn ? 'প্রাকৃতিক ওজন' : 'Natural Weight'}</span>
+                <span className="text-[10px] text-slate-400 block font-mono">{ui.naturalWeight}</span>
                 <span className="font-bold text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">{metrics.weight}</span>
               </div>
               <div className="p-3.5 text-center">
-                <span className="text-[10px] text-slate-400 block font-mono">{isBn ? 'গতি / শক্তি' : 'Velocity / Force'}</span>
+                <span className="text-[10px] text-slate-400 block font-mono">{ui.velocityForce}</span>
                 <span className="font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-0.5 block">{metrics.highlight}</span>
               </div>
               <div className="p-3.5 text-center">
-                <span className="text-[10px] text-slate-400 block font-mono">{isBn ? 'শ্রেণীবিন্যাস' : 'Taxonomy'}</span>
+                <span className="text-[10px] text-slate-400 block font-mono">{ui.taxonomy}</span>
                 <span className="font-bold text-slate-800 dark:text-slate-200 font-mono mt-0.5 block truncate">{creature.taxonomicClass || 'Mammalia'}</span>
               </div>
             </div>
@@ -205,7 +405,7 @@ const CreatureDetailScreen: React.FC<CreatureDetailScreenProps> = ({ creatureId,
                   </div>
                   <div className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium leading-relaxed">
                     <span className="font-bold text-emerald-800 dark:text-emerald-400 block mb-0.5">
-                      {isBn ? 'শারীরিক গঠন ও ভিউ পর্যবেক্ষণ:' : 'Anatomical Perspective Observation:'}
+                      {ui.anatomicalObs}
                     </span>
                     {noteText}
                   </div>
@@ -219,7 +419,7 @@ const CreatureDetailScreen: React.FC<CreatureDetailScreenProps> = ({ creatureId,
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <span>📋</span>
-                <span>{isBn ? 'প্রামাণ্য জীববৃত্তান্ত (Biodata)' : 'Authentic Biodata'}</span>
+                <span>{ui.authenticBiodata}</span>
               </h2>
             </div>
 
@@ -253,7 +453,7 @@ const CreatureDetailScreen: React.FC<CreatureDetailScreenProps> = ({ creatureId,
               <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>💡</span>
-                  <span>{isBn ? 'বিস্ময়কর ও চিত্তাকর্ষক তথ্য' : 'Fascinating Facts'}</span>
+                  <span>{ui.fascinatingFacts}</span>
                 </h2>
               </div>
 
@@ -281,14 +481,14 @@ const CreatureDetailScreen: React.FC<CreatureDetailScreenProps> = ({ creatureId,
       ) : (
         <div className="mt-12 text-center p-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
           <p className="text-slate-600 dark:text-slate-400">
-            {isBn ? 'প্রাণীর তথ্য পাওয়া যায়নি।' : 'Creature information not found.'}
+            {ui.notFound}
           </p>
           <button
             type="button"
             onClick={onBack}
             className="mt-4 px-4 py-2 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-colors"
           >
-            {isBn ? 'ফিরে যান' : 'Go Back'}
+            {ui.goBack}
           </button>
         </div>
       )}

@@ -1,6 +1,16 @@
 import React, { useState, useEffect } from 'react';
 
-type AtomicHabitsIconType = 'book-open' | 'lightbulb' | 'brain' | 'bookmark-check' | 'footprints' | 'flag';
+type AtomicHabitsIconType =
+    | 'book-open'
+    | 'lightbulb'
+    | 'brain'
+    | 'bookmark-check'
+    | 'footprints'
+    | 'flag'
+    | 'feather'
+    | 'globe'
+    | 'compass'
+    | 'scale';
 
 const renderAtomicHabitsIcon = (iconType: AtomicHabitsIconType, customColorClass?: string, customSizeClass?: string) => {
     const svgProps = {
@@ -66,6 +76,39 @@ const renderAtomicHabitsIcon = (iconType: AtomicHabitsIconType, customColorClass
                     <line x1="4" x2="4" y1="22" y2="15" />
                 </svg>
             );
+        case 'feather':
+            return (
+                <svg {...svgProps}>
+                    <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+                    <path d="M16 8 2 22" />
+                    <path d="M17.5 15H9" />
+                </svg>
+            );
+        case 'globe':
+            return (
+                <svg {...svgProps}>
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                </svg>
+            );
+        case 'compass':
+            return (
+                <svg {...svgProps}>
+                    <circle cx="12" cy="12" r="10" />
+                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+            );
+        case 'scale':
+            return (
+                <svg {...svgProps}>
+                    <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                    <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                    <path d="M7 21h10" />
+                    <path d="M12 3v18" />
+                    <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                </svg>
+            );
     }
 };
 
@@ -100,7 +143,7 @@ const MarkdownRenderer: React.FC<{
     }
 
     const renderWithBold = (content: string, keyPrefix: string | number, customBoldColorClass?: string) => {
-        const normalizedContent = content.replace(/\$([^$\n]+)\$/g, '$1');
+        const normalizedContent = content.replace(/(?<!\d)\$([^\s$\n](?:[^$\n]*[^\s$\n])?)\$(?!\d)/g, '$1');
         const parts = normalizedContent.split(/(\*\*\*.*?\*\*\*|\*\*.*?\*\*)/g);
         return parts.map((part, i) => {
             if ((part.startsWith('***') && part.endsWith('***')) || (part.startsWith('**') && part.endsWith('**'))) {
@@ -144,7 +187,7 @@ const MarkdownRenderer: React.FC<{
                         className={
                             cleanEditorial
                                 ? `space-y-2.5 my-4 ${textColorClass}`
-                                : `list-disc list-inside space-y-3 my-4 pl-4 ${textColorClass}`
+                                : `list-disc list-inside space-y-3 my-4 ps-4 ${textColorClass}`
                         }
                     >
                         {listItems}
@@ -209,53 +252,73 @@ const MarkdownRenderer: React.FC<{
 
                 const titleLower = (section.title || '').toLowerCase();
                 const isApplication = !cleanEditorial && (
-                    titleLower.includes('practical application') || 
-                    titleLower.includes('সংক্ষিপ্ত প্রয়োগ') || 
-                    titleLower.includes('বাস্তবিক প্রয়োগ') || 
-                    titleLower.includes('বাস্তব জীবনে প্রয়োগ') || 
-                    titleLower.includes('संक्षिप्त उपयोग') || 
-                    titleLower.includes('संक्षिप्त अनुप्रयोग') || 
-                    titleLower.includes('संक्षिप्त प्रयोग') || 
-                    titleLower.includes('aplicación práctica') || 
-                    titleLower.includes('практическое применение') || 
-                    titleLower.includes('实践应用') || 
-                    titleLower.includes('简明实践') || 
-                    titleLower.includes('简明应用') || 
-                    titleLower.includes('تطبيق عملي') || 
-                    titleLower.includes('brève application') || 
-                    titleLower.includes('application pratique') || 
-                    titleLower.includes('breve aplicação') || 
-                    titleLower.includes('aplicação prática') || 
-                    titleLower.includes('praktische anwendung') || 
-                    titleLower.includes('実践法') || 
-                    titleLower.includes('簡潔な実践') || 
-                    titleLower.includes('간결한 실천') || 
+                    titleLower.includes('practical application') ||
+                    titleLower.includes('সংক্ষিপ্ত প্রয়োগ') ||
+                    titleLower.includes('বাস্তবিক প্রয়োগ') ||
+                    titleLower.includes('বাস্তব জীবনে প্রয়োগ') ||
+                    titleLower.includes('संक्षिप्त उपयोग') ||
+                    titleLower.includes('संक्षिप्त अनुप्रयोग') ||
+                    titleLower.includes('व्यावहारिक अनुप्रयोग') ||
+                    titleLower.includes('संक्षिप्त प्रयोग') ||
+                    titleLower.includes('aplicación práctica') ||
+                    titleLower.includes('практическое применение') ||
+                    titleLower.includes('实践应用') ||
+                    titleLower.includes('简明实践') ||
+                    titleLower.includes('简明应用') ||
+                    titleLower.includes('تطبيق عملي') ||
+                    titleLower.includes('brève application') ||
+                    titleLower.includes('application pratique') ||
+                    titleLower.includes('breve aplicação') ||
+                    titleLower.includes('aplicação prática') ||
+                    titleLower.includes('praktische anwendung') ||
+                    titleLower.includes('実践法') ||
+                    titleLower.includes('簡潔な実践') ||
+                    titleLower.includes('간결한 실천') ||
                     titleLower.includes('간단한 실천')
                 );
-                
+
+                const isReflectionCard = !cleanEditorial && atomicHabitsRefinement && !isApplication && (
+                    titleLower.includes('deep reflection') ||
+                    titleLower.includes('literary reflection') ||
+                    titleLower.includes('জীবনবোধ ও প্রতিফলন') ||
+                    titleLower.includes('গভীর উপলব্ধি ও প্রতিফলন') ||
+                    titleLower.includes('गहन चिंतन') ||
+                    titleLower.includes('साहित्यिक चिंतन') ||
+                    titleLower.includes('reflexión profunda') ||
+                    titleLower.includes('глубокое осмысление') ||
+                    titleLower.includes('深度思考') ||
+                    titleLower.includes('文学沉思') ||
+                    titleLower.includes('تأمل عميق') ||
+                    titleLower.includes('réflexion profonde') ||
+                    titleLower.includes('reflexão profunda') ||
+                    titleLower.includes('tiefe reflexion') ||
+                    titleLower.includes('深い省察') ||
+                    titleLower.includes('깊은 성찰')
+                );
+
                 if (isApplication) {
                     if (atomicHabitsRefinement) {
                         return (
                             <div
                                 key={index}
-                                className="bg-[#F0F6EF] border border-[#DFE9DC] rounded-2xl shadow-sm mt-8 overflow-hidden"
+                                className="bg-[#F0F6EF] dark:bg-emerald-950/35 border border-[#DFE9DC] dark:border-emerald-800/50 rounded-2xl shadow-sm mt-8 overflow-hidden"
                             >
                                 <button
                                     type="button"
                                     onClick={() => setIsAppOpen(prev => !prev)}
                                     aria-expanded={isAppOpen}
-                                    className="w-full px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#365C43]/40"
+                                    className="w-full px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#365C43]/40 dark:focus-visible:ring-emerald-400/40"
                                 >
                                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                                        <span className="p-2 bg-[#E0EBDD] rounded-xl text-[#365C43] flex items-center justify-center shrink-0">
-                                            {renderAtomicHabitsIcon('footprints', 'text-[#365C43]', 'w-5 h-5')}
+                                        <span className="p-2 bg-[#E0EBDD] dark:bg-emerald-900/50 rounded-xl text-[#365C43] dark:text-emerald-300 flex items-center justify-center shrink-0">
+                                            {renderAtomicHabitsIcon('footprints', 'text-[#365C43] dark:text-emerald-300', 'w-5 h-5')}
                                         </span>
-                                        <span className="text-base sm:text-xl font-bold text-[#365C43] leading-snug">
+                                        <span className="text-base sm:text-xl font-bold text-[#365C43] dark:text-emerald-300 leading-snug">
                                             {section.title.replace(/💡/, '').trim()}
                                         </span>
                                     </div>
                                     <svg
-                                        className={`w-5 h-5 text-[#365C43] shrink-0 transition-transform duration-200 ease-out ${isAppOpen ? 'rotate-180' : 'rotate-0'}`}
+                                        className={`w-5 h-5 text-[#365C43] dark:text-emerald-300 shrink-0 transition-transform duration-200 ease-out ${isAppOpen ? 'rotate-180' : 'rotate-0'}`}
                                         viewBox="0 0 24 24"
                                         fill="none"
                                         stroke="currentColor"
@@ -274,8 +337,8 @@ const MarkdownRenderer: React.FC<{
                                     aria-hidden={!isAppOpen}
                                 >
                                     <div className="overflow-hidden">
-                                        <div className="px-4 pb-6 pt-3 sm:px-8 sm:pb-8 sm:pt-4 border-t border-[#DFE9DC] max-w-none text-base sm:text-lg text-[#29312B]">
-                                            {renderContent(section.content, index, 'text-[#29312B]')}
+                                        <div className="px-4 pb-6 pt-3 sm:px-8 sm:pb-8 sm:pt-4 border-t border-[#DFE9DC] dark:border-emerald-800/50 max-w-none text-base sm:text-lg text-[#29312B] dark:text-slate-200">
+                                            {renderContent(section.content, index, 'text-[#29312B] dark:text-slate-200')}
                                         </div>
                                     </div>
                                 </div>
@@ -296,18 +359,72 @@ const MarkdownRenderer: React.FC<{
                     );
                 }
 
+                if (isReflectionCard) {
+                    return (
+                        <div
+                            key={index}
+                            className="bg-[#F6F4EF] dark:bg-stone-900/55 border border-[#E5DFD3] dark:border-stone-700/60 rounded-2xl shadow-sm mt-8 overflow-hidden"
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setIsAppOpen(prev => !prev)}
+                                aria-expanded={isAppOpen}
+                                className="w-full px-4 py-3.5 sm:px-6 sm:py-4 flex items-center justify-between gap-3 text-start cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5A4A36]/40 dark:focus-visible:ring-amber-300/40"
+                            >
+                                <div className="flex items-center gap-3 min-w-0 flex-1">
+                                    <span className="p-2 bg-[#EAE4D7] dark:bg-stone-800 rounded-xl text-[#5A4A36] dark:text-amber-200 flex items-center justify-center shrink-0">
+                                        {renderAtomicHabitsIcon('feather', 'text-[#5A4A36] dark:text-amber-200', 'w-5 h-5')}
+                                    </span>
+                                    <span className="text-base sm:text-xl font-bold text-[#4A3D2D] dark:text-amber-200 leading-snug">
+                                        {section.title.replace(/💡/, '').trim()}
+                                    </span>
+                                </div>
+                                <svg
+                                    className={`w-5 h-5 text-[#5A4A36] dark:text-amber-200 shrink-0 transition-transform duration-200 ease-out ${isAppOpen ? 'rotate-180' : 'rotate-0'}`}
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth={2}
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
+                            <div
+                                className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                                    isAppOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+                                }`}
+                                aria-hidden={!isAppOpen}
+                            >
+                                <div className="overflow-hidden">
+                                    <div className="px-4 pb-6 pt-3 sm:px-8 sm:pb-8 sm:pt-4 border-t border-[#E5DFD3] dark:border-stone-700/60 max-w-none text-base sm:text-lg text-[#36312A] dark:text-stone-200">
+                                        {renderContent(section.content, index, 'text-[#36312A] dark:text-stone-200')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                }
+
                 // Standardized monochrome book icon mapping
                 let atomicIcon: AtomicHabitsIconType | null = null;
                 if (atomicHabitsRefinement && !cleanEditorial) {
                     if (
                         titleLower.includes('book introduction') ||
+                        titleLower.includes('about the book') ||
                         titleLower.includes('পরিচিতি') ||
+                        titleLower.includes('পটভূমি') ||
                         titleLower.includes('परिचय') ||
+                        titleLower.includes('पृष्ठभूमि') ||
                         titleLower.includes('introducción') ||
                         titleLower.includes('введение') ||
                         titleLower.includes('简介') ||
                         titleLower.includes('مقدمة') ||
                         titleLower.includes('présentation') ||
+                        titleLower.includes('introduction au livre') ||
+                        titleLower.includes('introduction du livre') ||
                         titleLower.includes('introdução') ||
                         titleLower.includes('bucheinführung') ||
                         titleLower.includes('紹介') ||
@@ -315,11 +432,43 @@ const MarkdownRenderer: React.FC<{
                     ) {
                         atomicIcon = 'book-open';
                     } else if (
+                        titleLower.includes('story and themes') ||
+                        titleLower.includes('narrative and symbolism') ||
+                        titleLower.includes('poetic themes') ||
+                        titleLower.includes('কাহিনি') ||
+                        titleLower.includes('গল্পের প্রবাহ') ||
+                        titleLower.includes('কবিতার') ||
+                        titleLower.includes('कथा और') ||
+                        titleLower.includes('काव्य और') ||
+                        titleLower.includes('historia y temas') ||
+                        titleLower.includes('narrativa y') ||
+                        titleLower.includes('сюжет и') ||
+                        titleLower.includes('故事与') ||
+                        titleLower.includes('诗歌与') ||
+                        titleLower.includes('القصة و') ||
+                        titleLower.includes('السرد و') ||
+                        titleLower.includes('récit et') ||
+                        titleLower.includes('história e') ||
+                        titleLower.includes('handlung und') ||
+                        titleLower.includes('物語と') ||
+                        titleLower.includes('이야기와')
+                    ) {
+                        atomicIcon = 'feather';
+                    } else if (
                         titleLower.includes('main idea') ||
+                        titleLower.includes('central thesis') ||
+                        titleLower.includes('central question') ||
+                        titleLower.includes('core vision') ||
                         titleLower.includes('মূল ভাবনা') ||
+                        titleLower.includes('মূল প্রশ্ন') ||
+                        titleLower.includes('মূল দৃষ্টিভঙ্গি') ||
+                        titleLower.includes('মূল দর্শন') ||
+                        titleLower.includes('মূল বিচার') ||
                         titleLower.includes('मूल विचार') ||
+                        titleLower.includes('मूल प्रश्न') ||
                         titleLower.includes('मुख्य विचार') ||
                         titleLower.includes('idea principal') ||
+                        titleLower.includes('tesis central') ||
                         titleLower.includes('главная мысль') ||
                         titleLower.includes('главная идея') ||
                         titleLower.includes('核心主旨') ||
@@ -334,9 +483,113 @@ const MarkdownRenderer: React.FC<{
                         titleLower.includes('hauptgedanke') ||
                         titleLower.includes('メインアイデア') ||
                         titleLower.includes('中心的な考え') ||
+                        titleLower.includes('中心となる考え') ||
                         titleLower.includes('핵심 아이디어')
                     ) {
                         atomicIcon = 'lightbulb';
+                    } else if (
+                        titleLower.includes('evidence and analysis') ||
+                        titleLower.includes('scientific exploration') ||
+                        titleLower.includes('historical analysis') ||
+                        titleLower.includes('economic foundations') ||
+                        titleLower.includes('economic analysis') ||
+                        titleLower.includes('প্রমাণ ও বিশ্লেষণ') ||
+                        titleLower.includes('বৈজ্ঞানিক অনুসন্ধান') ||
+                        titleLower.includes('ঐতিহাসিক বিশ্লেষণ') ||
+                        titleLower.includes('অর্থনৈতিক') ||
+                        titleLower.includes('वैज्ञानिक प्रमाण') ||
+                        titleLower.includes('ऐतिहासिक विश्लेषण') ||
+                        titleLower.includes('आर्थिक') ||
+                        titleLower.includes('evidencia y análisis') ||
+                        titleLower.includes('exploración científica') ||
+                        titleLower.includes('análisis histórico') ||
+                        titleLower.includes('fundamentos económicos') ||
+                        titleLower.includes('научные доказательства') ||
+                        titleLower.includes('научное исследование') ||
+                        titleLower.includes('исторический анализ') ||
+                        titleLower.includes('экономические основы') ||
+                        titleLower.includes('科学探索') ||
+                        titleLower.includes('证据与分析') ||
+                        titleLower.includes('历史分析') ||
+                        titleLower.includes('经济原理') ||
+                        titleLower.includes('الأدلة والتحليل') ||
+                        titleLower.includes('الاستكشاف العلمي') ||
+                        titleLower.includes('التحليل التاريخي') ||
+                        titleLower.includes('الأسس الاقتصادية') ||
+                        titleLower.includes('preuves et analyse') ||
+                        titleLower.includes('exploration scientifique') ||
+                        titleLower.includes('analyse historique') ||
+                        titleLower.includes('fondements économiques') ||
+                        titleLower.includes('evidências e análise') ||
+                        titleLower.includes('exploração científica') ||
+                        titleLower.includes('análise histórica') ||
+                        titleLower.includes('fundamentos econômicos') ||
+                        titleLower.includes('wissenschaftliche analyse') ||
+                        titleLower.includes('wissenschaftliche erforschung') ||
+                        titleLower.includes('historische analyse') ||
+                        titleLower.includes('wirtschaftliche grundlagen') ||
+                        titleLower.includes('科学的探求') ||
+                        titleLower.includes('歴史と分析') ||
+                        titleLower.includes('経済の原理') ||
+                        titleLower.includes('과학적 탐구') ||
+                        titleLower.includes('역사와 분석') ||
+                        titleLower.includes('경제 원리')
+                    ) {
+                        atomicIcon = 'globe';
+                    } else if (
+                        titleLower.includes('philosophical teachings') ||
+                        titleLower.includes('life journey') ||
+                        titleLower.includes('strategic principles') ||
+                        titleLower.includes('দার্শনিক শিক্ষা') ||
+                        titleLower.includes('জীবনযাত্রা') ||
+                        titleLower.includes('রণনীতি') ||
+                        titleLower.includes('दार्शनिक') ||
+                        titleLower.includes('जीवन यात्रा') ||
+                        titleLower.includes('रणनीतिक') ||
+                        titleLower.includes('enseñanzas filosóficas') ||
+                        titleLower.includes('camino de vida') ||
+                        titleLower.includes('principios estratégicos') ||
+                        titleLower.includes('философские') ||
+                        titleLower.includes('жизненный путь') ||
+                        titleLower.includes('стратегические принципы') ||
+                        titleLower.includes('哲学') ||
+                        titleLower.includes('人生历程') ||
+                        titleLower.includes('战略原则') ||
+                        titleLower.includes('الفلسفية') ||
+                        titleLower.includes('مسيرة الحياة') ||
+                        titleLower.includes('المبادئ الاستراتيجية') ||
+                        titleLower.includes('enseignements philosophiques') ||
+                        titleLower.includes('parcours de vie') ||
+                        titleLower.includes('principes stratégiques') ||
+                        titleLower.includes('ensinamentos filosóficos') ||
+                        titleLower.includes('jornada de vida') ||
+                        titleLower.includes('princípios estratégicos') ||
+                        titleLower.includes('philosophische') ||
+                        titleLower.includes('lebensweg') ||
+                        titleLower.includes('strategische prinzipien') ||
+                        titleLower.includes('哲学の教え') ||
+                        titleLower.includes('人生の歩み') ||
+                        titleLower.includes('戦略の原則') ||
+                        titleLower.includes('철학적 가르침') ||
+                        titleLower.includes('삶의 여정') ||
+                        titleLower.includes('전략 원칙')
+                    ) {
+                        atomicIcon = 'compass';
+                    } else if (
+                        titleLower.includes('limits and') ||
+                        titleLower.includes('সীমাবদ্ধতা') ||
+                        titleLower.includes('सीमा') ||
+                        titleLower.includes('límites y') ||
+                        titleLower.includes('ограничения') ||
+                        titleLower.includes('局限与') ||
+                        titleLower.includes('الحدود و') ||
+                        titleLower.includes('limites et') ||
+                        titleLower.includes('limites e') ||
+                        titleLower.includes('grenzen und') ||
+                        titleLower.includes('限界と') ||
+                        titleLower.includes('한계와')
+                    ) {
+                        atomicIcon = 'scale';
                     } else if (
                         titleLower.includes('major concepts') ||
                         titleLower.includes('প্রধান ধারণা') ||
@@ -354,6 +607,7 @@ const MarkdownRenderer: React.FC<{
                         titleLower.includes('concepts et arguments') ||
                         titleLower.includes('conceitos principais') ||
                         titleLower.includes('principais conceitos') ||
+                        titleLower.includes('conceitos e argumentos principais') ||
                         titleLower.includes('wichtigste konzepte') ||
                         titleLower.includes('wichtige konzepte') ||
                         titleLower.includes('主要な概念') ||
@@ -362,32 +616,50 @@ const MarkdownRenderer: React.FC<{
                         atomicIcon = 'brain';
                     } else if (
                         titleLower.includes('important lessons') ||
+                        titleLower.includes('key insights') ||
                         titleLower.includes('গুরুত্বপূর্ণ শিক্ষা') ||
+                        titleLower.includes('মূল উপলব্ধি') ||
                         titleLower.includes('কী শেখা যায়') ||
                         titleLower.includes('महत्वपूर्ण सीख') ||
                         titleLower.includes('महत्वपूर्ण शिक्षाएं') ||
+                        titleLower.includes('मुख्य अंतर्दृष्टि') ||
                         titleLower.includes('क्या सीख') ||
                         titleLower.includes('lecciones importantes') ||
+                        titleLower.includes('ideas clave') ||
                         titleLower.includes('важнейшие уроки') ||
                         titleLower.includes('важные уроки') ||
+                        titleLower.includes('ключевые выводы') ||
                         titleLower.includes('重要启示') ||
+                        titleLower.includes('深刻洞见') ||
                         titleLower.includes('دروس وعبر') ||
                         titleLower.includes('دروس هامة') ||
+                        titleLower.includes('أهم الرؤى') ||
                         titleLower.includes('الدروس المستفادة') ||
                         titleLower.includes('leçons importantes') ||
+                        titleLower.includes('idées clés') ||
                         titleLower.includes('lições importantes') ||
+                        titleLower.includes('lições essenciais') ||
                         titleLower.includes('bedeutende lehren') ||
                         titleLower.includes('wichtige lehren') ||
+                        titleLower.includes('zentrale erkenntnisse') ||
                         titleLower.includes('重要な教訓') ||
-                        titleLower.includes('중요한 교훈')
+                        titleLower.includes('重要な洞察') ||
+                        titleLower.includes('중요한 교훈') ||
+                        titleLower.includes('핵심 통찰')
                     ) {
                         atomicIcon = 'bookmark-check';
                     } else if (
                         titleLower.includes('takeaway') ||
+                        titleLower.includes('enduring legacy') ||
+                        titleLower.includes('lasting reflection') ||
                         titleLower.includes('চূড়ান্ত শিক্ষা') ||
                         titleLower.includes('চূড়ান্ত শিক্ষা') ||
+                        titleLower.includes('চূড়ান্ত বার্তা') ||
+                        titleLower.includes('চিরন্তন আবেদন') ||
                         titleLower.includes('अंतिम निष्कर्ष') ||
+                        titleLower.includes('शाश्वत संदेश') ||
                         titleLower.includes('conclusión final') ||
+                        titleLower.includes('legado') ||
                         titleLower.includes('главный вывод') ||
                         titleLower.includes('итоговый вывод') ||
                         titleLower.includes('终极结语') ||
@@ -402,7 +674,9 @@ const MarkdownRenderer: React.FC<{
                         titleLower.includes('abschließendes fazit') ||
                         titleLower.includes('最終的な結論') ||
                         titleLower.includes('最終的なまとめ') ||
-                        titleLower.includes('최종 교훈')
+                        titleLower.includes('최종 교훈') ||
+                        titleLower.includes('최종 요약') ||
+                        titleLower.includes('최종 결론')
                     ) {
                         atomicIcon = 'flag';
                     }

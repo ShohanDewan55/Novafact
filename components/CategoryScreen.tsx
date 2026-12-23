@@ -30,7 +30,6 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
   skeletonMode, 
   error, 
   isMedical, 
-  onBack, 
   onRefresh,
   onLoadMore
 }) => {
@@ -39,13 +38,7 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
   const TEXT = UI_TEXT[language];
   const categoryLabel = CATEGORY_DATA.find(c => c.en === category)?.[language] || category;
 
-  const scrollDirection = useScrollDirection({
-    threshold: 8,
-    topThreshold: 100,
-    resetTrigger: category,
-  });
-
-  const [isAtTop, setIsAtTop] = useState(true);
+  const [isAtTop, setIsAtTop] = useState(() => (typeof window !== 'undefined' ? (window.scrollY || 0) <= 60 : true));
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,15 +47,12 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('novafact:programmatic-scroll', handleScroll);
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const isHeaderVisible = scrollDirection === 'up';
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    setIsAtTop(true);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('novafact:programmatic-scroll', handleScroll);
+    };
   }, [category]);
   
   // Prepare reliable sources corresponding to every fact currently loaded
@@ -92,35 +82,17 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
 
   return (
     <div>
-      {/* Sticky/Fixed Back Header & Floating Back Button */}
+      {/* Auto-Hiding Top Title Bar */}
       <div 
         className={`sticky top-0 z-30 -mt-5 sm:-mt-8 -mx-4 sm:-mx-6 md:-mx-8 px-4 sm:px-6 md:px-8 py-3 sm:py-3.5 transition-all duration-300 ease-in-out ${
           isAtTop 
             ? 'bg-white/95 dark:bg-slate-800/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 dark:border-slate-700/80 translate-y-0 opacity-100'
-            : (isHeaderVisible 
-                ? 'bg-transparent border-transparent shadow-none translate-y-0 opacity-100 pointer-events-none'
-                : 'bg-transparent border-transparent shadow-none -translate-y-full opacity-0 pointer-events-none')
+            : 'bg-transparent border-transparent shadow-none -translate-y-full opacity-0 pointer-events-none'
         }`}
       >
         <div className="flex items-center">
-          {/* Back Button */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onBack();
-            }}
-            className="p-2 sm:p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 shadow-md hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 shrink-0 rtl:rotate-180 cursor-pointer pointer-events-auto"
-            aria-label="Go back"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-
           {/* Title - Only visible when at the very top */}
-          <div className={`ms-3 sm:ms-4 flex-1 min-w-0 transition-opacity duration-200 ${isAtTop ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+          <div className={`flex-1 min-w-0 transition-opacity duration-200 ${isAtTop ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-800 dark:text-slate-100 truncate">
               {language === 'bn' ? (
                 <span><span className="text-blue-600 dark:text-blue-400">{categoryLabel}</span> সম্পর্কিত তথ্য</span>
@@ -136,7 +108,7 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
       <div className="pt-5 sm:pt-6">
 
       {isMedical && (
-        <div className="p-4 mb-4 bg-yellow-100 dark:bg-yellow-900/30 border-l-4 border-yellow-500 text-yellow-800 dark:text-yellow-300 rounded-r-lg" role="alert">
+        <div className="p-4 mb-4 bg-yellow-100 dark:bg-yellow-900/30 border-s-4 border-yellow-500 text-yellow-800 dark:text-yellow-300 rounded-e-lg" role="alert">
           <p className="font-bold">{TEXT.medicalDisclaimerTitle}</p>
           <p className="text-sm">{TEXT.medicalDisclaimerBody}</p>
         </div>
@@ -187,7 +159,7 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
                 onClick={onLoadMore}
                 disabled={isLoadingMore}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-medium text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500"
-                aria-label={language === 'bn' ? 'আরও ফ্যাক্ট লোড করুন' : 'Load More Facts'}
+                aria-label={TEXT.loadMoreFacts}
               >
                 {isLoadingMore ? (
                   <>
@@ -195,14 +167,14 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    <span>{language === 'bn' ? 'আরও ফ্যাক্ট লোড হচ্ছে...' : 'Loading more facts...'}</span>
+                    <span>{TEXT.generatingFacts}</span>
                   </>
                 ) : (
                   <>
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M12 4v16m8-8H4" />
                     </svg>
-                    <span>{language === 'bn' ? 'আরও ফ্যাক্ট লোড করুন' : 'Load More Facts'}</span>
+                    <span>{TEXT.loadMoreFacts}</span>
                   </>
                 )}
               </button>
@@ -231,16 +203,16 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
                     </div>
                     <div className="min-w-0">
                       <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
-                        {language === 'bn' ? 'তথ্যসূত্র ও ওয়েবসাইটের তালিকা' : (TEXT.sources || 'Sources & Website References')}
+                        {TEXT.sourcesAndWebsites}
                       </span>
                       <span className="text-[11px] sm:text-xs text-blue-600 dark:text-blue-400 font-medium ms-1.5">
-                        {language === 'bn' ? `(${toBnNumber(displaySources.length)}টি ওয়েবসাইট সোর্স)` : `(${displaySources.length} sources)`}
+                        ({language === 'bn' ? toBnNumber(displaySources.length) : displaySources.length} {TEXT.sources})
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0 text-xs font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/50 px-2.5 py-1 rounded-lg border border-blue-200/60 dark:border-blue-800/60 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <span>{isSourcesOpen ? (language === 'bn' ? 'লুকান' : 'Hide') : (language === 'bn' ? 'দেখতে ক্লিক করুন' : 'Click to view')}</span>
+                    <span>{isSourcesOpen ? TEXT.hideLabel : TEXT.clickToView}</span>
                     <svg xmlns="http://www.w3.org/2000/svg" className={`h-3.5 w-3.5 transition-transform duration-200 ${isSourcesOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M19 9l-7 7-7-7" />
                     </svg>
@@ -267,7 +239,7 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
                           >
                             <div className="flex items-center gap-2 min-w-0 flex-1">
                               <span className="shrink-0 text-[10px] sm:text-[11px] font-bold text-white bg-blue-600 dark:bg-blue-500 px-2 py-0.5 rounded shadow-2xs">
-                                {language === 'bn' ? `ফ্যাক্ট নং ${toBnNumber(num)}` : `Fact #${num}`}
+                                {TEXT.factNumberLabel}{language === 'bn' ? toBnNumber(num) : num}
                               </span>
                               <div className="min-w-0 flex-1">
                                 <p className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" title={source.title || domain}>
@@ -287,7 +259,7 @@ const CategoryScreen: React.FC<CategoryScreenProps> = ({
                               title={`${source.title} (${source.uri})`}
                               aria-label={`Visit source website for Fact #${num}`}
                             >
-                              <span>{language === 'bn' ? 'ওয়েবসাইট' : 'Visit'}</span>
+                              <span>{TEXT.websiteLabel}</span>
                               <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                               </svg>

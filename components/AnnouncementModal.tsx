@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { AppContext } from '../context/AppContext';
 import { UI_TEXT } from './constants';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 
 interface AnnouncementModalProps {
     announcement: string | null;
@@ -10,9 +11,10 @@ interface AnnouncementModalProps {
 const AnnouncementModal: React.FC<AnnouncementModalProps> = ({ announcement, onClose }) => {
   const { language } = useContext(AppContext);
   const TEXT = UI_TEXT[language];
+  useModalBehavior(true, onClose);
 
-  const titleText = language === 'bn' ? 'সিস্টেম ঘোষণা' : 'System Announcement';
-  const emptyText = language === 'bn' ? 'কোনো সক্রিয় ঘোষণা নেই।' : 'No active announcements.';
+  const titleText = TEXT.systemAnnouncement;
+  const emptyText = TEXT.noActiveAnnouncements;
 
   return (
     <div 
@@ -32,7 +34,7 @@ const AnnouncementModal: React.FC<AnnouncementModalProps> = ({ announcement, onC
         <button 
           id="announcement-modal-close-btn"
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+          className="absolute top-4 end-4 p-2 rounded-full text-slate-400 dark:text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
           aria-label="Close modal"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -49,14 +51,14 @@ const AnnouncementModal: React.FC<AnnouncementModalProps> = ({ announcement, onC
           </div>
           <div>
             <h2 id="announcement-title" className="text-xl font-bold text-slate-800 dark:text-slate-100">{titleText}</h2>
-            <p className="text-xs text-slate-400 dark:text-slate-500">Official updates and notices</p>
+            <p className="text-xs text-slate-400 dark:text-slate-500">{TEXT.officialUpdatesSub}</p>
           </div>
         </div>
 
         {/* Content */}
-        <div id="announcement-body-content" className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed text-sm max-h-[60vh] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700">
+        <div id="announcement-body-content" className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed text-sm max-h-[60vh] overflow-y-auto pe-2 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-700">
           {announcement ? (
-            <div className="whitespace-pre-wrap font-sans bg-amber-500/5 dark:bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-xl">
+            <div className="whitespace-pre-wrap font-sans bg-amber-500/5 dark:bg-amber-500/10 border-s-4 border-amber-500 p-4 rounded-e-xl">
               {announcement}
             </div>
           ) : (

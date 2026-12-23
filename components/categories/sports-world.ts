@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const sportsWorldCategory: Category = {
   id: 'sports-world',
   en: 'Sports World',
-  bn: 'খেলার দুনিয়া',
+  bn: 'স্পোর্টস ওয়ার্ল্ড',
   ru: 'Мир спорта',
   es: 'Mundo Deportivo',
   zh: '体育世界',

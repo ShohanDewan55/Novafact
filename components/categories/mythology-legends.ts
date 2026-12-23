@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const mythologyLegendsCategory: Category = {
   id: 'mythology-legends',
   en: 'Mythology & Legends',
-  bn: 'পৌরাণিক কাহিনী ও কিংবদন্তী',
+  bn: 'মিথোলজি অ্যান্ড লিজেন্ডস',
   ru: 'Мифология и легенды',
   es: 'Mitología y Leyendas',
   zh: '神话与传说',

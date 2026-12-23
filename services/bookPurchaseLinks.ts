@@ -141,6 +141,286 @@ export const BOOK_AFFILIATE_LINKS: Record<string, BookPurchaseConfig> = {
     },
     storeName: 'Amazon / Simon & Schuster',
   },
+  'book-thinking-fast-and-slow': {
+    defaultUrl: 'https://www.amazon.com/dp/0374533555?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/111457/thinking-fast-and-slow',
+      hi: 'https://www.amazon.in/dp/0141033576?tag=novafact-20',
+    },
+    storeName: 'Amazon / Farrar, Straus and Giroux',
+  },
+  'book-factfulness': {
+    defaultUrl: 'https://www.amazon.com/dp/1250123828?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/179112/factfulness',
+      hi: 'https://www.amazon.in/dp/147363749X?tag=novafact-20',
+    },
+    storeName: 'Amazon / Flatiron Books',
+  },
+  'book-cosmos': {
+    defaultUrl: 'https://www.amazon.com/dp/0345539435?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/155175/cosmos',
+      hi: 'https://www.amazon.in/dp/0345539435?tag=novafact-20',
+    },
+    storeName: 'Amazon / Ballantine Books',
+  },
+  'book-the-selfish-gene': {
+    defaultUrl: 'https://www.amazon.com/dp/0198788606?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/128725/the-selfish-gene',
+      hi: 'https://www.amazon.in/dp/0198788606?tag=novafact-20',
+    },
+    storeName: 'Amazon / Oxford University Press',
+  },
+  'book-demon-haunted-world': {
+    defaultUrl: 'https://www.amazon.com/dp/0345409469?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/205412/the-demon-haunted-world',
+      hi: 'https://www.amazon.in/dp/0345409469?tag=novafact-20',
+    },
+    storeName: 'Amazon / Ballantine Books',
+  },
+  'book-the-righteous-mind': {
+    defaultUrl: 'https://www.amazon.com/dp/0307455777?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/214310/the-righteous-mind',
+      hi: 'https://www.amazon.in/dp/0141039167?tag=novafact-20',
+    },
+    storeName: 'Amazon / Vintage Books',
+  },
+  'book-1984': {
+    defaultUrl: 'https://www.amazon.com/dp/0451524934?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/112945/1984',
+      hi: 'https://www.amazon.in/dp/8129115824?tag=novafact-20',
+    },
+    storeName: 'Amazon / Signet Classics',
+  },
+  'book-wealth-of-nations': {
+    defaultUrl: 'https://www.amazon.com/dp/0553585975?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/154230/the-wealth-of-nations',
+      hi: 'https://www.amazon.in/dp/8175994169?tag=novafact-20',
+    },
+    storeName: 'Amazon / Bantam Classics',
+  },
+  'book-how-to-win-friends': {
+    defaultUrl: 'https://www.amazon.com/dp/0671027034?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/14585/how-to-win-friends-and-influence-people',
+      hi: 'https://www.amazon.in/dp/8183227899?tag=novafact-20',
+    },
+    storeName: 'Amazon / Simon & Schuster',
+  },
+  'book-rich-dad-poor-dad': {
+    defaultUrl: 'https://www.amazon.com/dp/1612681131?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/13123/rich-dad-poor-dad',
+      hi: 'https://www.amazon.in/dp/1612680194?tag=novafact-20',
+    },
+    storeName: 'Amazon / Plata Publishing',
+  },
+  'book-power-of-subconscious-mind': {
+    defaultUrl: 'https://www.amazon.com/dp/0735204314?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/15219/the-power-of-your-subconscious-mind',
+      hi: 'https://www.amazon.in/dp/8172345666?tag=novafact-20',
+    },
+    storeName: 'Amazon / Bantam',
+  },
+  'book-richest-man-in-babylon': {
+    defaultUrl: 'https://www.amazon.com/dp/0451205367?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/110444/the-richest-man-in-babylon',
+      hi: 'https://www.amazon.in/dp/9388144317?tag=novafact-20',
+    },
+    storeName: 'Amazon / Signet',
+  },
+  'book-brief-history-of-time': {
+    defaultUrl: 'https://www.amazon.com/dp/0553380168?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/14608/a-brief-history-of-time',
+      hi: 'https://www.amazon.in/dp/0553175211?tag=novafact-20',
+    },
+    storeName: 'Amazon / Bantam',
+  },
+  'book-power-of-now': {
+    defaultUrl: 'https://www.amazon.com/dp/1577314808?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/book/156859/the-power-of-now',
+      hi: 'https://www.amazon.in/dp/8183221831?tag=novafact-20',
+    },
+    storeName: 'Amazon / New World Library',
+  },
+  'book-power-of-habit': {
+    defaultUrl: 'https://www.amazon.com/dp/081298160X?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=the+power+of+habit',
+      hi: 'https://www.amazon.in/s?k=the+power+of+habit+charles+duhigg&tag=novafact-20',
+    },
+    storeName: 'Amazon / Random House',
+  },
+  'book-mindset': {
+    defaultUrl: 'https://www.amazon.com/dp/0345472322?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=mindset+carol+dweck',
+      hi: 'https://www.amazon.in/s?k=mindset+carol+dweck&tag=novafact-20',
+    },
+    storeName: 'Amazon / Ballantine Books',
+  },
+  'book-influence': {
+    defaultUrl: 'https://www.amazon.com/dp/006124189X?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=influence+robert+cialdini',
+      hi: 'https://www.amazon.in/s?k=influence+robert+cialdini&tag=novafact-20',
+    },
+    storeName: 'Amazon / Harper Business',
+  },
+  'book-outliers': {
+    defaultUrl: 'https://www.amazon.com/dp/0316017930?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=outliers+malcolm+gladwell',
+      hi: 'https://www.amazon.in/s?k=outliers+malcolm+gladwell&tag=novafact-20',
+    },
+    storeName: 'Amazon / Little, Brown',
+  },
+  'book-animal-farm': {
+    defaultUrl: 'https://www.amazon.com/dp/0451526341?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=animal+farm+george+orwell',
+      hi: 'https://www.amazon.in/s?k=animal+farm+george+orwell&tag=novafact-20',
+    },
+    storeName: 'Amazon / Signet Classics',
+  },
+  'book-art-of-war': {
+    defaultUrl: 'https://www.amazon.com/dp/1590302257?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=the+art+of+war+sun+tzu',
+      hi: 'https://www.amazon.in/s?k=the+art+of+war+sun+tzu&tag=novafact-20',
+    },
+    storeName: 'Amazon / Shambhala',
+  },
+  'book-homo-deus': {
+    defaultUrl: 'https://www.amazon.com/dp/0062464310?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=homo+deus+yuval+noah+harari',
+      hi: 'https://www.amazon.in/s?k=homo+deus+yuval+noah+harari&tag=novafact-20',
+    },
+    storeName: 'Amazon / Harper',
+  },
+  'book-the-prophet': {
+    defaultUrl: 'https://www.amazon.com/dp/0394404289?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=the+prophet+kahlil+gibran',
+      hi: 'https://www.amazon.in/s?k=the+prophet+kahlil+gibran&tag=novafact-20',
+    },
+    storeName: 'Amazon / Knopf',
+  },
+  'book-ego-is-the-enemy': {
+    defaultUrl: 'https://www.amazon.com/dp/1591847818?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=ego+is+the+enemy+ryan+holiday',
+      hi: 'https://www.amazon.in/s?k=ego+is+the+enemy+ryan+holiday&tag=novafact-20',
+    },
+    storeName: 'Amazon / Portfolio',
+  },
+  'book-zero-to-one': {
+    defaultUrl: 'https://www.amazon.com/dp/0804139296?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=zero+to+one+peter+thiel',
+      hi: 'https://www.amazon.in/s?k=zero+to+one+peter+thiel&tag=novafact-20',
+    },
+    storeName: 'Amazon / Crown Business',
+  },
+  'book-the-lean-startup': {
+    defaultUrl: 'https://www.amazon.com/dp/0307887898?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=the+lean+startup+eric+ries',
+      hi: 'https://www.amazon.in/s?k=the+lean+startup+eric+ries&tag=novafact-20',
+    },
+    storeName: 'Amazon / Crown Business',
+  },
+  'book-siddhartha': {
+    defaultUrl: 'https://www.amazon.com/dp/0553208845?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=siddhartha+hermann+hesse',
+      hi: 'https://www.amazon.in/s?k=siddhartha+hermann+hesse&tag=novafact-20',
+    },
+    storeName: 'Amazon / Bantam Classics',
+  },
+  'book-guns-germs-and-steel': {
+    defaultUrl: 'https://www.amazon.com/dp/0393354326?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=guns+germs+and+steel+jared+diamond',
+      hi: 'https://www.amazon.in/s?k=guns+germs+and+steel+jared+diamond&tag=novafact-20',
+    },
+    storeName: 'Amazon / W. W. Norton',
+  },
+  'book-flow': {
+    defaultUrl: 'https://www.amazon.com/dp/0061339202?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=flow+mihaly+csikszentmihalyi',
+      hi: 'https://www.amazon.in/s?k=flow+mihaly+csikszentmihalyi&tag=novafact-20',
+    },
+    storeName: 'Amazon / Harper Perennial',
+  },
+  'book-predictably-irrational': {
+    defaultUrl: 'https://www.amazon.com/dp/0061353248?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=predictably+irrational+dan+ariely',
+      hi: 'https://www.amazon.in/s?k=predictably+irrational+dan+ariely&tag=novafact-20',
+    },
+    storeName: 'Amazon / HarperCollins',
+  },
+  'book-letters-from-a-stoic': {
+    defaultUrl: 'https://www.amazon.com/dp/0140442103?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=letters+from+a+stoic+seneca',
+      hi: 'https://www.amazon.in/s?k=letters+from+a+stoic+seneca&tag=novafact-20',
+    },
+    storeName: 'Amazon / Penguin Classics',
+  },
+  'book-dopamine-nation': {
+    defaultUrl: 'https://www.amazon.com/dp/152474672X?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=dopamine+nation+anna+lembke',
+      hi: 'https://www.amazon.in/s?k=dopamine+nation+anna+lembke&tag=novafact-20',
+    },
+    storeName: 'Amazon / Dutton',
+  },
+  'book-the-black-swan': {
+    defaultUrl: 'https://www.amazon.com/dp/081297381X?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=the+black+swan+nassim+nicholas+taleb',
+      hi: 'https://www.amazon.in/s?k=the+black+swan+nassim+nicholas+taleb&tag=novafact-20',
+    },
+    storeName: 'Amazon / Random House',
+  },
+  'book-range': {
+    defaultUrl: 'https://www.amazon.com/dp/0735214506?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=range+david+epstein',
+      hi: 'https://www.amazon.in/s?k=range+david+epstein&tag=novafact-20',
+    },
+    storeName: 'Amazon / Riverhead Books',
+  },
+  'book-wings-of-fire': {
+    defaultUrl: 'https://www.amazon.com/dp/8173711461?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=wings+of+fire+apj+abdul+kalam',
+      hi: 'https://www.amazon.in/s?k=wings+of+fire+apj+abdul+kalam&tag=novafact-20',
+    },
+    storeName: 'Amazon / Universities Press',
+  },
+  'book-pather-panchali': {
+    defaultUrl: 'https://www.amazon.com/dp/025320545X?tag=novafact-20',
+    localizedUrls: {
+      bn: 'https://www.rokomari.com/search?term=pather+panchali+bibhutibhushan+bandyopadhyay',
+      hi: 'https://www.amazon.in/s?k=pather+panchali+bibhutibhushan+bandyopadhyay&tag=novafact-20',
+    },
+    storeName: 'Amazon / Ranjan Prakashalaya',
+  },
 };
 
 export interface BookRecommendationText {

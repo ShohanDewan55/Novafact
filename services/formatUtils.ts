@@ -55,7 +55,7 @@ export const cleanDisplayText = (text?: string | null): string => {
         .replace(/^\s*#{1,6}\s+/, '')
         .replace(/^\s*>\s*/, '')
         .replace(/^(\s*)[\*\-]\s+/, '$1• ')
-        .replace(/\$([^$\n]+)\$/g, '$1')
+        .replace(/(?<!\d)\$([^\s$\n](?:[^$\n]*[^\s$\n])?)\$(?!\d)/g, '$1')
         .replace(/\*/g, '')
     )
     .join('\n')

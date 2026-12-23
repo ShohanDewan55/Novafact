@@ -1,23 +1,32 @@
-import React, { useState, useCallback, useEffect, useMemo, useContext, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useLayoutEffect, useMemo, useContext, useRef, Suspense, lazy } from 'react';
 import HomeScreen from './components/HomeScreen';
 import CategoryScreen from './components/CategoryScreen';
-import { PersonalitiesScreen } from './components/PersonalitiesScreen';
-import { BookSummariesScreen } from './components/BookSummariesScreen';
 import Header from './components/Header';
-import HistoryScreen from './components/HistoryScreen';
-import FavoritesScreen from './components/FavoritesScreen';
-import { AdminScreen } from './components/AdminScreen';
 import ConfirmationModal from './components/ConfirmationModal';
 import Toast from './components/Toast';
-import ResearchModal from './components/ResearchModal';
 import AuthModal from './components/AuthModal';
-import LearnScreen from './components/LearnScreen';
-import { SubjectsScreen } from './components/SubjectsScreen';
-import { ExploreScreen } from './components/ExploreScreen';
-import SubjectDetailScreen from './components/SubjectDetailScreen';
-import TopicDetailScreen from './components/TopicDetailScreen';
-import CreatureDetailScreen from './components/CreatureDetailScreen';
 import { BottomNav, type BottomNavTab } from './components/BottomNav';
+import FloatingBackButton from './components/FloatingBackButton';
+import type { FavoritesTabType } from './components/FavoritesScreen';
+
+const PersonalitiesScreen = lazy(() => import('./components/PersonalitiesScreen').then(m => ({ default: m.PersonalitiesScreen })));
+const BookSummariesScreen = lazy(() => import('./components/BookSummariesScreen').then(m => ({ default: m.BookSummariesScreen })));
+const AdminScreen = lazy(() => import('./components/AdminScreen').then(m => ({ default: m.AdminScreen })));
+const HistoryScreen = lazy(() => import('./components/HistoryScreen'));
+const FavoritesScreen = lazy(() => import('./components/FavoritesScreen'));
+const ResearchModal = lazy(() => import('./components/ResearchModal'));
+const SubjectsScreen = lazy(() => import('./components/SubjectsScreen').then(m => ({ default: m.SubjectsScreen })));
+const ExploreScreen = lazy(() => import('./components/ExploreScreen').then(m => ({ default: m.ExploreScreen })));
+const SubjectDetailScreen = lazy(() => import('./components/SubjectDetailScreen'));
+const TopicDetailScreen = lazy(() => import('./components/TopicDetailScreen'));
+const CreatureDetailScreen = lazy(() => import('./components/CreatureDetailScreen'));
+
+const ScrollCommitAnchor: React.FC<{ syncKey: string; onCommit: () => void }> = ({ syncKey, onCommit }) => {
+  useLayoutEffect(() => {
+    onCommit();
+  }, [syncKey, onCommit]);
+  return null;
+};
 import { fetchFacts, fetchFactOfTheDay } from './services/geminiService';
 import { trackEvent } from './services/analyticsService';
 import { firestoreService } from './services/firestoreService';
@@ -204,6 +213,8 @@ const AppContent: React.FC = () => {
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
   const [selectedCreatureId, setSelectedCreatureId] = useState<string | null>(null);
   const [selectedExploreSection, setSelectedExploreSection] = useState<'animals' | null>(null);
+  const [exploreAnimalSearch, setExploreAnimalSearch] = useState<string>('');
+  const [favoritesTab, setFavoritesTab] = useState<FavoritesTabType>('all');
   const [readItemIds, setReadItemIds] = useState<string[]>(() => {
     try {
       const stored = localStorage.getItem('novafact_read_items');
@@ -222,24 +233,278 @@ const AppContent: React.FC = () => {
       } catch (e) {
         console.error(e);
       }
+      if (user?.uid) {
+        firestoreService.updateUserReadItems(user.uid, next);
+      }
       setToastMessage(
         exists
-          ? (language === 'bn' ? 'পড়ার তালিকা থেকে সরানো হয়েছে' : 'Marked as unread')
-          : (language === 'bn' ? 'পড়া হয়েছে হিসেবে চিহ্নিত করা হয়েছে' : 'Marked as read')
+          ? (UI_TEXT[language] || UI_TEXT.en).markedAsUnreadToast
+          : (UI_TEXT[language] || UI_TEXT.en).markedAsReadToast
       );
       return next;
     });
-  }, [language]);
+  }, [language, user?.uid]);
   
   const historyRef = useRef(history);
   const previousLangRef = useRef(language);
   const currentRequestIdRef = useRef<number>(0);
   const lastNavigationTimeRef = useRef<number>(0);
+  const currentViewRef = useRef<View>(currentView);
+  const currentCategoryRef = useRef<string | null>(selectedCategory);
+  const factsLengthRef = useRef<number>(facts.length);
+  currentViewRef.current = currentView;
+  currentCategoryRef.current = selectedCategory;
+  factsLengthRef.current = facts.length;
+
+  // Unified Scroll Position & Browser History Engine
+  const navSeqRef = useRef<number>(1);
+  const currentNavKeyRef = useRef<string>('nav_root');
+  const currentNavIndexRef = useRef<number>(0);
+  const scrollPositionsRef = useRef<Map<string, number>>(new Map());
+  const navStackRef = useRef<Array<{ navKey: string; navIndex: number; scrollY: number; state?: Record<string, any> }>>([
+    { navKey: 'nav_root', navIndex: 0, scrollY: 0, state: { view: 'home' } },
+  ]);
+  const popStateSeqRef = useRef<number>(0);
+  const backFallbackTimerRef = useRef<number | null>(null);
+  const restoreNavStateRef = useRef<((state: any) => void) | null>(null);
+  const handleSelectCategoryRef = useRef<((category: string, forceRefresh?: boolean, fromHistory?: boolean) => Promise<void>) | null>(null);
+  const resetToHomeStateRef = useRef<(() => void) | null>(null);
+  const pendingScrollRef = useRef<{ type: 'top' | 'restore'; y: number } | null>(null);
+  const categoryCacheRef = useRef<Map<string, { facts: Fact[]; sources: Source[]; isMedical: boolean }>>(new Map());
+
+  const applyProgrammaticScroll = useCallback((y: number) => {
+    if (typeof window === 'undefined') return;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(0, (doc ? doc.scrollHeight : 0) - window.innerHeight);
+    const targetY = y <= 0 ? 0 : Math.min(y, maxScroll);
+    window.scrollTo({ top: targetY, behavior: 'instant' as ScrollBehavior });
+    window.dispatchEvent(new CustomEvent('novafact:programmatic-scroll', { detail: { y: targetY } }));
+  }, []);
+
+  const flushPendingScroll = useCallback(() => {
+    const pending = pendingScrollRef.current;
+    if (!pending) return;
+
+    const targetY = pending.type === 'top' ? 0 : pending.y;
+    pendingScrollRef.current = null;
+    applyProgrammaticScroll(targetY);
+
+    window.requestAnimationFrame(() => {
+      if (!pendingScrollRef.current) {
+        const currentY = window.scrollY || 0;
+        if (Math.abs(currentY - targetY) > 4) {
+          applyProgrammaticScroll(targetY);
+        }
+      }
+    });
+  }, [applyProgrammaticScroll]);
+
+  const pushNavEntry = useCallback((statePayload: Record<string, any>) => {
+    lastNavigationTimeRef.current = Date.now();
+    if (backFallbackTimerRef.current !== null) {
+      window.clearTimeout(backFallbackTimerRef.current);
+      backFallbackTimerRef.current = null;
+    }
+    if (typeof window !== 'undefined' && window.history) {
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      const existingState = (window.history.state && typeof window.history.state === 'object')
+        ? window.history.state
+        : { view: currentViewRef.current };
+      const prevKey = existingState.navKey || currentNavKeyRef.current;
+      scrollPositionsRef.current.set(prevKey, currentY);
+      if (navStackRef.current.length > 0) {
+        navStackRef.current[navStackRef.current.length - 1].scrollY = currentY;
+      }
+      try {
+        window.history.replaceState({ ...existingState, navKey: prevKey, scrollY: currentY }, '');
+      } catch {
+        // ignore replaceState restrictions
+      }
+
+      const nextKey = `nav_${Date.now()}_${++navSeqRef.current}`;
+      const nextIndex = currentNavIndexRef.current + 1;
+      currentNavKeyRef.current = nextKey;
+      currentNavIndexRef.current = nextIndex;
+      scrollPositionsRef.current.set(nextKey, 0);
+      navStackRef.current.push({ navKey: nextKey, navIndex: nextIndex, scrollY: 0, state: statePayload });
+      window.history.pushState({ ...statePayload, navKey: nextKey, navIndex: nextIndex, scrollY: 0 }, '');
+    }
+    pendingScrollRef.current = { type: 'top', y: 0 };
+    applyProgrammaticScroll(0);
+  }, [applyProgrammaticScroll]);
+
+  const navigateBack = useCallback((fallbackFn: () => void) => {
+    lastNavigationTimeRef.current = Date.now();
+    if (backFallbackTimerRef.current !== null) {
+      window.clearTimeout(backFallbackTimerRef.current);
+      backFallbackTimerRef.current = null;
+    }
+
+    const executeFallback = () => {
+      currentRequestIdRef.current++;
+      setIsLoading(false);
+      setSkeletonFacts(false);
+      const hadStackParent = navStackRef.current.length > 1;
+      if (hadStackParent) {
+        navStackRef.current.pop();
+      }
+      const prevEntry = navStackRef.current[navStackRef.current.length - 1];
+      const prevY = prevEntry
+        ? (scrollPositionsRef.current.get(prevEntry.navKey) ?? prevEntry.scrollY ?? 0)
+        : 0;
+      if (prevEntry) {
+        currentNavKeyRef.current = prevEntry.navKey;
+        currentNavIndexRef.current = prevEntry.navIndex;
+        try {
+          window.history.replaceState(
+            { ...(prevEntry.state || {}), navKey: prevEntry.navKey, navIndex: prevEntry.navIndex, scrollY: prevY },
+            ''
+          );
+        } catch {
+          // ignore
+        }
+      } else {
+        currentNavIndexRef.current = Math.max(0, currentNavIndexRef.current - 1);
+      }
+      pendingScrollRef.current = { type: 'restore', y: prevY };
+      if (hadStackParent && prevEntry?.state && restoreNavStateRef.current) {
+        restoreNavStateRef.current(prevEntry.state);
+      } else {
+        fallbackFn();
+      }
+    };
+
+    const stateNavIndex = typeof window !== 'undefined' ? window.history.state?.navIndex : undefined;
+    const effectiveIndex = typeof stateNavIndex === 'number' ? stateNavIndex : currentNavIndexRef.current;
+
+    if (typeof window !== 'undefined' && window.history && effectiveIndex > 0) {
+      const seqBefore = popStateSeqRef.current;
+      window.history.back();
+      backFallbackTimerRef.current = window.setTimeout(() => {
+        backFallbackTimerRef.current = null;
+        if (popStateSeqRef.current === seqBefore) {
+          executeFallback();
+        }
+      }, 120);
+    } else {
+      executeFallback();
+    }
+  }, []);
+
+  const navigateToVerifiedParent = useCallback((
+    matchesExpectedParent: (parentState: Record<string, any> | undefined) => boolean,
+    explicitTargetState: Record<string, any>,
+    applyTargetFn: () => void
+  ) => {
+    const prevEntry = navStackRef.current.length >= 2
+      ? navStackRef.current[navStackRef.current.length - 2]
+      : undefined;
+
+    if (prevEntry && matchesExpectedParent(prevEntry.state)) {
+      navigateBack(applyTargetFn);
+      return;
+    }
+
+    // Previous stack entry is missing or does not match the intended parent screen (e.g. 'home'):
+    // transition cleanly to the intended parent screen and align current history entry instead of popping to Home.
+    lastNavigationTimeRef.current = Date.now();
+    if (backFallbackTimerRef.current !== null) {
+      window.clearTimeout(backFallbackTimerRef.current);
+      backFallbackTimerRef.current = null;
+    }
+    currentRequestIdRef.current++;
+    setIsLoading(false);
+    setSkeletonFacts(false);
+
+    const activeKey = currentNavKeyRef.current;
+    const activeIndex = currentNavIndexRef.current;
+    scrollPositionsRef.current.set(activeKey, 0);
+    if (navStackRef.current.length > 0) {
+      navStackRef.current[navStackRef.current.length - 1] = {
+        navKey: activeKey,
+        navIndex: activeIndex,
+        scrollY: 0,
+        state: explicitTargetState,
+      };
+    } else {
+      navStackRef.current = [{ navKey: activeKey, navIndex: activeIndex, scrollY: 0, state: explicitTargetState }];
+    }
+    try {
+      if (typeof window !== 'undefined' && window.history) {
+        window.history.replaceState(
+          { ...explicitTargetState, navKey: activeKey, navIndex: activeIndex, scrollY: 0 },
+          ''
+        );
+      }
+    } catch {
+      // ignore
+    }
+
+    pendingScrollRef.current = { type: 'top', y: 0 };
+    applyTargetFn();
+    applyProgrammaticScroll(0);
+  }, [navigateBack, applyProgrammaticScroll]);
 
   useEffect(() => {
     setIsSearching(false);
-  }, [currentView, selectedCategory]);
+  }, [
+    currentView,
+    selectedCategory,
+    selectedBookId,
+    selectedPersonalityId,
+    selectedExploreSection,
+    selectedCreatureId,
+    selectedSubjectId,
+    selectedTopicId,
+  ]);
   
+  // Preload lazy screens early so parent/detail transitions never flash a loading spinner
+  useEffect(() => {
+    let isCancelled = false;
+    const scheduleIdle = (cb: () => void, delayMs: number) => {
+      if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+        return (window as unknown as { requestIdleCallback: (fn: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(cb, { timeout: delayMs });
+      }
+      return setTimeout(cb, delayMs);
+    };
+
+    const timer1 = window.setTimeout(() => {
+      if (isCancelled) return;
+      scheduleIdle(() => {
+        if (isCancelled) return;
+        import('./components/ExploreScreen');
+        import('./components/SubjectsScreen');
+        import('./components/FavoritesScreen');
+        import('./components/HistoryScreen');
+        import('./components/BookSummariesScreen');
+        import('./components/PersonalitiesScreen');
+        const humanImg = new Image();
+        humanImg.src = '/assets/aistudio/human_inner_transparent.png';
+      }, 150);
+    }, 40);
+
+    const timer2 = window.setTimeout(() => {
+      if (isCancelled) return;
+      scheduleIdle(() => {
+        if (isCancelled) return;
+        import('./components/CreatureDetailScreen');
+        import('./components/SubjectDetailScreen');
+        import('./components/TopicDetailScreen');
+        import('./components/ResearchModal');
+        import('./components/AdminScreen');
+      }, 300);
+    }, 150);
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(timer1);
+      window.clearTimeout(timer2);
+      if (backFallbackTimerRef.current !== null) {
+        window.clearTimeout(backFallbackTimerRef.current);
+      }
+    };
+  }, []);
+
   // Subscribe to system announcement in real-time
   useEffect(() => {
     const unsubscribe = firestoreService.subscribeToSystemNotice((notice) => {
@@ -337,13 +602,18 @@ const AppContent: React.FC = () => {
   const handleSelectCategory = useCallback(async (category: string, forceRefresh = false, fromHistory = false) => {
     if (!category) return;
     
-    // Ignore accidental clicks right after returning to Home (within 400ms)
-    if (!fromHistory && Date.now() - lastNavigationTimeRef.current < 400) {
+    // Ignore accidental double-tap within 120ms on forward navigation
+    if (!fromHistory && !forceRefresh && Date.now() - lastNavigationTimeRef.current < 120) {
       return;
     }
 
-    if (!fromHistory && typeof window !== 'undefined' && window.history) {
-      window.history.pushState({ view: 'category', category }, '');
+    const isPersonalityCat = category.toLowerCase().includes('personalit') || category.includes('ব্যক্তিত্ব') || category.toLowerCase().includes('minds');
+    const isBookCat = category.toLowerCase().includes('book') || category.includes('বই');
+
+    if (!fromHistory && !forceRefresh) {
+      setSelectedBookId(null);
+      setSelectedPersonalityId(null);
+      pushNavEntry({ view: 'category', category, bookId: null, personId: null });
     }
 
     const requestId = ++currentRequestIdRef.current;
@@ -355,10 +625,20 @@ const AppContent: React.FC = () => {
     setSources([]);
     setIsMedicalCategory(false);
 
-    const isPersonalityCat = category.toLowerCase().includes('personalit') || category.includes('ব্যক্তিত্ব') || category.toLowerCase().includes('minds');
-    const isBookCat = category.toLowerCase().includes('book') || category.includes('বই');
+    // Restore cached facts synchronously on back navigation to preserve scroll height
+    if (fromHistory && !forceRefresh && !isPersonalityCat && !isBookCat) {
+      const cached = categoryCacheRef.current.get(`${category}_${language}`);
+      if (cached && cached.facts.length > 0) {
+        setFacts(cached.facts);
+        setSources(cached.sources);
+        setIsMedicalCategory(cached.isMedical);
+        setIsLoading(false);
+        setSkeletonFacts(false);
+        return;
+      }
+    }
 
-    // Instantly populate default custom facts synchronously so there is zero delay or "nothing found" flash
+    // Instantly populate default/cached custom facts synchronously so there is zero delay or layout jump
     const initialCustom = DEFAULT_CUSTOM_FACTS.filter(
       f => f.category.toLowerCase() === category.toLowerCase() ||
            (isPersonalityCat && (f.category.toLowerCase().includes('personalit') || f.category.includes('ব্যক্তিত্ব'))) ||
@@ -366,9 +646,14 @@ const AppContent: React.FC = () => {
     );
 
     if (isPersonalityCat || isBookCat) {
-      setFacts(initialCustom);
+      const customCacheKey = isBookCat ? '__custom_books__' : '__custom_personalities__';
+      const cachedCustom = categoryCacheRef.current.get(customCacheKey);
+      setFacts(cachedCustom && cachedCustom.facts.length > 0 ? cachedCustom.facts : initialCustom);
       setIsLoading(false);
       setSkeletonFacts(false);
+      if (fromHistory && !forceRefresh && cachedCustom && cachedCustom.facts.length > 0) {
+        return;
+      }
     } else {
       setFacts([]);
       setIsLoading(true);
@@ -450,6 +735,19 @@ const AppContent: React.FC = () => {
         setFacts(combinedFacts);
         setSources(initialSources);
         setIsMedicalCategory(isMedical);
+        if (isBookCat || isPersonalityCat) {
+          categoryCacheRef.current.set(isBookCat ? '__custom_books__' : '__custom_personalities__', {
+            facts: combinedFacts,
+            sources: initialSources,
+            isMedical: false,
+          });
+        } else {
+          categoryCacheRef.current.set(`${category}_${language}`, {
+            facts: combinedFacts,
+            sources: initialSources,
+            isMedical,
+          });
+        }
         updateHistory(category, combinedFacts);
       }
     } catch (err) {
@@ -468,11 +766,11 @@ const AppContent: React.FC = () => {
         setSkeletonFacts(false);
       }
     }
-  }, [language, updateHistory]);
+  }, [language, updateHistory, pushNavEntry]);
 
   useEffect(() => {
     if (currentView === 'category' && selectedCategory && previousLangRef.current !== language) {
-      handleSelectCategory(selectedCategory, false);
+      handleSelectCategory(selectedCategory, false, true);
     }
     previousLangRef.current = language;
   }, [language, currentView, selectedCategory, handleSelectCategory]);
@@ -488,8 +786,19 @@ const AppContent: React.FC = () => {
             setHistory(userData.history || {});
             setFavorites(userData.favorites || []);
             setFactReadStats(userData.factReadStats || { total: 0, dailyLog: {} });
-            if (Array.isArray((userData as any).readItemIds)) {
-                setReadItemIds((userData as any).readItemIds);
+            if (Array.isArray(userData.readItemIds)) {
+                setReadItemIds(userData.readItemIds);
+                try {
+                    localStorage.setItem('novafact_read_items', JSON.stringify(userData.readItemIds));
+                } catch {}
+            } else {
+                // Migrate pre-existing local read marks once to Firestore
+                setReadItemIds(prevLocal => {
+                    if (prevLocal.length > 0) {
+                        firestoreService.updateUserReadItems(uid, prevLocal);
+                    }
+                    return prevLocal;
+                });
             }
         } else {
             // This might be a new user, ensure their doc exists for future writes
@@ -661,8 +970,14 @@ const AppContent: React.FC = () => {
           : getCategorySources(selectedCategory, newFacts.length, startIndex);
 
         const updatedFacts = [...facts, ...newFacts];
+        const updatedSources = [...sources, ...appendedSources];
         setFacts(updatedFacts);
-        setSources(prev => [...prev, ...appendedSources]);
+        setSources(updatedSources);
+        categoryCacheRef.current.set(`${selectedCategory}_${language}`, {
+          facts: updatedFacts,
+          sources: updatedSources,
+          isMedical: isMedicalCategory,
+        });
         updateHistory(selectedCategory, updatedFacts);
       }
     } catch (err) {
@@ -670,12 +985,12 @@ const AppContent: React.FC = () => {
     } finally {
       setIsLoadingMore(false);
     }
-  }, [selectedCategory, isLoadingMore, facts, language, updateHistory]);
+  }, [selectedCategory, isLoadingMore, facts, sources, isMedicalCategory, language, updateHistory]);
 
-  const handleBackToHome = useCallback((fromHistory = false) => {
-    lastNavigationTimeRef.current = Date.now();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-
+  const resetToHomeState = useCallback(() => {
+    currentRequestIdRef.current++;
+    setIsLoading(false);
+    setSkeletonFacts(false);
     setCurrentView('home');
     setSelectedCategory(null);
     setSelectedBookId(null);
@@ -688,42 +1003,71 @@ const AppContent: React.FC = () => {
     setSources([]);
     setError(null);
     setIsMedicalCategory(false);
-
-    if (!fromHistory && typeof window !== 'undefined' && window.history && window.history.state?.view && window.history.state.view !== 'home') {
-      window.history.back();
-    }
   }, []);
 
-  const handleNavigateToBook = useCallback((bookId: string, fromHistory = false) => {
-    lastNavigationTimeRef.current = Date.now();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    if (!fromHistory && typeof window !== 'undefined' && window.history) {
-      window.history.pushState({ view: 'books', bookId }, '');
+  const handleBackToHome = useCallback((fromHistory = false) => {
+    if (fromHistory) {
+      lastNavigationTimeRef.current = Date.now();
+      resetToHomeState();
+      return;
     }
+    navigateBack(resetToHomeState);
+  }, [navigateBack, resetToHomeState]);
+
+  handleSelectCategoryRef.current = handleSelectCategory;
+  resetToHomeStateRef.current = resetToHomeState;
+
+  const handleBackToExploreHub = useCallback(() => {
+    navigateToVerifiedParent(
+      (parentState) => (parentState?.view === 'explore' || parentState?.view === 'learn') && !parentState?.exploreSection,
+      { view: 'explore', exploreSection: null },
+      () => {
+        setSelectedCategory(null);
+        setSelectedPersonalityId(null);
+        setSelectedCreatureId(null);
+        setSelectedExploreSection(null);
+        setCurrentView('explore');
+      }
+    );
+  }, [navigateToVerifiedParent]);
+
+  const handleBackToLivingWorld = useCallback(() => {
+    navigateToVerifiedParent(
+      (parentState) => (parentState?.view === 'explore' || parentState?.view === 'learn') && parentState?.exploreSection === 'animals',
+      { view: 'explore', exploreSection: 'animals' },
+      () => {
+        setSelectedCreatureId(null);
+        setSelectedCategory(null);
+        setSelectedExploreSection('animals');
+        setCurrentView('explore');
+      }
+    );
+  }, [navigateToVerifiedParent]);
+
+  const handleNavigateToBook = useCallback((bookId: string, fromHistory = false) => {
+    if (!fromHistory) {
+      pushNavEntry({ view: 'books', bookId });
+    }
+    setSelectedPersonalityId(null);
     setSelectedBookId(bookId);
     handleSelectCategory('Book Summaries', false, true);
-  }, [handleSelectCategory]);
+  }, [handleSelectCategory, pushNavEntry]);
 
   const handleNavigateToPersonality = useCallback((personId: string, fromHistory = false) => {
-    lastNavigationTimeRef.current = Date.now();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    if (!fromHistory && typeof window !== 'undefined' && window.history) {
-      window.history.pushState({ view: 'personalities', personId }, '');
+    if (!fromHistory) {
+      pushNavEntry({ view: 'personalities', personId });
     }
+    setSelectedBookId(null);
     setSelectedPersonalityId(personId);
     handleSelectCategory('Great Personalities', false, true);
-  }, [handleSelectCategory]);
+  }, [handleSelectCategory, pushNavEntry]);
   
   const handleNavigateToHistory = async () => {
       if(!user) {
           setIsAuthModalOpen(true);
           return;
       }
-      if (typeof window !== 'undefined' && window.history) {
-        window.history.pushState({ view: 'history' }, '');
-      }
-      lastNavigationTimeRef.current = Date.now();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      pushNavEntry({ view: 'history' });
       setCurrentView('history');
       if (user?.uid) {
           setIsLoadingStats(true);
@@ -751,17 +1095,34 @@ const AppContent: React.FC = () => {
   }, [currentView, user?.uid]);
 
   const handleNavigateToFavorites = () => {
-      if (typeof window !== 'undefined' && window.history) {
-        window.history.pushState({ view: 'favorites' }, '');
-      }
-      lastNavigationTimeRef.current = Date.now();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      pushNavEntry({ view: 'favorites' });
       setCurrentView('favorites');
   };
 
-  const handleBottomTabChange = (tab: BottomNavTab, fromHistory = false) => {
-    lastNavigationTimeRef.current = Date.now();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+  const handleBottomTabChange = (tab: BottomNavTab) => {
+    const isBookCat = selectedCategory ? (selectedCategory.toLowerCase().includes('book') || selectedCategory.includes('বই')) : false;
+
+    if (tab === 'home' && currentView === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (tab === 'books' && currentView === 'category' && isBookCat) {
+      if (selectedBookId) {
+        pushNavEntry({ view: 'category', category: 'Book Summaries', bookId: null });
+        setSelectedBookId(null);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+    if (tab === 'subjects' && currentView === 'subjects') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if ((tab === 'explore' || tab === 'discover' || tab === 'learn' || tab === 'personalities') && currentView === 'explore' && !selectedExploreSection) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     setSelectedSubjectId(null);
     setSelectedTopicId(null);
@@ -775,89 +1136,270 @@ const AppContent: React.FC = () => {
     setError(null);
     setIsMedicalCategory(false);
 
-    if (!fromHistory && typeof window !== 'undefined' && window.history) {
-      window.history.pushState({ view: tab }, '');
-    }
-
     if (tab === 'home') {
+      pushNavEntry({ view: 'home' });
       setCurrentView('home');
     } else if (tab === 'books') {
+      pushNavEntry({ view: 'category', category: 'Book Summaries', bookId: null });
       handleSelectCategory('Book Summaries', false, true);
     } else if (tab === 'subjects') {
+      pushNavEntry({ view: 'subjects' });
       setCurrentView('subjects');
     } else if (tab === 'explore' || tab === 'discover' || tab === 'learn' || tab === 'personalities') {
+      pushNavEntry({ view: 'explore', exploreSection: null });
       setCurrentView('explore');
     }
   };
 
-  // Browser & Mobile Hardware Back Button Integration
+  // Browser & Mobile Hardware Back Button Integration + Manual Scroll Restoration
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    if (!window.history.state) {
-      window.history.replaceState({ view: 'home' }, '');
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
     }
 
-    const onPopState = (event: PopStateEvent) => {
-      lastNavigationTimeRef.current = Date.now();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!window.history.state || !window.history.state.navKey || window.history.state.view !== 'home') {
+      const rootKey = 'nav_root';
+      currentNavKeyRef.current = rootKey;
+      currentNavIndexRef.current = 0;
+      navStackRef.current = [{ navKey: rootKey, navIndex: 0, scrollY: 0, state: { view: 'home' } }];
+      window.history.replaceState({ view: 'home', navKey: rootKey, navIndex: 0, scrollY: 0 }, '');
+    } else {
+      currentNavKeyRef.current = window.history.state.navKey;
+      currentNavIndexRef.current = typeof window.history.state.navIndex === 'number' ? window.history.state.navIndex : 0;
+      navStackRef.current = [{
+        navKey: currentNavKeyRef.current,
+        navIndex: currentNavIndexRef.current,
+        scrollY: typeof window.history.state.scrollY === 'number' ? window.history.state.scrollY : 0,
+        state: window.history.state,
+      }];
+    }
 
-      const state = event.state;
+    const restoreNavState = (state: any) => {
       if (!state || state.view === 'home') {
-        setCurrentView('home');
-        setSelectedCategory(null);
-        setSelectedBookId(null);
+        resetToHomeStateRef.current?.();
+      } else if (state.view === 'category' && state.category) {
+        const sameCategoryLoaded =
+          currentViewRef.current === 'category' &&
+          currentCategoryRef.current === state.category &&
+          factsLengthRef.current > 0;
+        setSelectedBookId(state.bookId || null);
+        setSelectedPersonalityId(state.personId || null);
+        setSelectedSubjectId(null);
+        setSelectedTopicId(null);
+        setSelectedCreatureId(null);
+        setSelectedExploreSection(null);
+        if (!sameCategoryLoaded) {
+          handleSelectCategoryRef.current?.(state.category, false, true);
+        }
+      } else if (state.view === 'books') {
+        const booksAlreadyLoaded =
+          currentViewRef.current === 'category' &&
+          currentCategoryRef.current === 'Book Summaries' &&
+          factsLengthRef.current > 0;
+        setSelectedBookId(state.bookId || null);
         setSelectedPersonalityId(null);
         setSelectedSubjectId(null);
         setSelectedTopicId(null);
         setSelectedCreatureId(null);
         setSelectedExploreSection(null);
-        setFacts([]);
-        setSources([]);
-        setError(null);
-        setIsMedicalCategory(false);
-      } else if (state.view === 'category' && state.category) {
-        if (state.bookId) setSelectedBookId(state.bookId);
-        if (state.personId) setSelectedPersonalityId(state.personId);
-        handleSelectCategory(state.category, false, true);
-      } else if (state.view === 'books') {
-        setSelectedBookId(state.bookId || null);
-        handleSelectCategory('Book Summaries', false, true);
+        if (!booksAlreadyLoaded) {
+          handleSelectCategoryRef.current?.('Book Summaries', false, true);
+        }
       } else if (state.view === 'personalities') {
+        const personalitiesAlreadyLoaded =
+          currentViewRef.current === 'category' &&
+          currentCategoryRef.current === 'Great Personalities' &&
+          factsLengthRef.current > 0;
         setSelectedPersonalityId(state.personId || null);
-        handleSelectCategory('Great Personalities', false, true);
+        setSelectedBookId(null);
+        setSelectedSubjectId(null);
+        setSelectedTopicId(null);
+        setSelectedCreatureId(null);
+        setSelectedExploreSection(null);
+        if (!personalitiesAlreadyLoaded) {
+          handleSelectCategoryRef.current?.('Great Personalities', false, true);
+        }
       } else if (state.view === 'subjects') {
         setCurrentView('subjects');
         setSelectedSubjectId(null);
         setSelectedTopicId(null);
+        setSelectedCategory(null);
+        setSelectedBookId(null);
+        setSelectedPersonalityId(null);
       } else if (state.view === 'subject-detail') {
         setCurrentView('subject-detail');
         setSelectedSubjectId(state.subjectId || null);
         setSelectedTopicId(null);
+        setSelectedCategory(null);
       } else if (state.view === 'topic-detail') {
         setCurrentView('topic-detail');
         setSelectedTopicId(state.topicId || null);
+        if (state.subjectId !== undefined) {
+          setSelectedSubjectId(state.subjectId || null);
+        }
       } else if (state.view === 'explore' || state.view === 'learn') {
         setCurrentView('explore');
         setSelectedExploreSection(state.exploreSection || null);
         setSelectedCreatureId(null);
+        setSelectedCategory(null);
+        setSelectedBookId(null);
+        setSelectedPersonalityId(null);
       } else if (state.view === 'creature-detail') {
         setCurrentView('creature-detail');
         setSelectedCreatureId(state.creatureId || null);
+        if (state.exploreSection !== undefined) {
+          setSelectedExploreSection(state.exploreSection);
+        }
       } else if (state.view === 'history') {
         setCurrentView('history');
+        setSelectedCategory(null);
+        setSelectedBookId(null);
+        setSelectedPersonalityId(null);
       } else if (state.view === 'favorites') {
         setCurrentView('favorites');
+        setSelectedCategory(null);
+        setSelectedBookId(null);
+        setSelectedPersonalityId(null);
       } else if (state.view === 'admin') {
         setCurrentView('admin');
+        setSelectedCategory(null);
+        setSelectedBookId(null);
+        setSelectedPersonalityId(null);
       }
     };
 
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, [handleSelectCategory]);
+    restoreNavStateRef.current = restoreNavState;
 
-  const getActiveBottomTab = (): BottomNavTab => {
+    const onPopState = (event: PopStateEvent) => {
+      const state = event.state;
+      // Ignore popstate transitions that only close/switch a modal on the current screen
+      if (state?.navKey && state.navKey === currentNavKeyRef.current && state?.navIndex === currentNavIndexRef.current) {
+        return;
+      }
+      popStateSeqRef.current++;
+      if (backFallbackTimerRef.current !== null) {
+        window.clearTimeout(backFallbackTimerRef.current);
+        backFallbackTimerRef.current = null;
+      }
+      lastNavigationTimeRef.current = Date.now();
+      currentRequestIdRef.current++;
+      setIsLoading(false);
+      setSkeletonFacts(false);
+
+      const navKey = state?.navKey || 'nav_root';
+      currentNavKeyRef.current = navKey;
+      currentNavIndexRef.current = typeof state?.navIndex === 'number' ? state.navIndex : 0;
+
+      const stackIdx = navStackRef.current.findIndex(entry => entry.navKey === navKey);
+      if (stackIdx >= 0) {
+        navStackRef.current = navStackRef.current.slice(0, stackIdx + 1);
+      } else {
+        navStackRef.current = [{
+          navKey,
+          navIndex: currentNavIndexRef.current,
+          scrollY: typeof state?.scrollY === 'number' ? state.scrollY : 0,
+          state: state || { view: 'home' },
+        }];
+      }
+
+      const savedY = scrollPositionsRef.current.has(navKey)
+        ? (scrollPositionsRef.current.get(navKey) ?? 0)
+        : (typeof state?.scrollY === 'number' ? state.scrollY : 0);
+
+      pendingScrollRef.current = { type: 'restore', y: savedY };
+      restoreNavState(state);
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      restoreNavStateRef.current = null;
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, []);
+
+  const floatingBackConfig = useMemo(() => {
+    // Top-level screens reachable directly from Home / BottomNav do not show a Back button
+    if (currentView === 'home' || currentView === 'subjects') {
+      return { visible: false, onBack: () => {}, widthClass: '' };
+    }
+    if (currentView === 'category' && selectedCategory) {
+      const catLower = selectedCategory.toLowerCase();
+      const isPersonalityCat = catLower.includes('personalit') || catLower.includes('ব্যক্তিত্ব') || catLower.includes('minds');
+      const isBookCat = catLower.includes('book') || catLower.includes('বই');
+      if (isBookCat) {
+        if (selectedBookId) {
+          return {
+            visible: true,
+            onBack: () => navigateBack(() => setSelectedBookId(null)),
+            widthClass: 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8',
+          };
+        }
+        return { visible: false, onBack: () => {}, widthClass: '' };
+      }
+      if (isPersonalityCat) {
+        if (selectedPersonalityId) {
+          return {
+            visible: true,
+            onBack: () => navigateBack(() => setSelectedPersonalityId(null)),
+            widthClass: 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8',
+          };
+        }
+        return {
+          visible: true,
+          onBack: handleBackToExploreHub,
+          widthClass: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
+        };
+      }
+      // Home Fact Card screens (CategoryScreen) show FloatingBackButton to return to Home
+      return {
+        visible: true,
+        onBack: () => handleBackToHome(false),
+        widthClass: '',
+      };
+    }
+    if (currentView === 'subject-detail') {
+      return {
+        visible: true,
+        onBack: () => navigateBack(() => { setSelectedSubjectId(null); setCurrentView('subjects'); }),
+        widthClass: 'max-w-4xl mx-auto px-4 sm:px-6',
+      };
+    }
+    if (currentView === 'topic-detail') {
+      return {
+        visible: true,
+        onBack: () => navigateBack(() => { setSelectedTopicId(null); setCurrentView(selectedSubjectId ? 'subject-detail' : 'subjects'); }),
+        widthClass: 'max-w-3xl mx-auto',
+      };
+    }
+    if (currentView === 'explore' || currentView === 'learn') {
+      if (selectedExploreSection === 'animals') {
+        return {
+          visible: true,
+          onBack: handleBackToExploreHub,
+          widthClass: 'max-w-6xl mx-auto px-4 sm:px-6',
+        };
+      }
+      return { visible: false, onBack: () => {}, widthClass: '' };
+    }
+    if (currentView === 'creature-detail') {
+      return {
+        visible: true,
+        onBack: handleBackToLivingWorld,
+        widthClass: 'max-w-4xl mx-auto px-4 sm:px-6',
+      };
+    }
+    if (currentView === 'admin') {
+      return { visible: true, onBack: () => handleBackToHome(false), widthClass: 'max-w-5xl mx-auto px-4 sm:px-6' };
+    }
+    return { visible: true, onBack: () => handleBackToHome(false), widthClass: '' };
+  }, [currentView, selectedCategory, selectedBookId, selectedPersonalityId, selectedSubjectId, selectedExploreSection, navigateBack, handleBackToHome, handleBackToExploreHub, handleBackToLivingWorld]);
+
+  const getActiveBottomTab = (): BottomNavTab | null => {
+    if (['favorites', 'history', 'admin'].includes(currentView)) {
+      return null;
+    }
     if (['subjects', 'subject-detail', 'topic-detail'].includes(currentView)) {
       return 'subjects';
     }
@@ -924,18 +1466,16 @@ const AppContent: React.FC = () => {
           </svg>
         </div>
         <h1 className="text-3xl font-extrabold mb-3 text-slate-100">
-          {language === 'bn' ? 'অ্যাকাউন্ট ব্লক করা হয়েছে' : 'Account Suspended'}
+          {(UI_TEXT[language] || UI_TEXT.en).accountSuspendedTitle}
         </h1>
         <p className="text-slate-300 max-w-md mb-8 text-sm sm:text-base leading-relaxed">
-          {language === 'bn' 
-            ? 'আপনার অ্যাকাউন্টটি এডমিন কর্তৃক স্থগিত / ব্লক করা হয়েছে। ফলে এই অ্যাকাউন্ট দিয়ে অ্যাপ ব্যবহার করা সম্ভব নয়। কোনো প্রশ্ন থাকলে সাপোর্টে যোগাযোগ করুন।' 
-            : 'Your account has been suspended by the administrator. App access is restricted for this account.'}
+          {(UI_TEXT[language] || UI_TEXT.en).accountSuspendedDesc}
         </p>
         <button
           onClick={() => authService.signOut()}
           className="px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl transition-colors shadow-md hover:shadow-rose-900/50"
         >
-          {language === 'bn' ? 'সাইন আউট করুন' : 'Sign Out'}
+          {(UI_TEXT[language] || UI_TEXT.en).signOut}
         </button>
       </div>
     );
@@ -949,11 +1489,7 @@ const AppContent: React.FC = () => {
             onNavigateToHistory={handleNavigateToHistory}
             onNavigateToFavorites={handleNavigateToFavorites}
             onNavigateToAdmin={() => {
-              if (typeof window !== 'undefined' && window.history) {
-                window.history.pushState({ view: 'admin' }, '');
-              }
-              lastNavigationTimeRef.current = Date.now();
-              window.scrollTo({ top: 0, behavior: 'instant' });
+              pushNavEntry({ view: 'admin' });
               setCurrentView('admin');
             }}
             onSignInClick={() => setIsAuthModalOpen(true)}
@@ -961,7 +1497,8 @@ const AppContent: React.FC = () => {
             resetScrollTrigger={`${currentView}_${selectedCategory || ''}`}
           />
         )}
-        <main className={`container mx-auto px-4 sm:px-6 md:px-8 ${currentView === 'home' ? 'py-4 sm:py-6 md:py-8' : 'pt-5 sm:pt-8'} transition-[padding] duration-300 ${isSearching ? 'pb-8 sm:pb-12' : 'pb-24 sm:pb-28'}`}>
+        <main className={`container mx-auto px-4 sm:px-6 md:px-8 ${currentView === 'home' ? 'py-4 sm:py-6 md:py-8' : 'pt-5 sm:pt-8'} transition-[padding] duration-300 ${isSearching ? 'pb-8 sm:pb-12' : floatingBackConfig.visible ? 'pb-28 sm:pb-32' : 'pb-24 sm:pb-28'}`}>
+          <Suspense fallback={<div className="min-h-[40vh] flex items-center justify-center"><div className="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-700 border-t-blue-600 animate-spin" /></div>}>
           <div key={currentView}>
             {currentView === 'home' && (
               <HomeScreen
@@ -978,21 +1515,16 @@ const AppContent: React.FC = () => {
                 if (isPersonalityCat) {
                   return (
                     <PersonalitiesScreen
-                      onBack={() => {
-                        lastNavigationTimeRef.current = Date.now();
-                        window.scrollTo({ top: 0, behavior: 'instant' });
-                        if (typeof window !== 'undefined' && window.history && window.history.state?.view) {
-                          window.history.back();
-                        } else {
-                          setSelectedCategory(null);
-                          setSelectedPersonalityId(null);
-                          setCurrentView('explore');
-                        }
-                      }}
+                      onBack={handleBackToExploreHub}
                       customFacts={facts}
                       isLoading={isLoading}
                       onSignInClick={() => setIsAuthModalOpen(true)}
                       selectedPersonalityId={selectedPersonalityId}
+                      onSelectPersonality={(personId) => {
+                        pushNavEntry({ view: 'personalities', personId });
+                        setSelectedPersonalityId(personId);
+                      }}
+                      onClosePersonality={() => navigateBack(() => setSelectedPersonalityId(null))}
                     />
                   );
                 }
@@ -1000,11 +1532,16 @@ const AppContent: React.FC = () => {
                 if (isBookCat) {
                   return (
                     <BookSummariesScreen
-                      onBack={handleBackToHome}
+                      onBack={() => handleBackToHome(false)}
                       customFacts={facts}
                       isLoading={isLoading}
                       onSignInClick={() => setIsAuthModalOpen(true)}
                       selectedBookId={selectedBookId}
+                      onSelectBook={(bookId) => {
+                        pushNavEntry({ view: 'books', bookId });
+                        setSelectedBookId(bookId);
+                      }}
+                      onCloseBook={() => navigateBack(() => setSelectedBookId(null))}
                     />
                   );
                 }
@@ -1019,7 +1556,7 @@ const AppContent: React.FC = () => {
                     skeletonMode={skeletonFacts}
                     error={error}
                     isMedical={isMedicalCategory}
-                    onBack={handleBackToHome}
+                    onBack={() => handleBackToHome(false)}
                     onRefresh={handleRefreshCategory}
                     onLoadMore={handleLoadMoreFacts}
                   />
@@ -1027,13 +1564,13 @@ const AppContent: React.FC = () => {
               })()
             )}
             {currentView === 'admin' && (
-              <AdminScreen onBack={handleBackToHome} />
+              <AdminScreen onBack={() => handleBackToHome(false)} />
             )}
 
             {currentView === 'history' && (
               <HistoryScreen
                 history={history}
-                onBack={handleBackToHome}
+                onBack={() => handleBackToHome(false)}
                 onClearHistory={() => setClearModalType('facts-history')}
                 factReadStats={factReadStats}
                 isLoadingStats={isLoadingStats}
@@ -1043,78 +1580,43 @@ const AppContent: React.FC = () => {
             {currentView === 'subjects' && (
               <SubjectsScreen
                 onSelectSubject={(id) => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history) {
-                    window.history.pushState({ view: 'subject-detail', subjectId: id }, '');
-                  }
+                  pushNavEntry({ view: 'subject-detail', subjectId: id });
                   setSelectedSubjectId(id);
                   setCurrentView('subject-detail');
                 }}
-                onBack={handleBackToHome}
+                onBack={() => handleBackToHome(false)}
               />
             )}
 
             {(currentView === 'explore' || currentView === 'learn') && (
               <ExploreScreen
                 selectedSubSection={selectedExploreSection}
+                animalSearchQuery={exploreAnimalSearch}
+                onAnimalSearchChange={setExploreAnimalSearch}
                 onSelectAnimals={() => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history) {
-                    window.history.pushState({ view: 'explore', exploreSection: 'animals' }, '');
-                  }
+                  pushNavEntry({ view: 'explore', exploreSection: 'animals' });
                   setSelectedExploreSection('animals');
                 }}
                 onSelectPersonalities={() => handleSelectCategory('Great Personalities')}
-                onBackToExploreHub={() => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history && window.history.state?.exploreSection) {
-                    window.history.back();
-                  } else {
-                    setSelectedExploreSection(null);
-                  }
-                }}
+                onBackToExploreHub={handleBackToExploreHub}
                 onSelectCreature={(id) => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history) {
-                    window.history.pushState({ view: 'creature-detail', creatureId: id }, '');
-                  }
+                  pushNavEntry({ view: 'creature-detail', creatureId: id, exploreSection: selectedExploreSection });
                   setSelectedCreatureId(id);
                   setCurrentView('creature-detail');
                 }}
-                onBack={selectedExploreSection ? () => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history && window.history.state?.exploreSection) {
-                    window.history.back();
-                  } else {
-                    setSelectedExploreSection(null);
-                  }
-                } : handleBackToHome}
+                onBack={selectedExploreSection ? handleBackToExploreHub : () => handleBackToHome(false)}
               />
             )}
 
             {currentView === 'subject-detail' && selectedSubjectId && (
               <SubjectDetailScreen
                 subjectId={selectedSubjectId}
-                onBack={() => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history && window.history.state?.view === 'subject-detail') {
-                    window.history.back();
-                  } else {
-                    setCurrentView('subjects');
-                  }
-                }}
+                onBack={() => navigateBack(() => {
+                  setSelectedSubjectId(null);
+                  setCurrentView('subjects');
+                })}
                 onSelectTopic={(id) => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history) {
-                    window.history.pushState({ view: 'topic-detail', topicId: id }, '');
-                  }
+                  pushNavEntry({ view: 'topic-detail', topicId: id, subjectId: selectedSubjectId });
                   setSelectedTopicId(id);
                   setCurrentView('topic-detail');
                 }}
@@ -1124,14 +1626,14 @@ const AppContent: React.FC = () => {
             {currentView === 'topic-detail' && selectedTopicId && (
               <TopicDetailScreen
                 topicId={selectedTopicId}
-                onBack={() => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history && window.history.state?.view === 'topic-detail') {
-                    window.history.back();
-                  } else {
-                    setCurrentView('subject-detail');
-                  }
+                onBack={() => navigateBack(() => {
+                  setSelectedTopicId(null);
+                  setCurrentView(selectedSubjectId ? 'subject-detail' : 'subjects');
+                })}
+                onSelectTopic={(id) => {
+                  pushNavEntry({ view: 'topic-detail', topicId: id, subjectId: selectedSubjectId });
+                  setSelectedTopicId(id);
+                  setCurrentView('topic-detail');
                 }}
               />
             )}
@@ -1139,32 +1641,38 @@ const AppContent: React.FC = () => {
             {currentView === 'creature-detail' && selectedCreatureId && (
               <CreatureDetailScreen
                 creatureId={selectedCreatureId}
-                onBack={() => {
-                  lastNavigationTimeRef.current = Date.now();
-                  window.scrollTo({ top: 0, behavior: 'instant' });
-                  if (typeof window !== 'undefined' && window.history && window.history.state?.view === 'creature-detail') {
-                    window.history.back();
-                  } else {
-                    setCurrentView('explore');
-                  }
-                }}
+                onBack={handleBackToLivingWorld}
               />
             )}
             {currentView === 'favorites' && (
               <FavoritesScreen
-                onBack={handleBackToHome}
+                onBack={() => handleBackToHome(false)}
                 onClearFavorites={() => setClearModalType('facts-favorites')}
                 onNavigateToBook={handleNavigateToBook}
                 onNavigateToPersonality={handleNavigateToPersonality}
+                activeTab={favoritesTab}
+                onTabChange={setFavoritesTab}
               />
             )}
+            <ScrollCommitAnchor
+              syncKey={`${currentView}|${selectedCategory || ''}|${selectedBookId || ''}|${selectedPersonalityId || ''}|${selectedSubjectId || ''}|${selectedTopicId || ''}|${selectedCreatureId || ''}|${selectedExploreSection || ''}|${facts.length}|${isLoading}`}
+              onCommit={flushPendingScroll}
+            />
           </div>
+          </Suspense>
         </main>
+
+        <FloatingBackButton
+          visible={floatingBackConfig.visible}
+          onBack={floatingBackConfig.onBack}
+          containerWidthClass={floatingBackConfig.widthClass}
+          resetScrollTrigger={`${currentView}_${selectedSubjectId || ''}_${selectedTopicId || ''}_${selectedCreatureId || ''}_${selectedCategory || ''}_${selectedBookId || ''}_${selectedPersonalityId || ''}_${selectedExploreSection || ''}`}
+        />
 
         <BottomNav
           activeTab={getActiveBottomTab()}
           onTabChange={handleBottomTabChange}
-          resetScrollTrigger={`${currentView}_${selectedSubjectId || ''}_${selectedTopicId || ''}_${selectedCreatureId || ''}_${selectedCategory || ''}`}
+          resetScrollTrigger={`${currentView}_${selectedSubjectId || ''}_${selectedTopicId || ''}_${selectedCreatureId || ''}_${selectedCategory || ''}_${selectedBookId || ''}_${selectedPersonalityId || ''}_${selectedExploreSection || ''}`}
         />
         {clearModalType && (
           <ConfirmationModal 
@@ -1179,10 +1687,12 @@ const AppContent: React.FC = () => {
           />
         )}
         {researchFact && (
-          <ResearchModal 
-            fact={researchFact}
-            onClose={() => setResearchFact(null)}
-          />
+          <Suspense fallback={null}>
+            <ResearchModal 
+              fact={researchFact}
+              onClose={() => setResearchFact(null)}
+            />
+          </Suspense>
         )}
         {isAuthModalOpen && (
             <AuthModal onClose={() => setIsAuthModalOpen(false)} />

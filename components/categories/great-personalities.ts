@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const greatPersonalitiesCategory: Category = {
   id: 'great-personalities',
   en: 'Great Personalities',
-  bn: 'মহৎ ব্যক্তিত্ব',
+  bn: 'গ্রেট পার্সোনালিটিজ',
   ru: 'Великие личности',
   es: 'Grandes Personalidades',
   zh: '伟人物语',

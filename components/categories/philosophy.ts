@@ -3,7 +3,7 @@ import type { Category } from '../../types';
 export const philosophyCategory: Category = {
   id: 'philosophy',
   en: 'Philosophy',
-  bn: 'দর্শন',
+  bn: 'ফিলোসফি',
   ru: 'Философия',
   es: 'Filosofía',
   zh: '哲学',
