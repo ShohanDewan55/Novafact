@@ -1,11 +1,8 @@
 import express from 'express';
 import path from 'path';
 import fs from 'fs';
-import { randomUUID } from 'crypto';
+import { randomUUID, timingSafeEqual } from 'crypto';
 import { createServer as createViteServer } from 'vite';
-
-// Safe UUID generator helper function
-export const generateId = (): string => randomUUID();
 import { GoogleGenAI, Type } from '@google/genai';
 import { initializeApp as initializeAdminApp, getApps as getAdminApps } from 'firebase-admin/app';
 import { getFirestore as getAdminFirestore, FieldValue } from 'firebase-admin/firestore';
@@ -15,6 +12,17 @@ import type { Language, Fact, Source, TranslatedString } from './types';
 import { getCategorySources } from './services/categorySources';
 import { aiGeneralRateLimiter, aiDeepResearchRateLimiter } from './utils/rateLimiter';
 import { GLOSSARY_VERSION, buildTerminologyInstruction, isCacheGlossaryValid } from './services/terminologyGlossary';
+
+// Safe UUID generator helper function
+export const generateId = (): string => randomUUID();
+
+// Constant-time comparison helper to prevent timing attacks on secret keys
+const safeEqualSecret = (a: string, b: string): boolean => {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return timingSafeEqual(bufA, bufB);
+};
 
 // Initialize Firebase Admin SDK for server-side operations
 const adminApp = getAdminApps().length === 0
@@ -29,18 +37,39 @@ const firestoreDb = getAdminFirestore(adminApp, "ai-studio-novafact-3610ec68-457
 const memoryCategoryCache = new Map<string, Fact[]>();
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
-app.use(express.json());
+app.use(express.json({ limit: '2mb' }));
 
-// Enable CORS for external Admin Panel connections (including Preflight requests)
+// Restrict CORS to explicitly allowed origins (same-origin requests are always allowed)
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map(origin => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
 app.use((req, res, next) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Admin-Key, x-admin-key');
-    
+    const requestOrigin = req.headers.origin;
+    const isDevLocalhost =
+        process.env.NODE_ENV !== 'production' &&
+        typeof requestOrigin === 'string' &&
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(requestOrigin);
+    const isExplicitlyAllowed =
+        typeof requestOrigin === 'string' &&
+        ALLOWED_ORIGINS.includes(requestOrigin.replace(/\/+$/, ''));
+
+    if (requestOrigin && (isExplicitlyAllowed || isDevLocalhost)) {
+        res.setHeader('Access-Control-Allow-Origin', requestOrigin);
+        res.setHeader('Vary', 'Origin');
+        res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Admin-Key, x-admin-key');
+    }
+
     // Handle OPTIONS preflight requests immediately
     if (req.method === 'OPTIONS') {
+        if (requestOrigin && !isExplicitlyAllowed && !isDevLocalhost) {
+            res.sendStatus(403);
+            return;
+        }
         res.sendStatus(204);
         return;
     }
@@ -260,7 +289,7 @@ const buildSystemInstruction = (
 // API Endpoints
 app.post("/api/fact-of-the-day", aiGeneralRateLimiter, async (req, res) => {
     try {
-        const { language } = req.body;
+        const { language } = req.body || {};
         if (!language) {
             return res.status(400).json({ error: "Language is required" });
         }
@@ -419,7 +448,7 @@ ${JSON.stringify(chunk, null, 2)}`;
 
 app.post("/api/generate-facts", aiGeneralRateLimiter, async (req, res) => {
     try {
-        const { category, language, recentFacts = [], startIndex = 0 } = req.body;
+        const { category, language, recentFacts = [], startIndex = 0 } = req.body || {};
         if (!category || !language) {
             return res.status(400).json({ error: "Category and language are required" });
         }
@@ -804,7 +833,7 @@ app.post("/api/generate-facts", aiGeneralRateLimiter, async (req, res) => {
 
 app.post("/api/detailed-explanation", aiGeneralRateLimiter, async (req, res) => {
     try {
-        const { factText, language } = req.body;
+        const { factText, language } = req.body || {};
         if (!factText || !language) {
             return res.status(400).json({ error: "factText and language are required" });
         }
@@ -839,7 +868,7 @@ const translationMemoryCache = new Map<string, string>();
 
 app.post("/api/translate", aiGeneralRateLimiter, async (req, res) => {
     try {
-        const { text, targetLanguage } = req.body;
+        const { text, targetLanguage } = req.body || {};
         if (!text || !targetLanguage) {
             return res.status(400).json({ error: "Text and targetLanguage are required" });
         }
@@ -878,7 +907,7 @@ app.post("/api/translate", aiGeneralRateLimiter, async (req, res) => {
 
 app.post("/api/translate-batch", aiGeneralRateLimiter, async (req, res) => {
     try {
-        const { texts } = req.body;
+        const { texts } = req.body || {};
         if (!Array.isArray(texts) || texts.length === 0) {
             return res.status(400).json({ error: "texts array is required" });
         }
@@ -1013,7 +1042,7 @@ function generateFallbackDeepResearch(factText: string, language: Language, cate
 
 app.post("/api/deep-research", aiDeepResearchRateLimiter, async (req, res) => {
     try {
-        const { factText, language, category, factTitle } = req.body;
+        const { factText, language, category, factTitle } = req.body || {};
         if (!factText || !language) {
             return res.status(400).json({ error: "factText and language are required" });
         }
@@ -1140,7 +1169,7 @@ CRITICAL: Return ONLY valid JSON (enclosed in \`\`\`json ... \`\`\` or raw JSON)
 
 app.post("/api/generate-book-summary", aiGeneralRateLimiter, async (req, res) => {
     try {
-        const { bookTitle, authorName, language = 'en', context } = req.body;
+        const { bookTitle, authorName, language = 'en', context } = req.body || {};
         if (!bookTitle) {
             return res.status(400).json({ error: "bookTitle is required" });
         }
@@ -1195,7 +1224,7 @@ ${buildTerminologyInstruction(language as Language, 'Book Summary', bookTitle)}`
 
 app.post("/api/generate-personality-summary", aiGeneralRateLimiter, async (req, res) => {
     try {
-        const { personName, subtitle = '', language = 'bn' } = req.body;
+        const { personName, subtitle = '', language = 'bn' } = req.body || {};
         if (!personName || !String(personName).trim()) {
             return res.status(400).json({ error: "personName is required" });
         }
@@ -1277,7 +1306,7 @@ const checkAdminAuth = (req: express.Request, res: express.Response, next: expre
         }
     }
     
-    if (providedKey && providedKey === adminKey) {
+    if (providedKey && safeEqualSecret(providedKey, adminKey)) {
         next();
     } else {
         res.status(401).json({ error: "Unauthorized. Invalid or missing Admin API Key." });
@@ -1293,7 +1322,7 @@ const verifyAdminToken = async (req: express.Request, res: express.Response, nex
             configuredAdminKey &&
             configuredAdminKey.trim().length >= 16 &&
             typeof adminKeyHeader === 'string' &&
-            adminKeyHeader === configuredAdminKey
+            safeEqualSecret(adminKeyHeader, configuredAdminKey)
         ) {
             (req as any).adminUid = 'system-api-key';
             (req as any).adminEmail = 'system@novafact.admin';
@@ -1475,7 +1504,7 @@ app.get("/api/admin/users", verifyAdminToken, async (req, res) => {
 app.post("/api/admin/users/:uid/control", verifyAdminToken, async (req, res) => {
     try {
         const { uid } = req.params as { uid: string };
-        const updates = req.body;
+        const updates = req.body || {};
 
         const PRIMARY_ADMIN_EMAIL = process.env.PRIMARY_ADMIN_EMAIL || 'shohandewan415@gmail.com';
         const targetDoc = await firestoreDb.collection('users').doc(uid).get();
@@ -1518,7 +1547,7 @@ app.post("/api/admin/users/:uid/control", verifyAdminToken, async (req, res) => 
 // New Admin Route: Custom fact save (create/update)
 app.post("/api/admin/custom-facts", verifyAdminToken, async (req, res) => {
     try {
-        const { id, category, text, title, subtitle, imageUrl, date, personalityDetail, bookDetail, purchaseLink } = req.body;
+        const { id, category, text, title, subtitle, imageUrl, date, personalityDetail, bookDetail, purchaseLink } = req.body || {};
         if (!id || !category || !text) {
             return res.status(400).json({ error: "id, category, and text are required" });
         }
@@ -1566,7 +1595,7 @@ app.delete("/api/admin/custom-facts/:factId", verifyAdminToken, async (req, res)
 // 2. Update System Announcement
 app.post("/api/admin/announcement", verifyAdminToken, async (req, res) => {
     try {
-        const { text } = req.body;
+        const { text } = req.body || {};
         if (typeof text !== 'string') {
             return res.status(400).json({ error: "Announcement 'text' must be a string." });
         }
@@ -1583,7 +1612,7 @@ app.post("/api/admin/announcement", verifyAdminToken, async (req, res) => {
 // 3. Add Custom Verified Fact
 app.post("/api/admin/custom-fact", verifyAdminToken, async (req, res) => {
     try {
-        const { category, text, date } = req.body;
+        const { category, text, date } = req.body || {};
         if (!category || !text || typeof text !== 'object') {
             return res.status(400).json({ error: "Both 'category' and translation 'text' object (e.g. { en: '...', bn: '...' }) are required." });
         }
@@ -1750,57 +1779,6 @@ async function refreshAndCleanupStaleCache() {
 }
 
 setInterval(refreshAndCleanupStaleCache, CACHE_CLEANUP_INTERVAL_MS);
-
-// Serve interactive web code explorer website
-app.get(['/code', '/code.html', '/source', '/source-code'], (req, res) => {
-    const candidates = [
-        path.join(process.cwd(), 'dist', 'code.html'),
-        path.join(process.cwd(), 'public', 'code.html'),
-        path.resolve('public/code.html')
-    ];
-    for (const filePath of candidates) {
-        if (fs.existsSync(filePath)) {
-            res.setHeader('Content-Type', 'text/html; charset=utf-8');
-            return res.sendFile(filePath);
-        }
-    }
-    res.status(404).send('code.html not found');
-});
-
-// Serve all-in-one source code text file
-app.get(['/code.txt', '/novafact_source_code.txt'], (req, res) => {
-    const candidates = [
-        path.join(process.cwd(), 'dist', 'code.txt'),
-        path.join(process.cwd(), 'public', 'code.txt'),
-        path.join(process.cwd(), 'novafact_source_code.txt'),
-        path.resolve('dist/code.txt'),
-        path.resolve('public/code.txt')
-    ];
-    for (const filePath of candidates) {
-        if (fs.existsSync(filePath)) {
-            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-            return res.sendFile(filePath);
-        }
-    }
-    res.status(404).send('code.txt not found');
-});
-
-// Serve zip package file
-app.get(['/novafact-source-code.zip', '/code.zip', '/public/novafact-source-code.zip'], (req, res) => {
-    const candidates = [
-        path.join(process.cwd(), 'dist', 'novafact-source-code.zip'),
-        path.join(process.cwd(), 'public', 'novafact-source-code.zip'),
-        path.resolve('public/novafact-source-code.zip')
-    ];
-    for (const filePath of candidates) {
-        if (fs.existsSync(filePath)) {
-            res.setHeader('Content-Type', 'application/zip');
-            res.setHeader('Content-Disposition', 'attachment; filename="novafact-source-code.zip"');
-            return res.sendFile(filePath);
-        }
-    }
-    res.status(404).send('zip not found');
-});
 
 // Vite Setup
 let viteMiddleware: any = null;

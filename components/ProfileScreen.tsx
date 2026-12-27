@@ -5,6 +5,7 @@ import { authService } from '../services/authService';
 import { UI_TEXT } from './constants';
 import type { Language } from '../types';
 import AnnouncementModal from './AnnouncementModal';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 
 interface ProfileScreenProps {
   onNavigateToHistory: () => void;
@@ -42,6 +43,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [isUploading, setIsUploading] = useState(false);
   const [showLanguageModal, setShowLanguageModal] = useState(false);
   const [showAnnouncementModal, setShowAnnouncementModal] = useState(false);
+
+  useModalBehavior(showLanguageModal, () => setShowLanguageModal(false));
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const TEXT = UI_TEXT[language];
@@ -369,6 +372,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       {showLanguageModal && (
         <div
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-fade-in"
+          role="dialog"
+          aria-modal="true"
           onClick={() => setShowLanguageModal(false)}
         >
           <div
