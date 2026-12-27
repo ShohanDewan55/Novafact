@@ -10,6 +10,7 @@ import { getPersonalityDetail } from '../services/personalityDetails';
 import { ContentQualityCenter } from './ContentQualityCenter';
 import { qualityPipeline } from '../services/qualityControl';
 import { useScrollHeader } from '../hooks/useScrollHeader';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 import { generatePersonalitySummary, generateBookSummary } from '../services/geminiService';
 
 interface UserItem {
@@ -65,6 +66,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = () => {
   const [isPublishing, setIsPublishing] = useState(false);
   const [editingFactId, setEditingFactId] = useState<string | null>(null);
   const [showFormModal, setShowFormModal] = useState(false);
+  useModalBehavior(showFormModal, () => setShowFormModal(false));
   const [contentFilter, setContentFilter] = useState<'all' | 'Great Personalities' | 'Book Summaries'>('Great Personalities');
 
   // Personality Detail Extended Fields
@@ -1278,7 +1280,7 @@ export const AdminScreen: React.FC<AdminScreenProps> = () => {
 
           {/* Form Modal Popup */}
           {showFormModal && (
-            <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fade-in">
+            <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto animate-fade-in" role="dialog" aria-modal="true">
               <div className="bg-white dark:bg-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 space-y-5 my-8 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
                   <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">

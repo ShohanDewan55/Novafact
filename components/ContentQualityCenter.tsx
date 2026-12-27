@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import type { BatchAuditSummary, AuditReport, ContentKind, AuditStatus } from '../services/qualityControl';
 import { qualityPipeline, qualityRegistry } from '../services/qualityControl';
 import type { Fact } from '../types';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 
 interface ContentQualityCenterProps {
   customFacts: Fact[];
@@ -21,6 +22,8 @@ export const ContentQualityCenter: React.FC<ContentQualityCenterProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedReportForDiff, setSelectedReportForDiff] = useState<AuditReport | null>(null);
   const [selectedReportForIssues, setSelectedReportForIssues] = useState<AuditReport | null>(null);
+  useModalBehavior(Boolean(selectedReportForIssues), () => setSelectedReportForIssues(null));
+  useModalBehavior(Boolean(selectedReportForDiff), () => setSelectedReportForDiff(null));
   const [manualApprovedIds, setManualApprovedIds] = useState<Set<string>>(() => {
     try {
       const saved = localStorage.getItem('novafact_manual_approved_audit_ids');
@@ -476,7 +479,7 @@ export const ContentQualityCenter: React.FC<ContentQualityCenterProps> = ({
 
       {/* Issues Modal */}
       {selectedReportForIssues && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true">
           <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
               <div>
@@ -539,7 +542,7 @@ export const ContentQualityCenter: React.FC<ContentQualityCenterProps> = ({
 
       {/* Auto-Fix Diff Modal */}
       {selectedReportForDiff && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true">
           <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-700">
               <div>
