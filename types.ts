@@ -37,12 +37,18 @@ export interface PersonalitySourceRef {
   title: string;
   authorOrOrg?: string;
   year?: string;
+  url?: string;
+  verifiedDate?: string;
   note?: TranslatedString;
 }
 
 export interface PersonalityDeepProfile {
   archetype?: PersonalityArchetype;
+  isLiving?: boolean;
+  asOfDate?: string;
+  openingHook?: TranslatedString;
   whyImportant?: TranslatedString;
+  lifeStory?: TranslatedString;
   worldview?: TranslatedString;
   signatureWorks?: Record<string, string[] | undefined>;
   coreIdeas?: Record<string, string[] | undefined>;
@@ -51,6 +57,7 @@ export interface PersonalityDeepProfile {
   societalImpact?: TranslatedString;
   relevanceToday?: TranslatedString;
   lessonsLearned?: Record<string, string[] | undefined>;
+  controversySummary?: TranslatedString;
   historicalNuance?: TranslatedString;
   relatedPeople?: Record<string, string[] | undefined>;
   relatedBooks?: Record<string, string[] | undefined>;

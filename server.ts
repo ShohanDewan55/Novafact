@@ -1231,22 +1231,18 @@ app.post("/api/generate-personality-summary", aiGeneralRateLimiter, async (req, 
 
         const targetLangName = getLanguageName(language as Language) || 'Bengali';
 
-        const prompt = `You are a careful historian and educator writing a clear, well-structured biographical essay for "${personName}" ${subtitle ? `(${subtitle})` : ''} in ${targetLangName}.
+        const prompt = `You are a careful historian and educator writing a trustworthy, engaging biographical profile for "${personName}" ${subtitle ? `(${subtitle})` : ''} in ${targetLangName}.
 
-MANDATORY QUALITY & ANTI-HALLUCINATION RULES:
-1. ACCURACY ONLY: Use only verified historical facts. Never invent dates, events, awards, or quotations. If a detail is uncertain, omit it completely.
-2. SIMPLE EVERYDAY LANGUAGE: Write in simple, natural ${targetLangName} that an 8th-grade student can easily understand. Keep sentences short and clear.
-3. NEUTRAL TONE (NO HYPE): Avoid exaggerated praise words like "সর্বকালের শ্রেষ্ঠ", "অতুলনীয়", "অমর", "কিংবদন্তি", "মহামানব", "unparalleled", "greatest of all time", or "legendary". Let their real actions and achievements speak for themselves.
-4. ZERO REPETITION: Never repeat the same fact, date, book, discovery, or achievement across multiple sections. Do not repeat basic biodata facts verbatim inside every paragraph.
-5. ROLE-ADAPTIVE ESSAY FORMAT (500–800 WORDS): Write "articleMarkdown" as a cohesive, book-summary-style flowing essay (~500–800 words) divided by "## " Markdown topic headings adapted to who this person was (e.g., Writer/Poet, Scientist, Political Leader, Philosopher, Artist, Social Reformer):
-   - ## [Why They Are Important in ${targetLangName}] (2–3 sentences summarizing why history remembers them)
-   - ## [Character, Mindset & Worldview in ${targetLangName}] (What kind of person they were in real life and their core philosophy)
-   - ## [Role-Specific Works / Discoveries / Movements in ${targetLangName}] (Overview paragraph + 4–5 bullet points "* **Title (Year):** 1-line explanation of what it is and why it mattered")
-   - ## [Core Ideas & Major Achievements in ${targetLangName}] (3–5 bullet points "* ..." explaining their main ideas/theories in plain language and major honors)
-   - ## [Chronological Life Events (Timeline) in ${targetLangName}] (5–7 chronological bullet points "* **[Year]:** 1-line milestone from birth to final major event/death")
-   - ## [Impact on Society & Relevance Today in ${targetLangName}] (1–2 paragraphs on how their work changed society and why they still matter today)
-   - ## [Historical Context & Criticisms in ${targetLangName}] (Include ONLY if there are documented historical criticisms or debates; omit for living persons or if none are reliably documented)
-   - ## [What We Can Learn From Their Life in ${targetLangName}] (3 concrete bullet points "* ..." tied to real events in their life, avoiding generic clichés)
+MANDATORY 9-POINT EDITORIAL STANDARD:
+1. GOAL: Readers should easily understand who this person is, enjoy reading from the very first line, and trust every fact.
+2. SIMPLE LANGUAGE: Use everyday words and short sentences (one main idea per paragraph). If an unavoidable hard term appears, explain its simple meaning beside it. Write naturally in ${targetLangName}, never stiff word-for-word translation.
+3. VERIFIED ACCURACY ONLY: Cross-check dates, places, numbers, and events carefully. If uncertain, omit it completely. If reliable sources disagree on a date or number, explicitly note the variance. Include a quotation ONLY if the exact primary source is well-known and verified. Never invent dialogue, private thoughts, feelings, or scenes. NEVER invent source URLs — leave "sources" as [] unless you are only citing real canonical names (and do not fabricate URLs).
+4. CONTROVERSIES & CRITICISM: Do not hide major documented controversies, and do not exaggerate them. Separate proven facts, allegations, and differing viewpoints fairly. Skip rumors or weak claims. For a LIVING person, be extra cautious, set "isLiving": true, and set "asOfDate" to today's YYYY-MM-DD (or "" if deceased). If there is no real documented controversy, set "controversySummary": "".
+5. ENGAGING STORY FLOW: Start "openingHook" with a true surprising event, work, or question (vary opening style). Let "lifeStory" flow naturally (what happened -> what changed). Avoid empty praise words like "সর্বকালের শ্রেষ্ঠ", "অতুলনীয়", "অমর", "কিংবদন্তি", "মহামানব", "unparalleled", "greatest of all time", or "legendary".
+6. STRUCTURE & ZERO REPETITION: Never repeat the same fact across multiple sections.
+   - Always include: Introduction (whyImportant), Life Story (openingHook + lifeStory), Major Works & Contributions (mainWork).
+   - Optional (include only when genuinely helpful & non-repeating): Timeline, Controversies & Criticism (controversySummary), Impact & Lessons.
+7. LENGTH: Aim for 600–1200 words total in "articleMarkdown" (Bengali scale). Keep it shorter if verified information is limited; never pad.
 
 ${buildTerminologyInstruction(language as Language, 'Biography', `${personName} ${subtitle}`)}
 
@@ -1257,12 +1253,18 @@ Return ONLY valid JSON with these exact keys:
   "profession": "Main profession/roles in ${targetLangName}",
   "nationality": "Country / Nationality in ${targetLangName}",
   "keyContribution": "1-line summary of their most famous contribution in ${targetLangName}",
-  "personalityTraits": "2–3 sentences on their personal character and worldview in ${targetLangName}",
-  "mainWork": "2–3 sentences summarizing their core work and creations in ${targetLangName}",
-  "achievements": ["Achievement 1 with year", "Achievement 2 with year", "Achievement 3 with year", "Achievement 4 with year"],
-  "challengesAndCriticisms": "2–3 neutral sentences on documented historical challenges or criticisms in ${targetLangName}",
-  "legacy": "2–3 sentences on their lasting impact and why they are remembered in ${targetLangName}",
-  "articleMarkdown": "The full 500–800 word Markdown essay with ## headings in ${targetLangName}"
+  "isLiving": false,
+  "asOfDate": "YYYY-MM-DD if living, else empty string",
+  "openingHook": "2–3 engaging, true sentences opening the story in ${targetLangName}",
+  "whyImportant": "2–3 crisp, neutral sentences explaining who they are and why know them in ${targetLangName}",
+  "lifeStory": "4–6 short paragraphs (separated by \\n\\n) telling the true story flow in ${targetLangName}",
+  "personalityTraits": "2–3 sentences on their documented character and worldview in ${targetLangName}",
+  "mainWork": "2–3 sentences summarizing their core work and contributions in ${targetLangName}",
+  "achievements": ["Achievement 1 with year", "Achievement 2 with year", "Achievement 3 with year"],
+  "controversySummary": "Neutral, balanced summary separating facts, criticisms, and viewpoints (or empty string if none) in ${targetLangName}",
+  "challengesAndCriticisms": "Same balanced summary or empty string in ${targetLangName}",
+  "legacy": "2–3 sentences on lasting impact and relevance today in ${targetLangName}",
+  "articleMarkdown": "Full 600–1200 word Markdown essay with ## headings (Introduction, Life Story, Major Works, optional Timeline/Impact/Controversy/Lessons) in ${targetLangName}"
 }`;
 
         const client = getAiClient();

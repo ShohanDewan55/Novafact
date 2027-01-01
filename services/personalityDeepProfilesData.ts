@@ -42,19 +42,19 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
     },
     signatureWorks: {
       en: [
-        'Agnibeena (1922) — Famous poetry collection containing the timeless poem "Bidrohi" (The Rebel)',
+        'Agnibeena (1922) — Famous poetry collection containing the landmark poem "Bidrohi" (The Rebel)',
         'Bisher Bashi (1924) & Bhangar Gaan (1924) — Protest poetry books banned by the British government',
         'Samyabadi (1925) — Poems calling for equal rights for women, working people, and all religions',
         'Nazrul Geeti (3,000+ songs) — A rich treasury of Bengali Ghazals, classical ragas, Islamic songs, and Shyama Sangeet'
       ],
       bn: [
-        'অগ্নিবীণা (১৯২২) — তাঁর প্রথম ও সবচেয়ে বিখ্যাত কাব্যগ্রন্থ, যেখানে রয়েছে কালজয়ী "বিদ্রোহী" কবিতা।',
-        'বিষের বাঁশি ও ভাঙার গান (১৯২৪) — ব্রিটিশ শাসনের অন্যায়ের বিরুদ্ধে লেখা জ্বালাময়ী কবিতার বই, যা তৎকালীন সরকার নিষিদ্ধ করেছিল।',
+        'অগ্নিবীণা (১৯২২) — তাঁর প্রথম ও সবচেয়ে বিখ্যাত কাব্যগ্রন্থ, যেখানে রয়েছে আলোচিত "বিদ্রোহী" কবিতা।',
+        'বিষের বাঁশি ও ভাঙার গান (১৯২৪) — ব্রিটিশ শাসনের অন্যায়ের বিরুদ্ধে লেখা জ্বালাময়ী কবিতার বই, যা ওই সময়ের সরকার নিষিদ্ধ করেছিল।',
         'সাম্যবাদী ও সর্বহারা (১৯২৫–১৯২৬) — নারী-পুরুষ, শ্রমজীবী মানুষ ও সব ধর্মের সমান অধিকার নিয়ে লেখা কাব্যগ্রন্থ।',
-        'নজরুল সঙ্গীত (৩,০০০-এর বেশি গান) — বাংলা গজল, রাগপ্রধান গান, ইসলামী হামদ-নাত ও শ্যামাসঙ্গীতের এক বিশাল ও অনন্য ভাণ্ডার।'
+        'নজরুল সঙ্গীত (৩,০০০-এর বেশি গান) — বাংলা গজল, রাগপ্রধান গান, ইসলামী হামদ-নাত ও শ্যামাসঙ্গীতের এক বিশাল ও বৈচিত্র্যময় ভাণ্ডার।'
       ],
       hi: [
-        'अग्निबीना (1922) — प्रसिद्ध काव्य संग्रह, जिसमें अमर कविता "विद्रोही" शामिल है',
+        'अग्निबीना (1922) — प्रसिद्ध काव्य संग्रह, जिसमें चर्चित कविता "विद्रोही" शामिल है',
         'विषेर बांशी (1924) और भांगार गान (1924) — अन्याय के खिलाफ लिखी गई काव्य पुस्तकें, जिन्हें ब्रिटिश सरकार ने प्रतिबंधित किया',
         'साम्यवादी (1925) — महिला, श्रमिक और सभी धर्मों के समान अधिकारों का संदेश देने वाली कविताएँ',
         'नजरूल गीति (3,000+ गीत) — बंगाली ग़ज़ल, शास्त्रीय राग, इस्लामी हम्द-नात और श्यामा संगीत का विशाल खजाना'
@@ -66,19 +66,19 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
         'Nazrul Geeti (más de 3.000 canciones) — Valioso repertorio de ghazals bengalíes, ragas clásicas y cantos espirituales'
       ],
       ru: [
-        '«Агнибина» (1922) — знаменитый сборник стихов, включающий легендарную поэму «Бидрохи» (Бунтарь)',
+        '«Агнибина» (1922) — знаменитый сборник стихов, включающий известную поэму «Бидрохи» (Бунтарь)',
         '«Ядовитая флейта» (1924) и «Песнь разрушения» (1924) — протестные книги стихов, запрещенные британскими властями',
         '«Самьябади» (1925) — стихи о равных правах женщин, трудящихся и представителей всех религий',
         'Назрул Гити (более 3000 песен) — богатое наследие бенгальских газелей, классических раг и духовных песнопений'
       ],
       zh: [
-        '《火琴》(1922) — 收录不朽名篇《叛逆者》的经典诗集',
+        '《火琴》(1922) — 收录代表作《叛逆者》的诗集',
         '《毒笛》(1924)与《破毁之歌》(1924) — 遭英国殖民政府查禁的抗争诗集',
         '《平等主义者》(1925) — 呼吁男女平等、劳工权益与宗教平等的诗作',
         '纳兹鲁尔之歌 (3,000余首) — 汇集孟加拉加扎勒、古典拉格、伊斯兰赞歌与夏玛圣歌的音乐宝库'
       ],
       ar: [
-        'أغنيبينا (1922) — الديوان الشعري الشهير الذي يضم قصيدته الخالدة "المتمرد" (بيدروهي)',
+        'أغنيبينا (1922) — الديوان الشعري الشهير الذي يضم قصيدته المعروفة "المتمرد" (بيدروهي)',
         'مزمار السم (1924) وأغنية التحطيم (1924) — دواوين شعرية احتجاجية حظرتها الحكومة البريطانية',
         'ساميابادي (1925) — قصائد تدعو إلى المساواة في الحقوق للمرأة والعمال وأتباع جميع الأديان',
         'نذرول غيتي (أكثر من 3000 أغنية) — ثروة موسيقية تجمع الغزل البنغالي والمقامات الكلاسيكية والأناشيد الإسلامية والروحية'
@@ -96,19 +96,19 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
         'Nazrul Geeti (mais de 3.000 canções) — Rico acervo de gazais bengalis, ragas clássicas e cânticos espirituais'
       ],
       de: [
-        'Agnibeena (1922) — Berühmter Gedichtband mit dem zeitlosen Gedicht „Bidrohi“ (Der Rebell)',
+        'Agnibeena (1922) — Berühmter Gedichtband mit dem bekannten Gedicht „Bidrohi“ (Der Rebell)',
         'Bisher Bashi (1924) & Bhangar Gaan (1924) — Von der britischen Kolonialregierung verbotene Protestgedichte',
         'Samyabadi (1925) — Gedichte für die Gleichberechtigung von Frauen, Arbeitern und allen Religionen',
         'Nazrul Geeti (über 3.000 Lieder) — Reicher Liederschatz aus bengalischen Ghaselen, Ragas und spiritueller Musik'
       ],
       ja: [
-        '『アグニビーナ（炎の琴）』(1922年) — 不朽の名詩『反逆者（ビドロヒ）』を収めた代表詩集',
+        '『アグニビーナ（炎の琴）』(1922年) — 代表的な詩『反逆者（ビドロヒ）』を収めた詩集',
         '『毒の笛』(1924年)・『破壊の歌』(1924年) — 英国政府によって発禁処分を受けた抵抗詩集',
         '『平等主義者（サムヤバディ）』(1925年) — 女性・労働者・すべての宗教の平等を訴えた詩集',
         'ノズルル・ギーティ（3,000曲以上） — ベンガル・ガザル、古典ラーガ、イスラム賛歌、シャーマー音楽の豊かな宝庫'
       ],
       ko: [
-        '아그니비나 (1922) — 불후의 명시 "저항자"가 수록된 대표 시집',
+        '아그니비나 (1922) — 대표작 "저항자"가 수록된 시집',
         '독피리 (1924) & 파괴의 노래 (1924) — 영국 식민 정부가 금서로 지정한 저항 시집',
         '삼야바디 (1925) — 여성, 노동자, 모든 종교의 평등한 권리를 노래한 시집',
         '나즈룰 기티 (3,000곡 이상) — 벵골 가잘, 고전 라가, 이슬람 찬가와 샤마 성가를 아우르는 음악 유산'
@@ -122,9 +122,9 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
       ],
       bn: [
         'পূর্ণ স্বাধীনতার দাবি: ১৯২২ সালে নিজের সম্পাদিত "ধূমকেতু" পত্রিকায় তিনিই প্রথম সারিতে থেকে ব্রিটিশ শাসন থেকে পূর্ণ স্বাধীনতার দাবি তোলেন।',
-        'সব ধর্মের সম্প্রীতি: একদিকে ইসলামী হামদ-নাত ও গজল এবং অন্যদিকে শ্যামাসঙ্গীত ও ভজন রচনা করে তিনি বাংলা সংস্কৃতিতে অসাম্প্রদায়িক মিলনের অনন্য দৃষ্টান্ত স্থাপন করেন।',
-        'নারীর সমান মর্যাদা: "নারী" কবিতায় তিনি স্পষ্ট ভাষায় লেখেন— "বিশ্বে যা-কিছু মহান সৃষ্টি চির-কল্যাণকর, অর্ধেক তার করিয়াছে নারী, অর্ধেক তার নর।"',
-        'জাতীয় ও আন্তর্জাতিক সম্মাননা: সাহিত্যে অনন্য অবদানের জন্য তিনি কলকাতা বিশ্ববিদ্যালয়ের "জগত্তারিণী স্বর্ণপদক" (১৯৪৫), ভারতের "পদ্মভূষণ" (১৯৬০), ঢাকা বিশ্ববিদ্যালয়ের সম্মানসূচক ডি.লিট (১৯৭৪) এবং বাংলাদেশের "একুশে পদক" (১৯৭৬) লাভ করেন।'
+        'সব ধর্মের সম্প্রীতি: একদিকে ইসলামী হামদ-নাত ও গজল এবং অন্যদিকে শ্যামাসঙ্গীত ও ভজন রচনা করে তিনি বাংলা সংস্কৃতিতে অসাম্প্রদায়িক মিলনের বিরল দৃষ্টান্ত স্থাপন করেন।',
+        'নারীর সমান মর্যাদা: "নারী" কবিতায় তিনি স্পষ্ট ভাষায় লেখেন— পৃথিবীতে কল্যাণকর যা-কিছু সৃষ্টি হয়েছে, তার অর্ধেক করেছে নারী আর অর্ধেক করেছে নর।',
+        'জাতীয় ও আন্তর্জাতিক সম্মাননা: সাহিত্যে গুরুত্বপূর্ণ অবদানের জন্য তিনি কলকাতা বিশ্ববিদ্যালয়ের "জগত্তারিণী স্বর্ণপদক" (১৯৪৫), ভারতের "পদ্মভূষণ" (১৯৬০), ঢাকা বিশ্ববিদ্যালয়ের সম্মানসূচক ডি.লিট (১৯৭৪) এবং বাংলাদেশের "একুশে পদক" (১৯৭৬) লাভ করেন।'
       ],
       hi: [
         'पूर्ण स्वतंत्रता की मांग: 1922 में अपनी पत्रिका "धूमकेतु" के माध्यम से उन्होंने ब्रिटिश शासन से भारत की पूर्ण स्वतंत्रता की पुरजोर मांग की।',
@@ -198,18 +198,18 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
       {
         year: '1921–1922',
         event: {
-          en: 'Wrote his immortal poem "Bidrohi" in December 1921; in August 1922 he launched the twice-weekly magazine "Dhumketu" and published his first poetry book "Agnibeena" in October 1922.',
-          bn: '১৯২১ সালের ডিসেম্বরে রচনা করেন অমর কবিতা "বিদ্রোহী"; পরের বছর আগস্টে প্রকাশ করেন অর্ধ-সাপ্তাহিক পত্রিকা "ধূমকেতু" এবং অক্টোবরে প্রকাশিত হয় তাঁর প্রথম কাব্যগ্রন্থ "অগ্নিবীণা"।',
-          hi: 'दिसंबर 1921 में अमर कविता "विद्रोही" लिखी; अगस्त 1922 में सप्ताह में दो बार छपने वाली पत्रिका "धूमकेतु" शुरू की और अक्टूबर 1922 में पहला काव्य संग्रह "अग्निबीना" प्रकाशित हुआ।',
-          es: 'Escribió el inmortal poema "Bidrohi" en diciembre de 1921; en agosto de 1922 fundó la revista bisemanal "Dhumketu" y en octubre publicó su primer poemario, "Agnibeena".',
-          ru: 'В декабре 1921 года написал бессмертную поэму «Бидрохи», в августе 1922 года основал выходивший дважды в неделю журнал «Дхумкету», а в октябре выпустил сборник «Агнибина».',
-          zh: '1921年12月写下不朽名诗《叛逆者》；1922年8月创办每周两期的《彗星》杂志，同年10月出版首部诗集《火琴》。',
-          ar: 'كتب قصيدته الخالدة "المتمرد" في ديسمبر 1921، وأصدر مجلة "دومكيتو" في أغسطس 1922، ثم نشر ديوانه الشعري الأول "أغنيبينا" في أكتوبر 1922.',
-          fr: 'Compose son poème immortel « Bidrohi » en décembre 1921, lance le bihebdomadaire « Dhumketu » en août 1922 et publie son premier recueil « Agnibeena » en octobre 1922.',
-          pt: 'Escreveu o poema imortal "Bidrohi" em dezembro de 1921; em agosto de 1922 lançou a revista bissemanal "Dhumketu" e, em outubro, publicou o livro "Agnibeena".',
-          de: 'Verfasste im Dezember 1921 das unsterbliche Gedicht „Bidrohi“, gründete im August 1922 die zweimal wöchentlich erscheinende Zeitschrift „Dhumketu“ und veröffentlichte im Oktober „Agnibeena“.',
-          ja: '1921年12月に不朽の名詩『反逆者』を執筆し、1922年8月に週2回刊の雑誌『ドゥムケトゥ』を創刊、同年10月に第一詩集『アグニビーナ』を出版しました。',
-          ko: '1921년 12월 불후의 명시 "저항자"를 집필했고, 1922년 8월 주 2회 발행 잡지 "둠케투"를 창간했으며 그해 10월 첫 시집 "아그니비나"를 출간했습니다.'
+          en: 'Wrote his famous poem "Bidrohi" in December 1921; in August 1922 he launched the twice-weekly magazine "Dhumketu" and published his first poetry book "Agnibeena" in October 1922.',
+          bn: '১৯২১ সালের ডিসেম্বরে রচনা করেন খ্যাত কবিতা "বিদ্রোহী"; পরের বছর আগস্টে প্রকাশ করেন সপ্তাহে দুইবার প্রকাশিত পত্রিকা "ধূমকেতু" এবং অক্টোবরে প্রকাশিত হয় তাঁর প্রথম কাব্যগ্রন্থ "অগ্নিবীণা"।',
+          hi: 'दिसंबर 1921 में प्रसिद्ध कविता "विद्रोही" लिखी; अगस्त 1922 में सप्ताह में दो बार छपने वाली पत्रिका "धूमकेतु" शुरू की और अक्टूबर 1922 में पहला काव्य संग्रह "अग्निबीना" प्रकाशित हुआ।',
+          es: 'Escribió el célebre poema "Bidrohi" en diciembre de 1921; en agosto de 1922 fundó la revista bisemanal "Dhumketu" y en octubre publicó su primer poemario, "Agnibeena".',
+          ru: 'В декабре 1921 года написал знаменитую поэму «Бидрохи», в августе 1922 года основал выходивший дважды в неделю журнал «Дхумкету», а в октябре выпустил сборник «Агнибина».',
+          zh: '1921年12月写下著名诗作《叛逆者》；1922年8月创办每周两期的《彗星》杂志，同年10月出版首部诗集《火琴》。',
+          ar: 'كتب قصيدته المعروفة "المتمرد" في ديسمبر 1921، وأصدر مجلة "دومكيتو" في أغسطس 1922، ثم نشر ديوانه الشعري الأول "أغنيبينا" في أكتوبر 1922.',
+          fr: 'Compose son célèbre poème « Bidrohi » en décembre 1921, lance le bihebdomadaire « Dhumketu » en août 1922 et publie son premier recueil « Agnibeena » en octobre 1922.',
+          pt: 'Escreveu o conhecido poema "Bidrohi" em dezembro de 1921; em agosto de 1922 lançou a revista bissemanal "Dhumketu" e, em outubro, publicou o livro "Agnibeena".',
+          de: 'Verfasste im Dezember 1921 das bekannte Gedicht „Bidrohi“, gründete im August 1922 die zweimal wöchentlich erscheinende Zeitschrift „Dhumketu“ und veröffentlichte im Oktober „Agnibeena“.',
+          ja: '1921年12月に有名な詩『反逆者』を執筆し、1922年8月に週2回刊の雑誌『ドゥムケトゥ』を創刊、同年10月に第一詩集『アグニビーナ』を出版しました。',
+          ko: '1921년 12월 널리 알려진 시 "저항자"를 집필했고, 1922년 8월 주 2회 발행 잡지 "둠케투"를 창간했으며 그해 10월 첫 시집 "아그니비나"를 출간했습니다.'
         }
       },
       {
@@ -355,18 +355,18 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
       ]
     },
     relatedPeople: {
-      en: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose', 'Bangabandhu Sheikh Mujibur Rahman'],
-      bn: ['রবীন্দ্রনাথ ঠাকুর', 'মুজফ্‌ফর আহমদ', 'সুভাষচন্দ্র বসু', 'বঙ্গবন্ধু শেখ মুজিবুর রহমান'],
-      hi: ['रबींद्रनाथ टैगोर', 'मुजफ्फर अहमद', 'सुभाष चंद्र बोस', 'बंगबंधु शेख मुजीबुर रहमान'],
-      es: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose', 'Bangabandhu Sheikh Mujibur Rahman'],
-      ru: ['Рабиндранат Тагор', 'Музаффар Ахмад', 'Субхас Чандра Бос', 'Шейх Муджибур Рахман'],
-      zh: ['罗宾德拉纳特·泰戈尔', '穆扎法尔·艾哈迈德', '苏巴斯·钱德拉·鲍斯', '谢赫·穆吉布·拉赫曼'],
-      ar: ['رابندراناث طاغور', 'مظفر أحمد', 'سوبهاس تشاندرا بوز', 'الشيخ مجيب الرحمن'],
-      fr: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose', 'Cheikh Mujibur Rahman'],
-      pt: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose', 'Sheikh Mujibur Rahman'],
-      de: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose', 'Sheikh Mujibur Rahman'],
-      ja: ['ラビンドラナート・タゴール', 'ムザッファル・アフマド', 'スバス・チャンドラ・ボース', 'シェイク・ムジブル・ラフマン'],
-      ko: ['라빈드라나트 타고르', '무자파르 아흐마드', '수바스 찬드라 보스', '셰이크 무지부르 라흐만']
+      en: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
+      bn: ['রবীন্দ্রনাথ ঠাকুর', 'মুজফ্‌ফর আহমদ', 'সুভাষচন্দ্র বসু'],
+      hi: ['रबींद्रनाथ टैगोर', 'मुजफ्फर अहमद', 'सुभाष चंद्र बोस'],
+      es: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
+      ru: ['Рабиндранат Тагор', 'Музаффар Ахмад', 'Субхас Чандра Бос'],
+      zh: ['罗宾德拉纳特·泰戈尔', '穆扎法尔·艾哈迈德', '苏巴斯·钱德拉·鲍斯'],
+      ar: ['رابندراناث طاغور', 'مظفر أحمد', 'سوبهاس تشاندرا بوز'],
+      fr: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
+      pt: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
+      de: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
+      ja: ['ラビンドラナート・タゴール', 'ムザッファル・アフマド', 'スバス・チャンドラ・ボース'],
+      ko: ['라빈드라나트 타고르', '무자파르 아흐마드', '수바스 찬드라 보스']
     },
     relatedBooks: {
       en: ['Agnibeena', 'Samyabadi', 'Sanchita', 'Bisher Bashi'],
@@ -410,409 +410,6 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
     ]
   },
 
-  // ===========================================================================
-  // 2. BANGABANDHU SHEIKH MUJIBUR RAHMAN (Political / Historical Leader)
-  // ===========================================================================
-  'pers-bangabandhu': {
-    archetype: 'political_leader',
-    whyImportant: {
-      en: 'He transformed a centuries-old linguistic and cultural identity into a sovereign nation-state—Bangladesh—by uniting 75 million people through decades of democratic struggle and ultimate liberation.',
-      bn: 'হাজার বছরের বাঙালি জাতিসত্তাকে তিনি দীর্ঘ গণতান্ত্রিক সংগ্রাম ও চূড়ান্ত মুক্তিযুদ্ধের মধ্য দিয়ে প্রথমবারের মতো একটি স্বাধীন ও সার্বভৌম রাষ্ট্র—বাংলাদেশ—হিসেবে বিশ্বের মানচিত্রে প্রতিষ্ঠিত করেছিলেন।',
-      hi: 'उन्होंने दशकों के लोकतांत्रिक संघर्ष और मुक्ति संग्राम के माध्यम से साढ़े सात करोड़ लोगों को एकजुट कर स्वतंत्र राष्ट्र बांग्लादेश का निर्माण किया।',
-      es: 'Transformó la identidad cultural bengalí en un Estado soberano—Bangladés—uniendo a 75 millones de personas en la lucha por la libertad.',
-      ru: 'Он объединил 75 миллионов бенгальцев и привел их к созданию независимого суверенного государства Бангладеш.',
-      zh: '他通过数十年的民主抗争凝聚了7500万民众，将孟加拉民族认同转化为独立主权国家——孟加拉国。',
-      ar: 'وحّد 75 مليون إنسان عبر نضال سياسي طويل ليؤسس دولة بنغلاديش المستقلة ذات السيادة.',
-      fr: 'Il a uni 75 millions de personnes pour transformer l\'identité bengalie en un État souverain indépendant : le Bangladesh.',
-      pt: 'Uniu 75 milhões de pessoas para transformar a identidade bengali em um Estado soberano independente: Bangladesh.',
-      de: 'Er vereinte 75 Millionen Menschen und führte sie durch jahrzehntelangen Kampf zur Gründung des unabhängigen Staates Bangladesch.',
-      ja: '7500万人の人々を団結させ、長年の民主化闘争を経て独立主権国家バングラデシュを建国しました。',
-      ko: '수십 년간의 민주화 투쟁을 통해 7,500만 국민을 하나로 묶어 독립 주권 국가 방글라데시를 건국했습니다.'
-    },
-    worldview: {
-      en: 'His political philosophy—"Sonar Bangla" (Golden Bengal)—centered on self-determination for oppressed peoples, parliamentary democracy, secularism, economic justice for peasants and workers, and foreign policy based on "Friendship to all, malice towards none."',
-      bn: 'তাঁর রাজনৈতিক দর্শনের কেন্দ্রবিন্দু ছিল "সোনার বাংলা" গড়ার স্বপ্ন—যার ভিত্তি ছিল শোষিত মানুষের আত্মনিয়ন্ত্রণের অধিকার, অসাম্প্রদায়িকতা, কৃষক-শ্রমিকের অর্থনৈতিক মুক্তি এবং পররাষ্ট্রনীতিতে "সকলের সাথে বন্ধুত্ব, কারো সাথে বৈরিতা নয়"।',
-      hi: 'उनका राजनीतिक दर्शन "सोनार बांग्ला" शोषितों के आत्मनिर्णय, धर्मनिरपेक्षता और "सभी से मित्रता, किसी से द्वेष नहीं" की नीति पर आधारित था।',
-      es: 'Su filosofía de "Sonar Bangla" se basaba en la autodeterminación, el secularismo, la justicia social y la amistad internacional.',
-      ru: 'Его концепция «Золотой Бенгалии» опиралась на самоопределение народа, секуляризм и принцип «Дружба со всеми, вражда ни с кем».',
-      zh: '他的“金色孟加拉”政治理念建立在民族自决、世俗主义、劳苦大众经济公平以及“对一切国家友好、不与任何国家为敌”的外交原则之上。',
-      ar: 'ارتكزت فلسفته "البنغال الذهبية" على حق تقرير المصير، والعلمانية، والعدالة الاقتصادية، وسياسة "الصداقة مع الجميع دون عداوة لأحد".',
-      fr: 'Sa philosophie du « Sonar Bangla » reposait sur l\'autodétermination, la laïcité, la justice sociale et l\'amitié entre les nations.',
-      pt: 'Sua filosofia de "Sonar Bangla" baseava-se na autodeterminação, secularismo, justiça social e amizade com todas as nações.',
-      de: 'Seine Philosophie des „Goldenen Bengalens“ basierte auf Selbstbestimmung, Säkularismus und dem Grundsatz „Freundschaft mit allen, Feindschaft mit niemandem“.',
-      ja: '「黄金のベンガル」構想のもと、民族自決、世俗主義、農民や労働者の経済的公正、そして「すべての国と友好を結び、いかなる国とも敵対しない」外交を掲げました。',
-      ko: '"황금의 벵골" 철학을 바탕으로 민족 자결주의, 세속주의, 경제적 평등, 그리고 "모든 국가와 우호를 맺고 누구와도 적대하지 않는다"는 외교 원칙을 세웠습니다.'
-    },
-    signatureWorks: {
-      en: [
-        'The Historic Six-Point Movement (1966) — The "Charter of Survival" demanding regional autonomy and economic fairness',
-        'The 7th March 1971 Address — Iconic 19-minute speech at the Racecourse Ground that prepared the nation for liberation (UNESCO Memory of the World)',
-        'Declaration of Independence (26 March 1971) — Formal call for sovereign statehood before his arrest',
-        '1972 Constitution of Bangladesh — Enacted within 10 months of liberation on the pillars of democracy and secularism'
-      ],
-      bn: [
-        'ঐতিহাসিক ছয় দফা আন্দোলন (১৯৬৬) — বাঙালির অর্থনৈতিক ও রাজনৈতিক স্বাধিকারের সনদ, যা স্বাধীনতার মূল ভিত্তি স্থাপন করে।',
-        '৭ই মার্চের ঐতিহাসিক ভাষণ (১৯৭১) — রেসকোর্স ময়দানে দেওয়া ১৯ মিনিটের ভাষণ, যা সমগ্র জাতিকে মুক্তিযুদ্ধের জন্য প্রস্তুত করে (ইউনেস্কো বিশ্ব প্রামাণ্য ঐতিহ্য)।',
-        'স্বাধীনতার ঘোষণা (২৬ মার্চ ১৯৭১) — পাকিস্তানি বাহিনীর হাতে গ্রেপ্তারের প্রাক্কালে বাংলাদেশের আনুষ্ঠানিক স্বাধীনতা ঘোষণা।',
-        '১৯৭২ সালের সংবিধান ও রাষ্ট্র গঠন — বিজয়ের মাত্র দশ মাসের মধ্যে একটি আধুনিক ও গণতান্ত্রিক সংবিধান প্রণয়ন।'
-      ],
-      hi: [
-        'ऐतिहासिक छह-सूत्री आंदोलन (1966) — क्षेत्रीय स्वायत्तता और आर्थिक न्याय का चार्टर',
-        '7 मार्च 1971 का ऐतिहासिक भाषण — यूनेस्को की विश्व धरोहर में शामिल भाषण जिसने राष्ट्र को मुक्ति संग्राम के लिए तैयार किया',
-        'स्वतंत्रता की घोषणा (26 मार्च 1971) — गिरफ्तारी से ठीक पहले स्वतंत्र बांग्लादेश की आधिकारिक घोषणा',
-        '1972 का संविधान — मुक्ति के मात्र 10 महीनों के भीतर लोकतांत्रिक और धर्मनिरपेक्ष संविधान का निर्माण'
-      ],
-      es: [
-        'Movimiento de los Seis Puntos (1966) — Carta de autonomía regional y justicia económica',
-        'Discurso del 7 de marzo de 1971 — Discurso histórico reconocido por la UNESCO como Memoria del Mundo',
-        'Declaración de Independencia (26 de marzo de 1971) — Llamado formal a la soberanía nacional',
-        'Constitución de Bangladés de 1972 — Redactada en diez meses sobre pilares democráticos y seculares'
-      ],
-      ru: [
-        'Движение шести пунктов (1966) — хартия региональной автономии и экономической справедливости',
-        'Речь 7 марта 1971 года — историческое выступление, включенное в реестр ЮНЕСКО «Память мира»',
-        'Декларация независимости (26 марта 1971) — официальное провозглашение суверенитета Бангладеш',
-        'Конституция 1972 года — принятие демократической и светской конституции всего через 10 месяцев после освобождения'
-      ],
-      zh: [
-        '历史性的六点运动 (1966) — 争取区域自治与经济公平的生存宪章',
-        '1971年3月7日历史性演说 — 动员全民投入解放战争的演说（入选联合国教科文组织《世界记忆名录》）',
-        '独立宣言 (1971年3月26日) — 被捕前夕正式宣告孟加拉国独立',
-        '1972年孟加拉国宪法 — 独立后仅10个月内颁布的现代民主世俗宪法'
-      ],
-      ar: [
-        'حركة النقاط الست التاريخية (1966) — ميثاق الحكم الذاتي والعدالة الاقتصادية',
-        'خطاب 7 مارس 1971 التاريخي — الخطاب المسجل في ذاكرة العالم لليونسكو والذي هيأ الشعب للتحرير',
-        'إعلان الاستقلال (26 مارس 1971) — الإعلان الرسمي لسيادة بنغلاديش',
-        'دستور بنغلاديش لعام 1972 — صياغة دستور ديمقراطي حديث خلال عشرة أشهر من الاستقلال'
-      ],
-      fr: [
-        'Mouvement des Six Points (1966) — Charte pour l\'autonomie régionale et l\'équité économique',
-        'Discours du 7 mars 1971 — Discours historique inscrit au Registre de la Mémoire du monde de l\'UNESCO',
-        'Déclaration d\'indépendance (26 mars 1971) — Appel officiel à la souveraineté nationale',
-        'Constitution de 1972 — Adoptée dix mois après la libération sur des bases démocratiques et laïques'
-      ],
-      pt: [
-        'Movimento dos Seis Pontos (1966) — Carta pela autonomia regional e justiça econômica',
-        'Discurso de 7 de março de 1971 — Discurso histórico reconhecido pela UNESCO no Registro Memória do Mundo',
-        'Declaração de Independência (26 de março de 1971) — Proclamação oficial da soberania de Bangladesh',
-        'Constituição de 1972 — Promulgada dez meses após a libertação com base na democracia e no secularismo'
-      ],
-      de: [
-        'Sechs-Punkte-Bewegung (1966) — Charta für regionale Autonomie und wirtschaftliche Gerechtigkeit',
-        'Historische Rede vom 7. März 1971 — Zum UNESCO-Weltdokumentenerbe erklärte Rede zur Vorbereitung des Befreiungskrieges',
-        'Unabhängigkeitserklärung (26. März 1971) — Offizielle Ausrufung des souveränen Staates Bangladesch',
-        'Verfassung von 1972 — Nur zehn Monate nach der Befreiung verabschiedete demokratische und säkulare Verfassung'
-      ],
-      ja: [
-        '6項目運動 (1966年) — 地域の自治と経済的公正を求めた歴史的憲章',
-        '1971年3月7日の歴史的演説 — ユネスコ「世界の記憶」に登録された独立闘争への歴史的演説',
-        '独立宣言 (1971年3月26日) — 逮捕直前に発せられたバングラデシュ独立の公式宣言',
-        '1972年バングラデシュ憲法 — 独立からわずか10ヶ月で制定された民主主義・世俗主義憲法'
-      ],
-      ko: [
-        '6개항 운동 (1966) — 지역 자치와 경제적 공정성을 요구한 생존 헌장',
-        '1971년 3월 7일 역사적 연설 — 유네스코 세계기록유산에 등재된 독립전쟁 총동원 연설',
-        '독립 선언 (1971년 3월 26일) — 체포 직전 발표한 방글라데시 공식 독립 선언',
-        '1972년 방글라데시 헌법 — 해방 후 단 10개월 만에 제정된 민주적·세속적 헌법'
-      ]
-    },
-    coreIdeas: {
-      en: [
-        'Economic & Regional Autonomy: Exposed systematic wealth disparity and demanded fiscal self-governance.',
-        'Language & Cultural Nationalism: Championed the 1948–1952 Bengali Language Movement as the foundation of national dignity.',
-        'Non-Aligned Peace Diplomacy: Positioned independent Bangladesh in the UN, Commonwealth, and OIC.'
-      ],
-      bn: [
-        'অর্থনৈতিক ও আঞ্চলিক স্বাধিকার: তৎকালীন পূর্ব বাংলা থেকে সম্পদ পাচার ও বৈষম্যের স্বরূপ জনগণের সামনে তুলে ধরে ন্যায্য অধিকারের দাবি তোলেন।',
-        'ভাষাভিত্তিক অসাম্প্রদায়িক জাতীয়তাবাদ: ১৯৪৮–১৯৫২ সালের ভাষা আন্দোলনের প্রথম সারির সংগঠক হিসেবে ধর্ম-বর্ণ নির্বিশেষে বাঙালি জাতীয়তাবাদের ভিত্তি গড়েন।',
-        'জোটনিরপেক্ষ শান্তি কূটনীতি: সদ্য স্বাধীন বাংলাদেশকে জাতিসংঘ, কমনওয়েলথ ও ওআইসি-র সদস্যপদ অর্জনে নেতৃত্ব দেন এবং ১৯৭৪ সালে জাতিসংঘে প্রথম বাংলায় ভাষণ দেন।',
-        'আন্তর্জাতিক স্বীকৃতি ও শান্তি পদক: বিশ্বশান্তি ও মানবতার পক্ষে সংগ্রামের স্বীকৃতিস্বরূপ ১৯৭৩ সালে বিশ্ব শান্তি পরিষদ তাঁকে "জুলিও কুরি শান্তি পদক" প্রদান করে।'
-      ],
-      hi: [
-        'आर्थिक और क्षेत्रीय स्वायत्तता: आर्थिक भेदभाव को उजागर किया और स्वशासन की मांग की।',
-        'भाषाई और सांस्कृतिक राष्ट्रवाद: 1948-1952 के भाषा आंदोलन के माध्यम से राष्ट्रीय स्वाभिमान की नींव रखी।',
-        'गुटनिरपेक्ष कूटनीति: स्वतंत्र बांग्लादेश को संयुक्त राष्ट्र और राष्ट्रमंडल में सम्मानजनक स्थान दिलाया।'
-      ],
-      es: [
-        'Autonomía económica y regional: Denunció la desigualdad económica y exigió el autogobierno fiscal.',
-        'Nacionalismo lingüístico y cultural: Impulsó el Movimiento por la Lengua Bengalí (1948–1952).',
-        'Diplomacia de paz no alineada: Integró a Bangladés en la ONU y la comunidad internacional.'
-      ],
-      ru: [
-        'Экономическая автономия: Выступал против экономического неравенства и за региональное самоуправление.',
-        'Культурный национализм: Защищал бенгальский язык в Движении за статус языка (1948–1952).',
-        'Мирная дипломатия неприсоединения: Обеспечил вступление Бангладеш в ООН и международные организации.'
-      ],
-      zh: [
-        '经济与区域自治：揭露系统性经济剥削，主张财政自治。',
-        '语言与文化民族主义：领导1948–1952年孟加拉语言运动，确立民族尊严。',
-        '不结盟和平外交：带领新独立的孟加拉国加入联合国与不结盟运动。'
-      ],
-      ar: [
-        'الاستقلال الاقتصادي والإقليمي: كشف التفاوت الاقتصادي وطالب بالحكم الذاتي المالي.',
-        'القومية اللغوية والثقافية: قاد حركة اللغة البنغالية (1948-1952) كأساس للكرامة الوطنية.',
-        'دبلوماسية السلام وعدم الانحياز: قاد انضمام بنغلاديش إلى الأمم المتحدة والمنظمات الدولية.'
-      ],
-      fr: [
-        'Autonomie économique et régionale : A dénoncé les disparités économiques et exigé l\'autonomie fiscale.',
-        'Nationalisme culturel et linguistique : Figure de proue du Mouvement pour la langue bengalie (1948-1952).',
-        'Diplomatie de non-alignement : A fait entrer le Bangladesh à l\'ONU et dans le Commonwealth.'
-      ],
-      pt: [
-        'Autonomia econômica e regional: Combateu a desigualdade econômica e defendeu o autogoverno.',
-        'Nacionalismo linguístico e cultural: Liderou o Movimento pela Língua Bengali (1948–1952).',
-        'Diplomacia de paz não alinhada: Conduziu a entrada de Bangladesh na ONU e na comunidade global.'
-      ],
-      de: [
-        'Wirtschaftliche Autonomie: Prangerte wirtschaftliche Ungleichheit an und forderte Selbstverwaltung.',
-        'Sprachlicher und kultureller Nationalismus: Prägte die Bengalische Sprachbewegung (1948–1952).',
-        'Blockfreie Friedensdiplomatie: Führte Bangladesch in die Vereinten Nationen und das Commonwealth.'
-      ],
-      ja: [
-        '経済的・地域的自治：構造的な経済格差を明らかにし、財政的自治を要求しました。',
-        '言語と文化のナショナリズム：1948〜1952年のベンガル語国語化運動を主導しました。',
-        '非同盟平和外交：独立後のバングラデシュの国連および国際機関への加盟を実現しました。'
-      ],
-      ko: [
-        '경제 및 지역 자치: 구조적인 경제 불평등을 폭로하고 재정 자치를 요구했습니다.',
-        '언어·문화적 민족주의: 1948~1952년 벵골어 운동을 주도하여 민족 자존심의 기틀을 다졌습니다.',
-        '비동맹 평화 외교: 신생 독립국 방글라데시의 유엔 및 국제기구 가입을 이끌었습니다.'
-      ]
-    },
-    timeline: [
-      {
-        year: '1948–1952',
-        event: {
-          en: 'Co-founded the Student League (1948) and Awami League (1949); imprisoned during the Bengali Language Movement.',
-          bn: '১৯৪৮ সালে ছাত্রলীগ ও ১৯৪৯ সালে আওয়ামী লীগ গঠনে অন্যতম প্রধান ভূমিকা রাখেন এবং ভাষা আন্দোলনে কারাবরণ করেন।',
-          hi: '1948 में छात्र लीग और 1949 में अवामी लीग के सह-संस्थापक बने; भाषा आंदोलन के दौरान जेल गए।',
-          es: 'Cofundó la Liga Estudiantil (1948) y la Liga Awami (1949); fue encarcelado durante el Movimiento por la Lengua.',
-          ru: 'Сооснователь Студенческой лиги (1948) и «Авами Лиг» (1949); подвергался арестам за защиту бенгальского языка.',
-          zh: '参与创建学生联盟(1948)与人民联盟(1949)，并在孟加拉语言运动中入狱。',
-          ar: 'شارك في تأسيس رابطة الطلاب (1948) ورابطة عوامي (1949)، وسُجن خلال حركة اللغة البنغالية.',
-          fr: 'Cofonde la Ligue étudiante (1948) et la Ligue Awami (1949) ; emprisonné lors du Mouvement pour la langue.',
-          pt: 'Cofundou a Liga Estudantil (1948) e a Liga Awami (1949); preso durante o Movimento pela Língua.',
-          de: 'Mitbegründer der Studentenliga (1948) und der Awami-Liga (1949); während der Sprachbewegung inhaftiert.',
-          ja: '学生連盟(1948年)とアワミ連盟(1949年)の創設に参画し、言語運動で投獄されました。',
-          ko: '학생연맹(1948)과 아와미연맹(1949) 창립에 참여했으며, 벵골어 운동 중 투옥되었습니다.'
-        }
-      },
-      {
-        year: '1966–1969',
-        event: {
-          en: 'Presented the Six-Point Demand (1966); freed from the Agartala Conspiracy Case by the 1969 Mass Uprising and titled "Bangabandhu".',
-          bn: '১৯৬৬ সালে ঐতিহাসিক ৬ দফা পেশ করেন; আগরতলা মামলা থেকে ১৯৬৯-এর গণঅভ্যুত্থানে মুক্ত হয়ে "বঙ্গবন্ধু" উপাধি লাভ করেন।',
-          hi: '1966 में छह-सूत्री मांग प्रस्तुत की; 1969 के जन-विद्रोह के बाद रिहा हुए और "बंगबंधु" की उपाधि मिली।',
-          es: 'Presentó los Seis Puntos (1966); liberado tras el levantamiento popular de 1969 y proclamado "Bangabandhu".',
-          ru: 'Выдвинул «Шесть пунктов» (1966); освобожден народным восстанием 1969 года и удостоен титула «Бангабандху».',
-          zh: '1966年提出《六点纲领》；1969年群众起义获释后被尊称为“孟加拉之友”。',
-          ar: 'طرح النقاط الست (1966)، وأُطلق سراحه في انتفاضة 1969 الشعبية ليُلقب بـ "بانغاباندو".',
-          fr: 'Présente les Six Points (1966) ; libéré lors du soulèvement populaire de 1969 et nommé « Bangabandhu ».',
-          pt: 'Apresentou os Seis Pontos (1966); libertado pelo levante popular de 1969 e intitulado "Bangabandhu".',
-          de: 'Verkündete 1966 das Sechs-Punkte-Programm; nach dem Volksaufstand 1969 befreit und „Bangabandhu“ genannt.',
-          ja: '1966年に6項目要求を発表。1969年の民衆蜂起で釈放され「ボンゴボンドゥ（ベンガルの友）」の称号を得ました。',
-          ko: '1966년 6개항 요구안을 발표했고, 1969년 민중봉기로 석방된 후 "방가반두(벵골의 친구)"라는 칭호를 받았습니다.'
-        }
-      },
-      {
-        year: '1970–1971',
-        event: {
-          en: 'Won a landslide victory in the 1970 election; delivered the 7th March Speech and declared independence on 26 March 1971.',
-          bn: '১৯৭০-এর নির্বাচনে নিরঙ্কুশ জয় পান; ১৯৭১ সালের ৭ই মার্চ ঐতিহাসিক ভাষণ দেন এবং ২৬ মার্চ স্বাধীনতা ঘোষণা করেন।',
-          hi: '1970 के चुनाव में भारी जीत हासिल की; 7 मार्च का ऐतिहासिक भाषण दिया और 26 मार्च 1971 को स्वतंत्रता की घोषणा की।',
-          es: 'Obtuvo una victoria aplastante en 1970; pronunció el discurso del 7 de marzo y declaró la independencia el 26 de marzo de 1971.',
-          ru: 'Одержал победу на выборах 1970 года; произнес речь 7 марта и провозгласил независимость 26 марта 1971 года.',
-          zh: '1970年大选获压倒性胜利；1971年发表3月7日演说并于3月26日宣告独立。',
-          ar: 'حقق فوزًا ساحقًا في انتخابات 1970، وألقى خطاب 7 مارس وأعلن الاستقلال في 26 مارس 1971.',
-          fr: 'Remporte les élections de 1970 ; prononce le discours du 7 mars et déclare l\'indépendance le 26 mars 1971.',
-          pt: 'Venceu as eleições de 1970; proferiu o discurso de 7 de março e declarou a independência em 26 de março de 1971.',
-          de: 'Errang 1970 einen Wahlsieg; hielt die Rede vom 7. März und erklärte am 26. März 1971 die Unabhängigkeit.',
-          ja: '1970年総選挙で圧勝。1971年3月7日の演説を経て、3月26日に独立を宣言しました。',
-          ko: '1970년 총선에서 압승을 거두었고, 1971년 3월 7일 연설에 이어 3월 26일 독립을 선언했습니다.'
-        }
-      },
-      {
-        year: '1972–1974',
-        event: {
-          en: 'Returned to liberated Bangladesh on 10 January 1972; led national reconstruction and spoke in Bengali at the UN in 1974.',
-          bn: '১৯৭২ সালের ১০ জানুয়ারি স্বদেশ প্রত্যাবর্তন করেন; দেশ পুনর্গঠনে নেতৃত্ব দেন এবং ১৯৭৪ সালে জাতিসংঘে প্রথম বাংলায় ভাষণ দেন।',
-          hi: '10 जनवरी 1972 को स्वतंत्र बांग्लादेश लौटे; राष्ट्र पुनर्निर्माण किया और 1974 में संयुक्त राष्ट्र में बंगाली में भाषण दिया।',
-          es: 'Regresó a Bangladés libre el 10 de enero de 1972 y habló en bengalí ante la ONU en 1974.',
-          ru: 'Вернулся в свободный Бангладеш 10 января 1972 года; в 1974 году впервые выступил в ООН на бенгальском языке.',
-          zh: '1972年1月10日返回自由的孟加拉国领导战后重建，并于1974年在联合国大会首次用孟加拉语发表演说。',
-          ar: 'عاد إلى بنغلاديش المحررة في 10 يناير 1972، وألقى أول خطاب باللغة البنغالية في الأمم المتحدة عام 1974.',
-          fr: 'Rentré au Bangladesh libre le 10 janvier 1972 ; prononce le premier discours en bengali à l\'ONU en 1974.',
-          pt: 'Retornou a Bangladesh livre em 10 de janeiro de 1972 e discursou em bengali na ONU em 1974.',
-          de: 'Kehrte am 10. Januar 1972 ins befreite Bangladesch zurück und sprach 1974 vor der UNO auf Bengalisch.',
-          ja: '1972年1月10日に解放された祖国へ帰還。1974年には国連総会で初めてベンガル語で演説しました。',
-          ko: '1972년 1월 10일 해방된 조국으로 귀환하여 재건을 이끌었고, 1974년 유엔 총회에서 최초로 벵골어로 연설했습니다.'
-        }
-      }
-    ],
-    societalImpact: {
-      en: 'His leadership created an independent nation-state for 75 million people and proved that cultural and democratic self-determination could triumph over military rule. He spent 4,682 days (nearly 13 years) in prison fighting for citizens\' rights.',
-      bn: 'তাঁর নেতৃত্বে দক্ষিণ এশিয়ার ভূ-রাজনীতি বদলে যায় এবং সাড়ে সাত কোটি মানুষের জন্য একটি স্বাধীন রাষ্ট্রের অভ্যুদয় ঘটে। ২০০৪ সালে বিবিসি বাংলার এক বিশ্বব্যাপী জরিপে তিনি "সর্বকালের সর্বশ্রেষ্ঠ বাঙালি" নির্বাচিত হন।',
-      hi: 'उनके नेतृत्व ने एक स्वतंत्र राष्ट्र का निर्माण किया। जनता के अधिकारों के लिए उन्होंने अपने जीवन के लगभग 13 वर्ष (4,682 दिन) जेल में बिताए।',
-      es: 'Su liderazgo dio origen a una nación soberana tras pasar casi 13 años (4.682 días) en prisión defendiendo los derechos de su pueblo.',
-      ru: 'Его лидерство привело к рождению независимого государства; ради прав народа он провел в тюрьмах почти 13 лет (4682 дня).',
-      zh: '他的领导缔造了一个独立的主权国家；为争取民众权利，他一生中在监狱度过了4,682天（近13年）。',
-      ar: 'أثمر نضاله عن ميلاد دولة مستقلة، وقضى 4682 يومًا (قرابة 13 عامًا) في السجون دفاعًا عن حقوق شعبه.',
-      fr: 'Son leadership a donné naissance à une nation souveraine ; il a passé 4 682 jours (près de 13 ans) en prison pour les droits de son peuple.',
-      pt: 'Sua liderança deu origem a uma nação soberana, tendo passado 4.682 dias (quase 13 anos) na prisão pelos direitos do povo.',
-      de: 'Seine Führung schuf einen souveränen Staat; für die Rechte seines Volkes verbrachte er 4.682 Tage (fast 13 Jahre) im Gefängnis.',
-      ja: '彼の指導力は独立国家を生み出しました。人々の権利のために生涯で4,682日（約13年間）もの獄中生活を送りました。',
-      ko: '그의 리더십은 독립 주권 국가를 탄생시켰으며, 국민의 권리를 위해 일생 동안 4,682일(약 13년)을 감옥에서 보냈습니다.'
-    },
-    relevanceToday: {
-      en: 'His 7th March Speech remains a global benchmark in political oratory, and his vision of a self-reliant, secular republic continues to anchor Bangladesh\'s constitutional identity.',
-      bn: 'তাঁর ৭ই মার্চের ভাষণ বিশ্ব ইতিহাসের অন্যতম শ্রেষ্ঠ রাজনৈতিক বক্তৃতা হিসেবে স্বীকৃত, এবং ক্ষুধামুক্ত ও আত্মমর্যাদাশীল রাষ্ট্র গঠনের যে ভিত্তি তিনি গড়েছিলেন তা আজও বাংলাদেশের অগ্রযাত্রার মূল প্রেরণা।',
-      hi: 'उनका 7 मार्च का भाषण राजनीतिक वक्तृत्व का वैश्विक उदाहरण है और आत्मनिर्भर व धर्मनिरपेक्ष राष्ट्र का उनका सपना आज भी प्रासंगिक है।',
-      es: 'Su discurso del 7 de marzo sigue siendo un referente mundial de oratoria política y dignidad nacional.',
-      ru: 'Его речь 7 марта остается мировым образцом политического ораторского искусства и символом национального достоинства.',
-      zh: '他的3月7日演说至今仍是世界政治演说的典范，其自立与世俗共和国的愿景持续影响着现代国家发展。',
-      ar: 'يظل خطابه في 7 مارس علامة فارقة في الخطابة السياسية العالمية ورمزًا للكرامة الوطنية.',
-      fr: 'Son discours du 7 mars reste une référence mondiale d\'éloquence politique et de dignité nationale.',
-      pt: 'Seu discurso de 7 de março permanece um marco mundial de oratória política e soberania.',
-      de: 'Seine Rede vom 7. März gilt weltweit als Meisterwerk politischer Rhetorik und nationaler Selbstbestimmung.',
-      ja: '彼の3月7日の演説は政治演説の世界的模範であり続け、自立した世俗国家の理念は今も生き続けています。',
-      ko: '그의 3월 7일 연설은 세계 정치 연설의 모범으로 남아 있으며, 자립적이고 세속적인 공화국의 비전은 오늘날에도 살아 숨 쉬고 있습니다.'
-    },
-    lessonsLearned: {
-      en: [
-        'Sacrifice for Conviction: Spending nearly 13 years in prison without compromising on the rights of ordinary citizens.',
-        'Power of Grassroots Connection: Knowing people personally and speaking their language builds unshakeable public trust.',
-        'Institutional Balance: Post-war history also teaches that strong democratic institutions and checks-and-balances are vital alongside personal charisma.'
-      ],
-      bn: [
-        'আদর্শের জন্য আপসহীন ত্যাগ: দীর্ঘ কারাবাস ও জীবনসংশয়ের মুখেও জনগণের ন্যায্য অধিকারের প্রশ্নে কখনো আপস না করার অদম্য সাহস।',
-        'তৃণমূলের সাথে আত্মিক বন্ধন: সাধারণ মানুষের ভাষা বোঝা এবং তাদের সুখ-দুঃখের সাথী হওয়ার মাধ্যমেই প্রকৃত নেতৃত্ব গড়ে ওঠে।',
-        'গণতান্ত্রিক প্রতিষ্ঠানের গুরুত্ব: ইতিহাস এ-ও শিক্ষা দেয় যে, ব্যক্তিগত জনপ্রিয়তার পাশাপাশি শক্তিশালী প্রাতিষ্ঠানিক জবাবদিহিতা রাষ্ট্রের জন্য অপরিহার্য।'
-      ],
-      hi: [
-        'सिद्धांतों के लिए त्याग: आम नागरिकों के अधिकारों के लिए बिना समझौता किए 13 वर्ष जेल में बिताना।',
-        'जन-जन से जुड़ाव: सामान्य लोगों की भाषा बोलना और उनके दुख-दर्द को समझना ही सच्चे नेतृत्व की पहचान है।',
-        'संस्थागत संतुलन: इतिहास सिखाता है कि व्यक्तिगत करिश्मे के साथ-साथ मजबूत लोकतांत्रिक संस्थाएं भी आवश्यक हैं।'
-      ],
-      es: [
-        'Sacrificio por convicción: Pasar casi 13 años en prisión sin ceder en los derechos del pueblo.',
-        'Conexión con la gente: Hablar el idioma del pueblo construye una confianza inquebrantable.',
-        'Equilibrio institucional: La historia enseña que las instituciones democráticas sólidas son indispensables.'
-      ],
-      ru: [
-        'Жертвенность ради убеждений: Почти 13 лет тюрьмы без компромиссов в вопросе прав народа.',
-        'Связь с народом: Искренняя близость к простым людям рождает подлинное доверие.',
-        'Важность институтов: История показывает, что наряду с харизмой необходимы сильные демократические институты.'
-      ],
-      zh: [
-        '为信念牺牲：为争取民众权利坐牢近13年而绝不妥协。',
-        '扎根基层：倾听普通民众的声音是建立深厚信任的根基。',
-        '制度平衡：历史同样表明，除了个人魅力，健全的民主制度与监督机制至关重要。'
-      ],
-      ar: [
-        'التضحية من أجل المبدأ: قضاء نحو 13 عامًا في السجن دون مساومة على حقوق الشعب.',
-        'الارتباط بالجماهير: القرب من البسطاء والتحدث بلغتهم يصنع القيادة الحقيقية.',
-        'التوازن المؤسسي: يعلمنا التاريخ أن المؤسسات الديمقراطية القوية ضرورية إلى جانب الكاريزما القيادية.'
-      ],
-      fr: [
-        'Sacrifice pour ses convictions : Près de 13 ans de prison sans jamais transiger sur les droits du peuple.',
-        'Proximité avec le peuple : Comprendre et parler le langage des citoyens forge une confiance durable.',
-        'Équilibre institutionnel : L\'histoire montre que des institutions démocratiques fortes sont indispensables.'
-      ],
-      pt: [
-        'Sacrifício por convicção: Quase 13 anos de prisão sem abrir mão dos direitos do povo.',
-        'Conexão com a base: Estar próximo das pessoas comuns constrói uma liderança autêntica.',
-        'Equilíbrio institucional: A história ensina que instituições democráticas fortes são essenciais.'
-      ],
-      de: [
-        'Opferbereitschaft: Fast 13 Jahre Haft ohne Kompromisse bei den Rechten der Bürger.',
-        'Volksnähe: Die Sprache der einfachen Menschen zu sprechen schafft tiefes Vertrauen.',
-        'Institutionelles Gleichgewicht: Neben Charisma sind starke demokratische Institutionen unerlässlich.'
-      ],
-      ja: [
-        '信念のための犠牲：市民の権利のために妥協せず約13年間の獄中生活を耐え抜きました。',
-        '草の根との絆：普通の人々の言葉で語り、苦楽を共にすることが真のリーダーシップを生みます。',
-        '制度的バランス：個人のカリスマ性とともに、強固な民主的制度と均衡が不可欠であることを歴史は教えています。'
-      ],
-      ko: [
-        '신념을 위한 희생: 국민의 권리를 위해 타협하지 않고 약 13년간의 옥고를 치렀습니다.',
-        '민중과의 유대: 평범한 사람들의 언어로 소통하고 고락을 함께하는 것이 진정한 리더십입니다.',
-        '제도적 균형: 개인의 카리스마와 더불어 튼튼한 민주적 제도와 견제 장치가 필수적임을 역사는 보여줍니다.'
-      ]
-    },
-    historicalNuance: {
-      en: 'Historians unanimously recognize his indispensable role as the Founding Father of Bangladesh, while objectively analyzing the post-war economic devastation, the 1974 famine, and the controversial 1975 Fourth Amendment (BAKSHAL) within the context of a war-ravaged state.',
-      bn: 'ইতিহাসবিদগণ স্বাধীন বাংলাদেশের স্থপতি হিসেবে তাঁর প্রধান ও অনন্য ভূমিকার স্বীকৃতি দেওয়ার পাশাপাশি যুদ্ধবিধ্বস্ত দেশের প্রশাসনিক সংকট, ১৯৭৪-এর দুর্ভিক্ষ এবং ১৯৭৫ সালে প্রবর্তিত চতুর্থ সংশোধনীকে (বাকশাল) তৎকালীন অভ্যন্তরীণ ও আন্তর্জাতিক প্রেক্ষাপটে বস্তুনিষ্ঠভাবে বিশ্লেষণ করে থাকেন।',
-      hi: 'इतिहासकार उन्हें बांग्लादेश के राष्ट्रपिता के रूप में निर्विवाद मान्यता देते हैं, साथ ही युद्धोत्तर आर्थिक संकट, 1974 के अकाल और 1975 के चौथे संशोधन (बाकशाल) का वस्तुनिष्ठ ऐतिहासिक विश्लेषण भी करते हैं।',
-      es: 'Los historiadores reconocen unánimemente su papel como Padre Fundador, analizando con objetividad los retos de la posguerra, la hambruna de 1974 y la reforma de 1975.',
-      ru: 'Историки единодушно признают его роль отца-основателя Бангладеш, объективно анализируя послевоенные трудности, голод 1974 года и реформу 1975 года (БАКШАЛ).',
-      zh: '历史学家一致肯定他作为孟加拉国国父的卓越贡献，同时也客观分析战后经济废墟、1974年饥荒及1975年第四修正案的历史背景。',
-      ar: 'يجمع المؤرخون على دوره المؤسس لبنغلاديش، مع التحليل الموضوعي لتحديات ما بعد الحرب ومجاعة 1974 والتعديل الدستوري لعام 1975.',
-      fr: 'Les historiens reconnaissent son rôle de Père fondateur, tout en analysant objectivement les défis d\'après-guerre, la famine de 1974 et la réforme de 1975.',
-      pt: 'Os historiadores reconhecem seu papel como Pai Fundador, analisando objetivamente os desafios do pós-guerra, a fome de 1974 e a reforma de 1975.',
-      de: 'Historiker würdigen seine Rolle als Staatsgründer und analysieren zugleich sachlich die Nachkriegskrise, die Hungersnot von 1974 und die Verfassungsreform von 1975.',
-      ja: '歴史家は建国の父としての彼の不可欠な役割を認めるとともに、戦後の経済的荒廃や1974年の飢饉、1975年の第4次憲法改正を客観的に分析しています。',
-      ko: '역사가들은 건국의 아버지로서 그의 절대적 역할을 인정하는 동시에, 전후 경제 위기와 1974년 기근 및 1975년 제4차 개헌을 객관적 맥락에서 분석합니다.'
-    },
-    relatedPeople: {
-      en: ['Huseyn Shaheed Suhrawardy', 'A. K. Fazlul Huq', 'Maulana Abdul Hamid Khan Bhashani', 'Tajuddin Ahmad'],
-      bn: ['হোসেন শহীদ সোহরাওয়ার্দী', 'শেরে বাংলা এ. কে. ফজলুল হক', 'মওলানা আবদুল হামিদ খান ভাসানী', 'তাজউদ্দীন আহমদ'],
-      hi: ['हुसैन शहीद सुहरावर्दी', 'ए. के. फजलुल हक', 'मौलाना भशानी', 'ताजुद्दीन अहमद'],
-      es: ['Huseyn Shaheed Suhrawardy', 'A. K. Fazlul Huq', 'Maulana Bhashani', 'Tajuddin Ahmad'],
-      ru: ['Хусейн Шахид Сухраварди', 'А. К. Фазлул Хак', 'Маулана Бхашани', 'Таджуддин Ахмад'],
-      zh: ['侯赛因·沙希德·苏拉瓦底', '法兹勒·胡克', '毛拉纳·巴沙尼', '塔朱丁·艾哈迈德'],
-      ar: ['حسين شهيد سهروردي', 'فضل الحق', 'مولانا بهشاني', 'تاج الدين أحمد'],
-      fr: ['Huseyn Shaheed Suhrawardy', 'A. K. Fazlul Huq', 'Maulana Bhashani', 'Tajuddin Ahmad'],
-      pt: ['Huseyn Shaheed Suhrawardy', 'A. K. Fazlul Huq', 'Maulana Bhashani', 'Tajuddin Ahmad'],
-      de: ['Huseyn Shaheed Suhrawardy', 'A. K. Fazlul Huq', 'Maulana Bhashani', 'Tajuddin Ahmad'],
-      ja: ['フセイン・シャヒード・スフラワルディ', 'A.K.ファズルル・ハク', 'マウラナ・バシャニ', 'タジュディン・アフマド'],
-      ko: ['후세인 샤히드 수라와르디', 'A. K. 파즐룰 후크', '마울라나 바샤니', '타주딘 아흐마드']
-    },
-    relatedBooks: {
-      en: ['The Unfinished Memoirs (Oshomapto Atmojiboni)', 'The Prison Diaries (Karagarer Rojnamcha)', 'New China 1952 (Amar Dekha Naya Chin)'],
-      bn: ['অসমাপ্ত আত্মজীবনী', 'কারাগারের রোজনামচা', 'আমার দেখা নয়াচীন'],
-      hi: ['असमाप्त आत्मकथा', 'कारागारेर रोजनामचा', 'आमार देखा नयाचीन'],
-      es: ['Memorias Inconclusas', 'Diarios de Prisión', 'Nueva China 1952'],
-      ru: ['Неоконченные мемуары', 'Тюремные дневники', 'Новый Китай 1952'],
-      zh: ['《未完成的回忆录》', '《狱中日记》', '《我所见的新中国》'],
-      ar: ['المذكرات غير المكتملة', 'يوميات السجن', 'الصين الجديدة 1952'],
-      fr: ['Mémoires inachevés', 'Journaux de prison', 'La Nouvelle Chine 1952'],
-      pt: ['Memórias Inacabadas', 'Diários da Prisão', 'Nova China 1952'],
-      de: ['Unvollendete Memoiren', 'Gefängnistagebücher', 'Neues China 1952'],
-      ja: ['『未完の自伝』', '『獄中日記』', '『私の見た新中国』'],
-      ko: ['미완의 회고록', '옥중 일기', '내가 본 신중국']
-    },
-    relatedTopics: {
-      en: ['1971 Bangladesh Liberation War', 'Six-Point Movement', '1952 Language Movement', '7th March Speech'],
-      bn: ['১৯৭১ সালের মহান মুক্তিযুদ্ধ', 'ছয় দফা আন্দোলন', '১৯৫২ সালের ভাষা আন্দোলন', '৭ই মার্চের ভাষণ'],
-      hi: ['1971 बांग्लादेश मुक्ति संग्राम', 'छह-सूत्री आंदोलन', '1952 भाषा आंदोलन', '7 मार्च का भाषण'],
-      es: ['Guerra de Liberación de 1971', 'Movimiento de los Seis Puntos', 'Movimiento por la Lengua de 1952', 'Discurso del 7 de Marzo'],
-      ru: ['Война за независимость Бангладеш 1971', 'Движение шести пунктов', 'Движение за бенгальский язык 1952', 'Речь 7 марта'],
-      zh: ['1971年孟加拉国解放战争', '六点运动', '1952年语言运动', '3月7日历史演说'],
-      ar: ['حرب تحرير بنغلاديش 1971', 'حركة النقاط الست', 'حركة اللغة 1952', 'خطاب 7 مارس'],
-      fr: ['Guerre de libération de 1971', 'Mouvement des Six Points', 'Mouvement pour la langue de 1952', 'Discours du 7 mars'],
-      pt: ['Guerra de Libertação de 1971', 'Movimento dos Seis Pontos', 'Movimento pela Língua de 1952', 'Discurso de 7 de Março'],
-      de: ['Befreiungskrieg 1971', 'Sechs-Punkte-Bewegung', 'Sprachbewegung 1952', 'Rede vom 7. März'],
-      ja: ['1971年バングラデシュ独立戦争', '6項目運動', '1952年言語運動', '3月7日の演説'],
-      ko: ['1971년 방글라데시 독립전쟁', '6개항 운동', '1952년 언어 운동', '3월 7일 연설']
-    },
-    sources: [
-      {
-        title: 'The Unfinished Memoirs (অসমাপ্ত আত্মজীবনী)',
-        authorOrOrg: 'Sheikh Mujibur Rahman (The University Press Limited / Oxford University Press)',
-        year: '2012'
-      },
-      {
-        title: 'Memory of the World Register: The Historic 7th March Speech',
-        authorOrOrg: 'UNESCO',
-        year: '2017'
-      }
-    ]
-  },
-
-  // ===========================================================================
-  // 3. RABINDRANATH TAGORE (Writer / Philosopher / Educator / Polymath)
-  // ===========================================================================
   'pers-tagore': {
     archetype: 'writer',
     whyImportant: {
@@ -853,14 +450,14 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
       ],
       bn: [
         'গীতাঞ্জলি (১৯১০–১৯১২) — স্রষ্টার প্রতি ভক্তি ও মানবপ্রেমের কাব্যগ্রন্থ, যার জন্য ১৯১৩ সালে সাহিত্যে নোবেল পুরস্কার লাভ করেন।',
-        'গল্পগুচ্ছ — বাংলার গ্রামীণ জীবন ও সাধারণ মানুষের সুখ-দুঃখ নিয়ে রচিত ৮০টিরও বেশি কালজয়ী ছোটগল্পের সংকলন।',
+        'গল্পগুচ্ছ — বাংলার গ্রামীণ জীবন ও সাধারণ মানুষের সুখ-দুঃখ নিয়ে রচিত ৮০টিরও বেশি জনপ্রিয় ছোটগল্পের সংকলন।',
         'উপন্যাস (গোরা, ঘরে-বাইরে, চোখের বালি, শেষের কবিতা) — সমাজ, রাজনীতি ও মানুষের মনের গভীর অনুভূতির চমৎকার বিশ্লেষণ।',
         'রবীন্দ্রসঙ্গীত (২,২০০-এর বেশি গান) — বাংলাদেশের "আমার সোনার বাংলা" ও ভারতের "জনগণমন" এই দুই স্বাধীন দেশের জাতীয় সঙ্গীতসহ বিশাল গানের ভাণ্ডার।',
         'বিশ্বভারতী বিশ্ববিদ্যালয় (১৯২১) — শান্তিনিকেতনে প্রকৃতির সান্নিধ্যে পূর্ব ও পশ্চিম বিশ্বের জ্ঞানচর্চার মিলনকেন্দ্র।'
       ],
       hi: [
-        'गीतांजलि (1910/1912) — अमर काव्य संग्रह जिसके लिए 1913 में साहित्य का नोबेल पुरस्कार मिला',
-        'गल्पगुच्छ — ग्रामीण बंगाल के सामान्य जनजीवन पर आधारित 80 से अधिक कालजयी कहानियाँ',
+        'गीतांजलि (1910/1912) — प्रसिद्ध काव्य संग्रह जिसके लिए 1913 में साहित्य का नोबेल पुरस्कार मिला',
+        'गल्पगुच्छ — ग्रामीण बंगाल के सामान्य जनजीवन पर आधारित 80 से अधिक चर्चित कहानियाँ',
         'उपन्यास (गोरा, घरे-बाइरे, चोखेर बाली) — समाज, राष्ट्रवाद और मानवीय संवेदनाओं का गहरा विश्लेषण',
         'रबींद्र संगीत (2,200+ गीत) — भारत और बांग्लादेश दोनों देशों के राष्ट्रगान सहित विशाल संगीत धरोहर',
         'विश्वभारती विश्वविद्यालय (1921) — शांतिनिकेतन में प्रकृति के बीच पूर्व और पश्चिम के ज्ञान का संगम'
@@ -1459,7 +1056,7 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
       }
     ],
     societalImpact: {
-      en: 'Every solar panel (photoelectric effect), laser (stimulated emission, 1917), and satellite navigation system (relativity) relies directly on Einstein\'s papers. Culturally, his name became the universal synonym for human genius.',
+      en: 'Every solar panel (photoelectric effect), laser (stimulated emission, 1917), and satellite navigation system (relativity) relies directly on Einstein\'s papers. Culturally, his name became widely associated with original scientific thought.',
       bn: 'আজকের সোলার প্যানেল, লেজার প্রযুক্তি, মহাকাশ গবেষণা এবং জিপিএস নেভিগেশন সরাসরি আইনস্টাইনের তত্ত্বের ফসল। বিজ্ঞানের গণ্ডি পেরিয়ে তিনি বিশ্বশান্তি ও মানবিক অধিকারের প্রতীক হয়ে উঠেছিলেন।',
       hi: 'आज के सोलर पैनल, लेजर तकनीक और जीपीएस उपग्रह सीधे आइंस्टीन के शोध पर आधारित हैं।',
       es: 'Los paneles solares, los láseres y el GPS funcionan gracias a sus ecuaciones, convirtiéndolo en el icono universal de la ciencia.',
@@ -1474,7 +1071,7 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
     },
     relevanceToday: {
       en: 'A century after his predictions, scientists detected Gravitational Waves (2015) and photographed Black Holes (2019)—confirming Einstein\'s equations remain the gold standard for understanding the universe.',
-      bn: 'তাঁর ভবিষ্যদ্বাণীর ১০০ বছর পর ২০১৫ সালে মহাকর্ষীয় তরঙ্গ শনাক্ত হওয়া এবং ২০১৯ সালে ব্ল্যাকহোলের প্রথম ছবি তোলা প্রমাণ করেছে যে মহাবিশ্বকে বোঝার ক্ষেত্রে আইনস্টাইনের সমীকরণ আজও অপ্রতিদ্বন্দ্বী।',
+      bn: 'তাঁর ভবিষ্যদ্বাণীর ১০০ বছর পর ২০১৫ সালে মহাকর্ষীয় তরঙ্গ শনাক্ত হওয়া এবং ২০১৯ সালে ব্ল্যাকহোলের প্রথম ছবি তোলা প্রমাণ করেছে যে মহাবিশ্বকে বোঝার ক্ষেত্রে আইনস্টাইনের সমীকরণ আজও অত্যন্ত নির্ভুল।',
       hi: 'उनकी भविष्यवाणी के 100 साल बाद गुरुत्वाकर्षण तरंगों (2015) और ब्लैक होल (2019) की पुष्टि ने साबित किया कि उनके समीकरण आज भी अचूक हैं।',
       es: 'La detección de ondas gravitacionales (2015) y las imágenes de agujeros negros (2019) confirmaron sus predicciones un siglo después.',
       ru: 'Открытие гравитационных волн (2015) и первые снимки черных дыр (2019) блестяще подтвердили его правоту век спустя.',
@@ -1714,7 +1311,7 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
     coreIdeas: {
       en: [
         'Science for the Common Person: Used rocket-grade carbon composites to reduce prosthetic leg braces for disabled children from 4 kg to 400 grams.',
-        'Empowering Youth ("Ignited Minds"): Taught that the greatest resource on Earth is the ignited mind of the youth.',
+        'Empowering Youth ("Ignited Minds"): Taught that a vital resource for any nation is the ignited mind of the youth.',
         'Accountable Leadership: Learned from mentor Satish Dhawan that a true leader absorbs failure personally and shares success with the team.'
       ],
       bn: [
@@ -1812,7 +1409,7 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
         year: '1997',
         event: {
           en: 'Conferred the Bharat Ratna, India\'s highest civilian decoration, for his contribution to science and engineering.',
-          bn: 'বিজ্ঞান ও প্রযুক্তিতে অনন্য অবদানের জন্য ভারতের সর্বোচ্চ বেসামরিক সম্মাননা "ভারত রত্ন" লাভ করেন।',
+          bn: 'বিজ্ঞান ও প্রযুক্তিতে উল্লেখযোগ্য অবদানের জন্য ভারতের সর্বোচ্চ বেসামরিক সম্মাননা "ভারত রত্ন" লাভ করেন।',
           hi: 'विज्ञान और इंजीनियरिंग में योगदान के लिए भारत के सर्वोच्च नागरिक सम्मान "भारत रत्न" से सम्मानित किए गए।',
           es: 'Recibió el Bharat Ratna, la máxima condecoración civil de la India, por su labor científica.',
           ru: 'Награжден высшей гражданской наградой Индии «Бхарат Ратна» за вклад в науку и технику.',
@@ -1858,7 +1455,7 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
       ko: '첨단 연구소와 농촌 교실을 연결하며 생애 동안 2천만 명 이상의 학생들과 직접 소통하여 과학의 꿈을 일깨웠습니다.'
     },
     relevanceToday: {
-      en: 'His life remains a timeless blueprint for how humble beginnings, ethical simplicity, and indigenous innovation can uplift developing nations.',
+      en: 'His life remains a lasting blueprint for how humble beginnings, ethical simplicity, and indigenous innovation can uplift developing nations.',
       bn: 'অতি সাধারণ ও দরিদ্র পরিবার থেকে উঠে এসে সততা, অনাড়ম্বর জীবন এবং কঠোর পরিশ্রমের মাধ্যমে কীভাবে দেশ ও মানবতার সেবা করা যায়—তাঁর জীবন আজও তার উজ্জ্বলতম আদর্শ।',
       hi: 'सादगी, ईमानदारी और स्वदेशी नवाचार से कैसे एक विकासशील देश को आगे बढ़ाया जा सकता है—उनका जीवन आज भी इसका सर्वोत्तम उदाहरण है।',
       es: 'Su vida sigue siendo un ejemplo de cómo la humildad, la ética y la innovación propia pueden transformar una nación.',

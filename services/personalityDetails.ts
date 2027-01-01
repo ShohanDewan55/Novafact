@@ -30,7 +30,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       en: 'Fearless, open-hearted, and deeply empathetic. Shaped by his service in the British Indian Army (49th Bengalee Regiment) during World War I, he stood firmly against injustice and treated people of all faiths as equals.'
     },
     mainWork: {
-      bn: 'মাত্র বাইশ বছরের সক্রিয় সাহিত্যজীবনে তিনি কবিতা, গান, উপন্যাস, নাটক ও সাংবাদিকতায় অসাধারণ প্রতিভার স্বাক্ষর রাখেন। বিশেষ করে "ধূমকেতু" (১৯২২) ও "লাঙল" (১৯২৫) পত্রিকা পরিচালনার মাধ্যমে তিনি সাধারণ মানুষের মনে স্বাধীনতার আকাঙ্ক্ষা জাগিয়ে তোলেন।',
+      bn: 'মাত্র বাইশ বছরের সক্রিয় সাহিত্যজীবনে তিনি কবিতা, গান, উপন্যাস, নাটক ও সাংবাদিকতায় গভীর প্রতিভার স্বাক্ষর রাখেন। বিশেষ করে "ধূমকেতু" (১৯২২) ও "লাঙল" (১৯২৫) পত্রিকা পরিচালনার মাধ্যমে তিনি সাধারণ মানুষের মনে স্বাধীনতার আকাঙ্ক্ষা জাগিয়ে তোলেন।',
       en: 'Led anti-colonial resistance through poetry and fearless journalism ("Dhumketu", "Langal") while transforming Bengali music by composing over 3,000 songs ("Nazrul Geeti").'
     },
     achievements: {
@@ -49,50 +49,11 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
     },
     challengesAndCriticisms: {
       bn: 'শৈশবে বাবাকে হারিয়ে চরম দারিদ্র্যের কারণে তাঁকে লেটো গানের দলে এবং রুটির দোকানে কাজ করে জীবিকা চালাতে হয়। পরবর্তীতে বিদ্রোহী লেখার কারণে ব্রিটিশ সরকার তাঁর পাঁচটি বই নিষিদ্ধ করে এবং তাঁকে কারাবরণ করতে হয়। পাশাপাশি অসাম্প্রদায়িক ও প্রথাবিরোধী লেখার কারণে হিন্দু ও মুসলিম উভয় সম্প্রদায়ের রক্ষণশীলদের তীব্র সমালোচনার মুখে তাঁকে পড়তে হয় এবং প্রিয় শিশুপুত্র বুলবুলের অকালমৃত্যু ও আজীবন আর্থিক অনটন তাঁর ব্যক্তিগত জীবনকে গভীর বেদনায় ভরে তোলে।',
-      en: 'Losing his father early, he worked in a folk theater troupe and a bakery to survive. British authorities banned five of his books and imprisoned him for sedition, during which he held a 40-day hunger strike. He also faced criticism from orthodox groups for his non-sectarian writings, endured severe poverty, and suffered the tragic death of his young son Bulbul.'
+      en: 'Losing his father early, he worked in a folk theater troupe and a bakery to survive. British authorities banned five of his books and imprisoned him for sedition, during which he held a hunger strike (sources vary between 39 and 40 days). He also faced criticism from orthodox groups for his non-sectarian writings, endured severe poverty, and suffered the tragic death of his young son Bulbul.'
     },
     legacy: {
-      bn: 'অন্যায়ের প্রতিবাদ এবং সব ধর্মের মানুষের মিলনের প্রতীক হিসেবে তিনি সবসময় মানুষের হৃদয়ে বেঁচে থাকবেন। তাঁর লেখা বিখ্যাত "চল্‌ চল্‌ চল্‌" (১৯২৮) গানটি বাংলাদেশের জাতীয় রণসঙ্গীত।',
-      en: 'Remembered worldwide as a timeless voice against injustice and religious division. His famous song "Chol Chol Chol" (1928) is the official military marching song of Bangladesh.'
-    }
-  },
-
-  'pers-bangabandhu': {
-    biodata: {
-      lifespan: { bn: '১৭ মার্চ ১৯২০ – ১৫ আগস্ট ১৯৭৫ (৫৫ বছর)', en: '17 March 1920 – 15 August 1975 (55 Years)' },
-      profession: { bn: 'রাজনৈতিক নেতা ও প্রধান স্থপতি', en: 'Political Leader & Founding Father' },
-      nationality: { bn: 'বাংলাদেশী', en: 'Bangladeshi' },
-      keyContribution: { bn: 'স্বাধীন বাংলাদেশ গঠনে নেতৃত্ব ও ঐতিহাসিক ৭ই মার্চের ভাষণ', en: 'Independence of Bangladesh & Historic 7th March Speech' }
-    },
-    personalityTraits: {
-      bn: 'তিনি ছিলেন অত্যন্ত সাহসী, দরদি ও সাধারণ মানুষের খুব কাছের একজন নেতা। গ্রামের সাধারণ কর্মীদেরও তিনি নাম ধরে ডাকতেন, দুর্ভিক্ষের সময় নিজের খাবার ক্ষুধার্তদের ভাগ করে দিতেন এবং তাঁর বজ্রকণ্ঠের বক্তৃতা মুহূর্তেই লাখো মানুষকে ঐক্যবদ্ধ করতে পারত।',
-      en: 'Deeply compassionate, fearless, and intimately connected to ordinary people. He remembered grassroots workers by name, shared his own food during famines, and spoke in a warm, resonant voice that moved millions.'
-    },
-    mainWork: {
-      bn: 'ছাত্রজীবন থেকেই তিনি সাধারণ মানুষের অধিকার ও গণতান্ত্রিক রাজনীতির পক্ষে সোচ্চার ছিলেন। নিয়মতান্ত্রিক রাজনীতির পথ ধরে ধাপে ধাপে জনমত গঠন করে তিনি পূর্ব বাংলার স্বাধিকার আন্দোলনকে চূড়ান্ত স্বাধীনতার লক্ষ্যে পৌঁছে দেন।',
-      en: 'Dedicated his entire life to the democratic and economic rights of Bengalis—from the 1952 Language Movement and the 1966 Six-Point Charter of Autonomy to leading the 1970 election landslide and the 1971 Liberation War.'
-    },
-    achievements: {
-      bn: [
-        '১৯৬৬ সালে বাঙালির অর্থনৈতিক ও রাজনৈতিক মুক্তির সনদ "ছয় দফা" দাবি পেশ করেন',
-        '১৯৭১ সালের ৭ই মার্চ রেসকোর্স ময়দানে ঐতিহাসিক ভাষণ দেন, যা ২০১৭ সালে ইউনেস্কোর বিশ্ব প্রামাণ্য ঐতিহ্য হিসেবে স্বীকৃতি পায়',
-        'স্বদেশ প্রত্যাবর্তনের মাত্র দশ মাসের মাথায় ১৯৭২ সালে স্বাধীন দেশের সংবিধান প্রণয়ন করেন',
-        '১৯৭৩ সালে জুলিও কুরি শান্তি পদক লাভ করেন এবং ১৯৭৪ সালে জাতিসংঘের সাধারণ পরিষদে প্রথম বাংলায় ভাষণ দেন'
-      ],
-      en: [
-        'Formulated the 1966 Six-Point Movement, the "Magna Carta" of Bengali economic and political autonomy',
-        'Delivered the historic 7th March 1971 Speech (inscribed in UNESCO\'s Memory of the World Register in 2017)',
-        'Enacted Bangladesh\'s secular, democratic Constitution in 1972 within just ten months of return',
-        'Awarded the Joliot-Curie Medal of Peace in 1973 and delivered the first Bengali speech at the UN General Assembly in 1974'
-      ]
-    },
-    challengesAndCriticisms: {
-      bn: 'জনগণের অধিকারের জন্য লড়াই করতে গিয়ে তিনি জীবনের ৪,৬৮২ দিন (প্রায় ১৩ বছর) পাকিস্তানের কারাগারে কাটিয়েছেন এবং ১৯৬৮ সালের আগরতলা মামলা ও ১৯৭১ সালে সামরিক আদালতে দুবার ফাঁসির আদেশের মুখোমুখি হয়েছেন। তবুও কোনো ভয়ভীতি বা প্রলোভনের কাছে তিনি কখনো মাথানত করেননি। ১৯৭৫ সালের ১৫ আগস্ট এক সামরিক অভ্যুত্থানে তিনি সপরিবারে নিহত হন।',
-      en: 'Spent 4,682 days (nearly 13 years) in Pakistani prisons and faced death sentences in the 1968 Agartala case and 1971 treason trial. After independence, he confronted a war-ruined economy, the 1974 famine, and political criticism over the 1975 Fourth Amendment (BAKSHAL) before his assassination on 15 August 1975.'
-    },
-    legacy: {
-      bn: 'স্বাধীন বাংলাদেশের প্রতিষ্ঠাতা এবং মানুষের আত্মমর্যাদা ও স্বাধীনতার প্রতীক হিসেবে তিনি বিশ্বে সমাদৃত। ২০০৪ সালে বিবিসির এক জরিপে তিনি "সর্বকালের সর্বশ্রেষ্ঠ বাঙালি" নির্বাচিত হন।',
-      en: 'Honored across world history as the Founding Father of Bangladesh and an enduring global symbol of national self-determination. In a 2004 BBC listener poll, he was voted the "Greatest Bengali of All Time".'
+      bn: 'অন্যায়ের প্রতিবাদ এবং সব ধর্মের মানুষের মিলনের প্রতীক হিসেবে তিনি সবসময় মানুষের হৃদয়ে বেঁচে থাকবেন।',
+      en: 'Remembered worldwide as a lasting voice against injustice and religious division. His famous song "Chol Chol Chol" (1928) is the official military marching song of Bangladesh.'
     }
   },
 
@@ -116,13 +77,13 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
         '১৯১৩ সালে "গীতাঞ্জলি" কাব্যগ্রন্থের জন্য এশিয়ার প্রথম ব্যক্তি হিসেবে সাহিত্যে নোবেল পুরস্কার অর্জন',
         'ইতিহাসের একমাত্র ব্যক্তি যাঁর লেখা গান দুটি স্বাধীন দেশের জাতীয় সঙ্গীত (বাংলাদেশের "আমার সোনার বাংলা" ও ভারতের "জনগণমন")',
         '১৯১৯ সালে জালিয়ানওয়ালাবাগ হত্যাকাণ্ডের প্রতিবাদে ব্রিটিশ সরকারের দেওয়া "নাইটহুড" উপাধি বর্জন',
-        'নোবেল পুরস্কারের অর্থ দিয়ে নওগাঁর পতিসরে দরিদ্র কৃষকদের মহাজনি ঋণের হাত থেকে বাঁচাতে কৃষি ব্যাংক স্থাপন'
+        '১৯০৫–১৯০৬ সালে নওগাঁর পতিসরে দরিদ্র কৃষকদের ঋণের হাত থেকে বাঁচাতে কৃষি ব্যাংক স্থাপন, যা পরে নোবেল পুরস্কারের অর্থেও সহায়তা পায়'
       ],
       en: [
         'First non-European and first Asian to win the Nobel Prize in Literature (1913) for "Gitanjali"',
         'Only person in history to compose the national anthems of two sovereign countries (Bangladesh and India)',
-        'Renounced his British Knighthood in May 1919 in protest against the Jallianwala Bagh massacre',
-        'Endowed his Nobel Prize money into an agricultural cooperative bank in Patisar to free poor farmers from loan sharks'
+        'Renounced his British Knighthood in 1919 in protest against the Jallianwala Bagh massacre',
+        'Established the Patisar agricultural bank (1905–1906) for poor farmers, later supported with Nobel Prize funds'
       ]
     },
     challengesAndCriticisms: {
@@ -179,7 +140,7 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
       lifespan: { bn: '১৫ অক্টোবর ১৯৩১ – ২৭ জুলাই ২০১৫ (৮৩ বছর)', en: '15 October 1931 – 27 July 2015 (83 Years)' },
       profession: { bn: 'মহাকাশ বিজ্ঞানী ও ভারতের ১১তম রাষ্ট্রপতি', en: 'Aerospace Scientist & 11th President of India' },
       nationality: { bn: 'ভারতীয়', en: 'Indian' },
-      keyContribution: { bn: 'রকেট ও ক্ষেপণাস্ত্র প্রযুক্তি বিকাশ এবং তরুণ সমাজকে অনুপ্রাণিত করা', en: 'Satellite Launch Vehicles, Missile Technology & Youth Inspiration' }
+      keyContribution: { bn: 'রকেট ও ক্ষেপণাস্ত্র প্রযুক্তি বিকাশ এবং তরুণ সমাজকে প্রেরণা দেওয়া', en: 'Satellite Launch Vehicles, Missile Technology & Youth Inspiration' }
     },
     personalityTraits: {
       bn: 'তিনি ছিলেন অত্যন্ত বিনয়ী, সাদাসিধে ও শিক্ষার্থীদের প্রতি নিবেদিতপ্রাণ মানুষ। ভারতের রাষ্ট্রপতি হয়েও তিনি খুবই সাধারণ জীবনযাপন করতেন; তাঁর নিজস্ব কোনো বাড়ি বা বিলাসবহুল সম্পত্তি ছিল না এবং আজীবন তিনি নিজেকে একজন শিক্ষক হিসেবে পরিচয় দিতেই সবচেয়ে বেশি ভালোবাসতেন।',
@@ -187,20 +148,20 @@ export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
     },
     mainWork: {
       bn: 'ভারতের মহাকাশ গবেষণা ও প্রতিরক্ষা প্রযুক্তিকে পরনির্ভরশীলতা থেকে মুক্ত করে নিজস্ব ভিত্তির ওপর দাঁড় করানোয় তিনি মূল নেতৃত্ব দেন। পাশাপাশি মহাকাশ গবেষণার উন্নত প্রযুক্তিকে তিনি সাধারণ মানুষের স্বল্পমূল্যের চিকিৎসা ও গ্রামীণ উন্নয়নে প্রয়োগ করেন।',
-      en: 'Directed India\'s first indigenous satellite launch vehicle (SLV-III), led national aerospace and defense programs, co-invented low-cost heart stents and 400g carbon leg braces for polio-affected children, and served as the 11th President of India.'
+      en: 'Directed India\'s first indigenous satellite launch vehicle (SLV-III), led national aerospace and defense programs, collaborated on low-cost heart stents and lightweight 300–400g calipers for polio-affected children, and served as the 11th President of India.'
     },
     achievements: {
       bn: [
         '১৯৮০ সালের ১৮ জুলাই ভারতের নিজস্ব রকেটের মাধ্যমে মহাকাশে সফলভাবে "রোহিণী" উপগ্রহ স্থাপন করেন',
-        'হৃদরোগীদের জন্য স্বল্পমূল্যের "কালাম-রাজু স্টেন্ট" (১৯৯৪) এবং প্রতিবন্ধী শিশুদের জন্য মাত্র ৪০০ গ্রাম ওজনের হালকা কৃত্রিম পায়ের ব্রেস তৈরি করেন',
+        'হৃদরোগীদের জন্য স্বল্পমূল্যের "কালাম-রাজু স্টেন্ট" (সূত্রভেদে ১৯৯৪–১৯৯৮) এবং প্রতিবন্ধী শিশুদের জন্য প্রায় ৩০০–৪০০ গ্রাম ওজনের হালকা কৃত্রিম পায়ের ব্রেস তৈরিতে সহায়তা করেন',
         'বিজ্ঞান ও প্রযুক্তিতে অবদানের জন্য ১৯৯৭ সালে ভারতের সর্বোচ্চ বেসামরিক সম্মাননা "ভারত রত্ন" অর্জন করেন',
-        '২০০২ থেকে ২০০৭ সাল পর্যন্ত ভারতের ১১তম রাষ্ট্রপতি ("জনগণের রাষ্ট্রপতি") ছিলেন এবং দুই কোটিরও বেশি শিক্ষার্থীর সাথে সরাসরি কথা বলে তাদের অনুপ্রাণিত করেন'
+        '২০০২ থেকে ২০০৭ সাল পর্যন্ত ভারতের ১১তম রাষ্ট্রপতি ছিলেন এবং অসংখ্য শিক্ষার্থীর সাথে সরাসরি কথা বলে তাদের উৎসাহ দিয়েছেন'
       ],
       en: [
         'Placed the Rohini satellite into orbit on 18 July 1980 as Project Director of SLV-III',
-        'Developed the Kalam-Raju low-cost coronary stent (1994) and 400-gram carbon prosthetic calipers for disabled children',
+        'Collaborated on the Kalam-Raju low-cost coronary stent (dated 1994–1998 across sources) and 300–400g prosthetic calipers for children with polio',
         'Conferred India\'s highest civilian honor, the Bharat Ratna, in 1997',
-        'Served as the 11th President of India (2002–2007) and personally interacted with over 20 million students'
+        'Served as the 11th President of India (2002–2007) and spoke widely with students across the country'
       ]
     },
     challengesAndCriticisms: {

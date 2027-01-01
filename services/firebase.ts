@@ -42,10 +42,26 @@ try {
 // Global interceptor for unhandled Firestore quota warnings to keep UI clean and switch to offline
 if (typeof window !== 'undefined') {
   const originalConsoleError = console.error;
+  const safeArgToString = (a: any): string => {
+    if (typeof a === 'object' && a !== null) {
+      if (typeof a.message === 'string' && a.message) return a.message;
+      if (typeof a.stack === 'string' && a.stack) return a.stack;
+      try {
+        return JSON.stringify(a);
+      } catch {
+        return Object.prototype.toString.call(a);
+      }
+    }
+    return String(a);
+  };
+
   console.error = (...args: any[]) => {
-    const errorStr = args
-      .map(a => (typeof a === 'object' && a !== null ? (a.message || a.stack || JSON.stringify(a)) : String(a)))
-      .join(' ');
+    let errorStr = '';
+    try {
+      errorStr = args.map(safeArgToString).join(' ');
+    } catch {
+      errorStr = '';
+    }
 
     if (
       errorStr.includes('resource-exhausted') ||

@@ -1,7 +1,6 @@
 import { doc, getDoc, setDoc, updateDoc, serverTimestamp, FieldValue, onSnapshot, disableNetwork } from 'firebase/firestore';
 import { db, auth } from './firebase';
 import type { User, HistoryData, Fact, Language, FactReadStats } from '../types';
-import { DEFAULT_CUSTOM_FACTS } from './initialContent';
 
 const getAuthHeader = async (): Promise<Record<string, string>> => {
     const currentUser = auth.currentUser;
@@ -79,9 +78,27 @@ const sanitizeFact = (fact: Fact): Fact => {
     return cleanFact;
 };
 
-const DEFAULT_FACTS_MAP = new Map<string, Fact>(
-    DEFAULT_CUSTOM_FACTS.map(f => [f.id, f])
-);
+let defaultFactsPromise: Promise<Fact[]> | null = null;
+let cachedDefaultFacts: Fact[] | null = null;
+let cachedDefaultFactsMap: Map<string, Fact> | null = null;
+
+const getDefaultFacts = async (): Promise<Fact[]> => {
+    if (cachedDefaultFacts) return cachedDefaultFacts;
+    if (!defaultFactsPromise) {
+        defaultFactsPromise = import('./initialContent').then((mod) => {
+            cachedDefaultFacts = mod.DEFAULT_CUSTOM_FACTS;
+            cachedDefaultFactsMap = new Map<string, Fact>(mod.DEFAULT_CUSTOM_FACTS.map(f => [f.id, f]));
+            return mod.DEFAULT_CUSTOM_FACTS;
+        });
+    }
+    return defaultFactsPromise;
+};
+
+const getDefaultFactsMap = async (): Promise<Map<string, Fact>> => {
+    if (cachedDefaultFactsMap) return cachedDefaultFactsMap;
+    await getDefaultFacts();
+    return cachedDefaultFactsMap || new Map<string, Fact>();
+};
 
 const estimateJsonBytes = (obj: unknown): number => {
     try {
@@ -98,9 +115,9 @@ const estimateJsonBytes = (obj: unknown): number => {
  * Built-in facts (books, personalities, default facts) are stored as lightweight references
  * and automatically rehydrated from DEFAULT_CUSTOM_FACTS when read back.
  */
-const compactFactForFirestore = (fact: Fact): Fact => {
+const compactFactForFirestore = (fact: Fact, defaultFactsMap: Map<string, Fact>): Fact => {
     const clean = sanitizeFact(fact);
-    const isBuiltIn = DEFAULT_FACTS_MAP.has(clean.id);
+    const isBuiltIn = defaultFactsMap.has(clean.id) || clean.id.startsWith('pers-') || clean.id.startsWith('book-');
 
     if (isBuiltIn) {
         const minimal: Fact = {
@@ -140,9 +157,9 @@ const compactFactForFirestore = (fact: Fact): Fact => {
     return compacted;
 };
 
-const rehydrateFactFromDefaults = (fact: Fact): Fact => {
+const rehydrateFactFromDefaults = (fact: Fact, defaultFactsMap: Map<string, Fact>): Fact => {
     if (!fact || !fact.id) return fact;
-    const builtIn = DEFAULT_FACTS_MAP.get(fact.id);
+    const builtIn = defaultFactsMap.get(fact.id);
     if (!builtIn) return fact;
     return {
         ...builtIn,
@@ -159,14 +176,14 @@ const rehydrateFactFromDefaults = (fact: Fact): Fact => {
     };
 };
 
-const compactHistoryForFirestore = (history: HistoryData, maxBytes = 400000): HistoryData => {
+const compactHistoryForFirestore = (history: HistoryData, defaultFactsMap: Map<string, Fact>, maxBytes = 400000): HistoryData => {
     const compacted: HistoryData = {};
     const MAX_ITEMS_PER_CATEGORY = 25;
 
     for (const category in history) {
         if (Object.prototype.hasOwnProperty.call(history, category)) {
             const list = Array.isArray(history[category]) ? history[category] : [];
-            compacted[category] = list.slice(-MAX_ITEMS_PER_CATEGORY).map(compactFactForFirestore);
+            compacted[category] = list.slice(-MAX_ITEMS_PER_CATEGORY).map(f => compactFactForFirestore(f, defaultFactsMap));
         }
     }
 
@@ -187,8 +204,8 @@ const compactHistoryForFirestore = (history: HistoryData, maxBytes = 400000): Hi
     return compacted;
 };
 
-const compactFavoritesForFirestore = (favorites: Fact[], maxBytes = 250000): Fact[] => {
-    let compacted = (Array.isArray(favorites) ? favorites : []).slice(-100).map(compactFactForFirestore);
+const compactFavoritesForFirestore = (favorites: Fact[], defaultFactsMap: Map<string, Fact>, maxBytes = 250000): Fact[] => {
+    let compacted = (Array.isArray(favorites) ? favorites : []).slice(-100).map(f => compactFactForFirestore(f, defaultFactsMap));
     while (compacted.length > 1 && estimateJsonBytes(compacted) > maxBytes) {
         compacted = compacted.slice(1);
     }
@@ -287,8 +304,9 @@ class FirestoreService {
     }
 
     async getCustomFacts(): Promise<Fact[]> {
+        const defaultFacts = await getDefaultFacts();
         if (isQuotaExceeded) {
-            return DEFAULT_CUSTOM_FACTS;
+            return defaultFacts;
         }
         try {
             const { collection, getDocs } = await import('firebase/firestore');
@@ -325,7 +343,7 @@ class FirestoreService {
             }
 
             // Start with initial default facts
-            const combinedList: Fact[] = [...DEFAULT_CUSTOM_FACTS];
+            const combinedList: Fact[] = [...defaultFacts];
 
             // Merge or override with Firestore facts
             firestoreFactsMap.forEach((f, id) => {
@@ -343,7 +361,7 @@ class FirestoreService {
             return combinedList.filter(f => !deletedIds.has(f.id));
         } catch (error) {
             logFirestoreError("fetching custom facts", error);
-            return DEFAULT_CUSTOM_FACTS;
+            return defaultFacts;
         }
     }
 
@@ -467,20 +485,35 @@ class FirestoreService {
     }
 
     async getUserData(uid: string): Promise<{ history: HistoryData, favorites: Fact[], factReadStats: FactReadStats, readItemIds?: string[] } | null> {
-        const rehydrateHistory = (rawHist: HistoryData): HistoryData => {
+        const hasBuiltInCandidate = (rawHist: HistoryData, rawFavs: Fact[]): boolean => {
+            if (Array.isArray(rawFavs) && rawFavs.some(f => f?.id?.startsWith('pers-') || f?.id?.startsWith('book-'))) {
+                return true;
+            }
+            if (rawHist && typeof rawHist === 'object') {
+                for (const cat in rawHist) {
+                    const list = rawHist[cat];
+                    if (Array.isArray(list) && list.some(f => f?.id?.startsWith('pers-') || f?.id?.startsWith('book-'))) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+
+        const rehydrateHistory = (rawHist: HistoryData, defaultFactsMap: Map<string, Fact>): HistoryData => {
             const hydrated: HistoryData = {};
             if (rawHist && typeof rawHist === 'object') {
                 for (const cat in rawHist) {
                     if (Object.prototype.hasOwnProperty.call(rawHist, cat) && Array.isArray(rawHist[cat])) {
-                        hydrated[cat] = rawHist[cat].map(rehydrateFactFromDefaults);
+                        hydrated[cat] = rawHist[cat].map(f => rehydrateFactFromDefaults(f, defaultFactsMap));
                     }
                 }
             }
             return hydrated;
         };
 
-        const rehydrateFavorites = (rawFavs: Fact[]): Fact[] => {
-            return Array.isArray(rawFavs) ? rawFavs.map(rehydrateFactFromDefaults) : [];
+        const rehydrateFavorites = (rawFavs: Fact[], defaultFactsMap: Map<string, Fact>): Fact[] => {
+            return Array.isArray(rawFavs) ? rawFavs.map(f => rehydrateFactFromDefaults(f, defaultFactsMap)) : [];
         };
 
         try {
@@ -502,10 +535,14 @@ class FirestoreService {
                         ? data.readItemIds.filter((id: unknown): id is string => typeof id === 'string')
                         : undefined;
 
+                    const defaultFactsMap = hasBuiltInCandidate(rawHistory, rawFavorites)
+                        ? await getDefaultFactsMap()
+                        : (cachedDefaultFactsMap || new Map<string, Fact>());
+
                     // If existing Firestore document has bloated history/favorites from before compaction, shrink it immediately
                     if (estimateJsonBytes(rawHistory) > 300000 || estimateJsonBytes(rawFavorites) > 200000) {
-                        const compactedHist = compactHistoryForFirestore(rawHistory);
-                        const compactedFavs = compactFavoritesForFirestore(rawFavorites);
+                        const compactedHist = compactHistoryForFirestore(rawHistory, defaultFactsMap);
+                        const compactedFavs = compactFavoritesForFirestore(rawFavorites, defaultFactsMap);
                         setDoc(
                             docRef,
                             { history: compactedHist, favorites: compactedFavs },
@@ -514,15 +551,15 @@ class FirestoreService {
                     }
 
                     const result = {
-                        history: rehydrateHistory(rawHistory),
-                        favorites: rehydrateFavorites(rawFavorites),
+                        history: rehydrateHistory(rawHistory, defaultFactsMap),
+                        favorites: rehydrateFavorites(rawFavorites, defaultFactsMap),
                         factReadStats: stats,
                         readItemIds,
                     };
                     // Sync compacted version to local storage so localStorage quota isn't exceeded either
                     try {
-                        localStorage.setItem(`novafact_local_history_${uid}`, JSON.stringify(compactHistoryForFirestore(result.history)));
-                        localStorage.setItem(`novafact_local_favorites_${uid}`, JSON.stringify(compactFavoritesForFirestore(result.favorites)));
+                        localStorage.setItem(`novafact_local_history_${uid}`, JSON.stringify(compactHistoryForFirestore(result.history, defaultFactsMap)));
+                        localStorage.setItem(`novafact_local_favorites_${uid}`, JSON.stringify(compactFavoritesForFirestore(result.favorites, defaultFactsMap)));
                         localStorage.setItem(`novafact_local_stats_${uid}`, JSON.stringify(stats));
                         if (readItemIds) {
                             localStorage.setItem(`novafact_local_read_items_${uid}`, JSON.stringify(readItemIds));
@@ -545,10 +582,15 @@ class FirestoreService {
             const localReadItems = localStorage.getItem(`novafact_local_read_items_${uid}`);
             if (localHist || localFavs || localStats || localReadItems) {
                 const parsedStats: FactReadStats = localStats ? JSON.parse(localStats) : { total: 0, dailyLog: {} };
+                const parsedHist: HistoryData = localHist ? JSON.parse(localHist) : {};
+                const parsedFavs: Fact[] = localFavs ? JSON.parse(localFavs) : [];
+                const defaultFactsMap = hasBuiltInCandidate(parsedHist, parsedFavs)
+                    ? await getDefaultFactsMap()
+                    : (cachedDefaultFactsMap || new Map<string, Fact>());
                 userStatsCache.set(uid, parsedStats);
                 return {
-                    history: localHist ? rehydrateHistory(JSON.parse(localHist)) : {},
-                    favorites: localFavs ? rehydrateFavorites(JSON.parse(localFavs)) : [],
+                    history: rehydrateHistory(parsedHist, defaultFactsMap),
+                    favorites: rehydrateFavorites(parsedFavs, defaultFactsMap),
                     factReadStats: parsedStats,
                     readItemIds: localReadItems ? JSON.parse(localReadItems) : undefined,
                 };
@@ -680,7 +722,8 @@ class FirestoreService {
 
 
     async updateUserHistory(uid: string, history: HistoryData): Promise<void> {
-        const compactedHistory = compactHistoryForFirestore(history);
+        const defaultFactsMap = cachedDefaultFactsMap || new Map<string, Fact>();
+        const compactedHistory = compactHistoryForFirestore(history, defaultFactsMap);
 
         // Store locally immediately
         try {
@@ -700,7 +743,8 @@ class FirestoreService {
     }
 
     async updateUserFavorites(uid: string, favorites: Fact[]): Promise<void> {
-        const compactedFavorites = compactFavoritesForFirestore(favorites);
+        const defaultFactsMap = cachedDefaultFactsMap || new Map<string, Fact>();
+        const compactedFavorites = compactFavoritesForFirestore(favorites, defaultFactsMap);
 
         // Store locally immediately
         try {

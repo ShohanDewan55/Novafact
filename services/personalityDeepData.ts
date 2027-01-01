@@ -10,6 +10,24 @@ import type {
   PersonalityDeepProfile
 } from '../types';
 import { MULTILINGUAL_DEEP_PROFILES } from './personalityDeepProfilesData';
+import { PERSONALITY_STORY_OVERRIDES } from './personalityStoryData';
+import { BATCH_1_DEEP_PROFILES } from './officialPersonalitiesBatch1';
+import { BATCH_2_DEEP_PROFILES } from './officialPersonalitiesBatch2';
+import { BATCH_3_DEEP_PROFILES } from './officialPersonalitiesBatch3';
+import { BATCH_4_DEEP_PROFILES } from './officialPersonalitiesBatch4';
+import { BATCH_5_DEEP_PROFILES } from './officialPersonalitiesBatch5';
+import { BATCH_6_DEEP_PROFILES } from './officialPersonalitiesBatch6';
+import { BATCH_7_DEEP_PROFILES } from './officialPersonalitiesBatch7';
+import { BATCH_8_DEEP_PROFILES } from './officialPersonalitiesBatch8';
+import { BATCH_9A_DEEP_PROFILES } from './officialPersonalitiesBatch9a';
+import { BATCH_9B_DEEP_PROFILES } from './officialPersonalitiesBatch9b';
+import { EARLY_PERSONALITY_ENRICHMENTS } from './personalityEnrichmentEarly';
+import { BATCH_4_ENRICHMENTS } from './personalityEnrichmentBatch4';
+import { BATCH_5_6_ENRICHMENTS } from './personalityEnrichmentBatch56';
+import { MULTILINGUAL_FILL_BATCH_1, type PersonalityMultilingualFill } from './personalityMultilingualFill1';
+import { MULTILINGUAL_FILL_BATCH_2 } from './personalityMultilingualFill2';
+import { MULTILINGUAL_FILL_BATCH_3 } from './personalityMultilingualFill3';
+import { MULTILINGUAL_FILL_BATCH_4_7 } from './personalityMultilingualFill4';
 
 export interface DeepPersonalityUILabels {
   whyImportantTitle: string;
@@ -28,6 +46,9 @@ export interface DeepPersonalityUILabels {
   relatedBooksTitle: string;
   relatedTopicsTitle: string;
   sourcesTitle: string;
+  livingAsOfPrefix: string;
+  verifiedOnLabel: string;
+  editorialVerificationHint: string;
 }
 
 export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> = {
@@ -63,7 +84,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'Related Figures',
     relatedBooksTitle: 'Related Books',
     relatedTopicsTitle: 'Related Topics',
-    sourcesTitle: 'Verified Historical & Academic Sources'
+    sourcesTitle: 'Sources',
+    livingAsOfPrefix: 'Information verified as of',
+    verifiedOnLabel: 'Checked',
+    editorialVerificationHint: 'Facts below are cross-checked against the listed sources.'
   },
   bn: {
     whyImportantTitle: 'কেন তিনি স্মরণীয়',
@@ -97,7 +121,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'সম্পর্কিত ব্যক্তিত্ব',
     relatedBooksTitle: 'সম্পর্কিত বইসমূহ',
     relatedTopicsTitle: 'সম্পর্কিত বিষয়',
-    sourcesTitle: 'নির্ভরযোগ্য ঐতিহাসিক ও প্রামাণ্য সূত্র'
+    sourcesTitle: 'সূত্র',
+    livingAsOfPrefix: 'এই তথ্য সর্বশেষ যাচাই করা হয়েছে:',
+    verifiedOnLabel: 'যাচাই',
+    editorialVerificationHint: 'নিচের তথ্যগুলো প্রদত্ত সূত্রগুলোর সাথে মিলিয়ে নেওয়া হয়েছে।'
   },
   hi: {
     whyImportantTitle: 'वे क्यों महत्वपूर्ण हैं?',
@@ -131,7 +158,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'संबंधित व्यक्तित्व',
     relatedBooksTitle: 'संबंधित पुस्तकें',
     relatedTopicsTitle: 'संबंधित विषय',
-    sourcesTitle: 'प्रामाणिक ऐतिहासिक स्रोत'
+    sourcesTitle: 'स्रोत',
+    livingAsOfPrefix: 'यह जानकारी इस तिथि तक की है:',
+    verifiedOnLabel: 'जांच',
+    editorialVerificationHint: 'नीचे दिए गए तथ्य सूचीबद्ध स्रोतों से मिलाए गए हैं।'
   },
   es: {
     whyImportantTitle: '¿Por qué es importante?',
@@ -165,7 +195,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'Personas Relacionadas',
     relatedBooksTitle: 'Libros Relacionados',
     relatedTopicsTitle: 'Temas Relacionados',
-    sourcesTitle: 'Fuentes Históricas y Académicas Verificadas'
+    sourcesTitle: 'Fuentes',
+    livingAsOfPrefix: 'Información actualizada al',
+    verifiedOnLabel: 'Verificado',
+    editorialVerificationHint: 'Los datos se contrastaron con las fuentes indicadas.'
   },
   ru: {
     whyImportantTitle: 'Почему эта личность важна?',
@@ -199,7 +232,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'Связанные личности',
     relatedBooksTitle: 'Связанные книги',
     relatedTopicsTitle: 'Связанные темы',
-    sourcesTitle: 'Проверенные исторические источники'
+    sourcesTitle: 'Источники',
+    livingAsOfPrefix: 'Данные актуальны на',
+    verifiedOnLabel: 'Проверено',
+    editorialVerificationHint: 'Сведения сверены с указанными источниками.'
   },
   zh: {
     whyImportantTitle: '为什么他如此重要？',
@@ -233,7 +269,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: '相关人物',
     relatedBooksTitle: '相关书籍',
     relatedTopicsTitle: '相关主题',
-    sourcesTitle: '权威历史与学术来源'
+    sourcesTitle: '资料来源',
+    livingAsOfPrefix: '信息更新至',
+    verifiedOnLabel: '核对',
+    editorialVerificationHint: '以下事实已与所列来源核对。'
   },
   ar: {
     whyImportantTitle: 'لماذا تُعد هذه الشخصية مهمة؟',
@@ -267,7 +306,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'شخصيات ذات صلة',
     relatedBooksTitle: 'كتب ذات صلة',
     relatedTopicsTitle: 'موضوعات ذات صلة',
-    sourcesTitle: 'المصادر التاريخية والأكاديمية الموثوقة'
+    sourcesTitle: 'المصادر',
+    livingAsOfPrefix: 'المعلومات محدثة حتى',
+    verifiedOnLabel: 'تم التحقق',
+    editorialVerificationHint: 'تمت مراجعة المعلومات وفق المصادر المذكورة.'
   },
   fr: {
     whyImportantTitle: 'Pourquoi est-il important ?',
@@ -301,7 +343,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'Personnalités liées',
     relatedBooksTitle: 'Livres liés',
     relatedTopicsTitle: 'Sujets liés',
-    sourcesTitle: 'Sources historiques et académiques vérifiées'
+    sourcesTitle: 'Sources',
+    livingAsOfPrefix: 'Informations à jour au',
+    verifiedOnLabel: 'Vérifié',
+    editorialVerificationHint: 'Les faits ci-dessous ont été recoupés avec les sources indiquées.'
   },
   pt: {
     whyImportantTitle: 'Por que ele é importante?',
@@ -335,7 +380,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'Pessoas Relacionadas',
     relatedBooksTitle: 'Livros Relacionados',
     relatedTopicsTitle: 'Tópicos Relacionados',
-    sourcesTitle: 'Fontes Históricas e Acadêmicas Verificadas'
+    sourcesTitle: 'Fontes',
+    livingAsOfPrefix: 'Informações atualizadas até',
+    verifiedOnLabel: 'Verificado',
+    editorialVerificationHint: 'Os fatos abaixo foram conferidos nas fontes listadas.'
   },
   de: {
     whyImportantTitle: 'Warum ist diese Persönlichkeit wichtig?',
@@ -369,7 +417,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: 'Verwandte Persönlichkeiten',
     relatedBooksTitle: 'Verwandte Bücher',
     relatedTopicsTitle: 'Verwandte Themen',
-    sourcesTitle: 'Verifizierte historische und akademische Quellen'
+    sourcesTitle: 'Quellen',
+    livingAsOfPrefix: 'Informationen auf dem Stand vom',
+    verifiedOnLabel: 'Geprüft',
+    editorialVerificationHint: 'Die Angaben wurden mit den genannten Quellen abgeglichen.'
   },
   ja: {
     whyImportantTitle: 'なぜこの人物は重要なのか？',
@@ -403,7 +454,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: '関連する人物',
     relatedBooksTitle: '関連する書籍',
     relatedTopicsTitle: '関連するトピック',
-    sourcesTitle: '信頼できる歴史的・学術的出典'
+    sourcesTitle: '出典',
+    livingAsOfPrefix: '情報確認日:',
+    verifiedOnLabel: '確認',
+    editorialVerificationHint: '以下の事実は記載された出典と照合されています。'
   },
   ko: {
     whyImportantTitle: '왜 이 인물이 중요한가?',
@@ -437,7 +491,10 @@ export const DEEP_PERSONALITY_LABELS: Record<Language, DeepPersonalityUILabels> 
     relatedPeopleTitle: '관련 인물',
     relatedBooksTitle: '관련 도서',
     relatedTopicsTitle: '관련 주제',
-    sourcesTitle: '검증된 역사적·학술적 출처'
+    sourcesTitle: '출처',
+    livingAsOfPrefix: '정보 기준일:',
+    verifiedOnLabel: '확인',
+    editorialVerificationHint: '아래 사실은 기재된 출처와 교차 확인되었습니다.'
   }
 };
 
@@ -474,7 +531,142 @@ export function detectPersonalityArchetype(
   return 'general';
 }
 
-export const OFFICIAL_DEEP_PERSONALITY_PROFILES: Record<string, PersonalityDeepProfile> = MULTILINGUAL_DEEP_PROFILES;
+const ALL_PERSONALITY_ENRICHMENTS: Record<string, Partial<PersonalityDeepProfile>> = {
+  ...EARLY_PERSONALITY_ENRICHMENTS,
+  ...BATCH_4_ENRICHMENTS,
+  ...BATCH_5_6_ENRICHMENTS
+};
+
+const hasFullUrls = (sources?: PersonalityDeepProfile['sources']): boolean =>
+  Boolean(
+    sources &&
+      sources.filter((src) => typeof src.url === 'string' && /^https:\/\//.test(src.url.trim())).length >= 2
+  );
+
+const ALL_12_LANGS: Language[] = ['en', 'bn', 'hi', 'es', 'ru', 'zh', 'ar', 'fr', 'pt', 'de', 'ja', 'ko'];
+
+const hasAll12Langs = (obj: unknown): boolean => {
+  if (!obj || typeof obj !== 'object') return false;
+  const rec = obj as Record<string, unknown>;
+  return ALL_12_LANGS.every((l) => {
+    const v = rec[l];
+    return typeof v === 'string' ? v.trim().length > 0 : Array.isArray(v) && v.length > 0;
+  });
+};
+
+function applyPersonalityEnrichment(
+  base?: PersonalityDeepProfile,
+  enrichment?: Partial<PersonalityDeepProfile>
+): PersonalityDeepProfile | undefined {
+  if (!base && !enrichment) return undefined;
+  const merged: PersonalityDeepProfile = { ...(base || {}) };
+  if (!enrichment) return merged;
+
+  const mergeField = <K extends keyof PersonalityDeepProfile>(key: K) => {
+    const enrichVal = enrichment[key];
+    if (!enrichVal) return;
+    if (!merged[key] || (!hasAll12Langs(merged[key]) && hasAll12Langs(enrichVal))) {
+      merged[key] = enrichVal;
+    }
+  };
+
+  mergeField('worldview');
+  mergeField('signatureWorks');
+  mergeField('societalImpact');
+  mergeField('relevanceToday');
+  mergeField('relatedPeople');
+  mergeField('relatedBooks');
+  mergeField('relatedTopics');
+
+  if (enrichment.timeline && (!merged.timeline || merged.timeline.length < 3)) {
+    merged.timeline = enrichment.timeline;
+  }
+  if (enrichment.sources && hasFullUrls(enrichment.sources) && !hasFullUrls(merged.sources)) {
+    merged.sources = enrichment.sources;
+  } else if (enrichment.sources && !merged.sources?.length) {
+    merged.sources = enrichment.sources;
+  }
+
+  return merged;
+}
+
+const ALL_MULTILINGUAL_FILLS: Record<string, PersonalityMultilingualFill> = {
+  ...MULTILINGUAL_FILL_BATCH_1,
+  ...MULTILINGUAL_FILL_BATCH_2,
+  ...MULTILINGUAL_FILL_BATCH_3,
+  ...MULTILINGUAL_FILL_BATCH_4_7
+};
+
+function mergeLocalizedTextFill(
+  existing?: Partial<Record<Language, string>>,
+  fill?: Record<Exclude<Language, 'en' | 'bn'>, string>
+): Partial<Record<Language, string>> | undefined {
+  if (!fill) return existing;
+  const out: Partial<Record<Language, string>> = { ...(existing || {}) };
+  for (const [lang, val] of Object.entries(fill) as Array<[Exclude<Language, 'en' | 'bn'>, string]>) {
+    if (!out[lang] || !out[lang]!.trim()) out[lang] = val;
+  }
+  return out;
+}
+
+function mergeLocalizedListFill(
+  existing?: Partial<Record<Language, string[]>>,
+  fill?: Record<Exclude<Language, 'en' | 'bn'>, string[]>
+): Partial<Record<Language, string[]>> | undefined {
+  if (!fill) return existing;
+  const out: Partial<Record<Language, string[]>> = { ...(existing || {}) };
+  for (const [lang, val] of Object.entries(fill) as Array<[Exclude<Language, 'en' | 'bn'>, string[]]>) {
+    if (!Array.isArray(out[lang]) || out[lang]!.length === 0) out[lang] = val;
+  }
+  return out;
+}
+
+function applyMultilingualFill(
+  profile: PersonalityDeepProfile,
+  fill?: PersonalityMultilingualFill
+): PersonalityDeepProfile {
+  if (!fill) return profile;
+  const out: PersonalityDeepProfile = { ...profile };
+  if (fill.worldview) out.worldview = mergeLocalizedTextFill(out.worldview, fill.worldview);
+  if (fill.societalImpact) out.societalImpact = mergeLocalizedTextFill(out.societalImpact, fill.societalImpact);
+  if (fill.signatureWorks) out.signatureWorks = mergeLocalizedListFill(out.signatureWorks, fill.signatureWorks);
+  if (fill.lessonsLearned) out.lessonsLearned = mergeLocalizedListFill(out.lessonsLearned, fill.lessonsLearned);
+  if (fill.relatedPeople) out.relatedPeople = mergeLocalizedListFill(out.relatedPeople, fill.relatedPeople);
+  if (fill.relatedBooks) out.relatedBooks = mergeLocalizedListFill(out.relatedBooks, fill.relatedBooks);
+  if (fill.relatedTopics) out.relatedTopics = mergeLocalizedListFill(out.relatedTopics, fill.relatedTopics);
+  if (fill.timelineEvents && Array.isArray(out.timeline)) {
+    out.timeline = out.timeline.map((item, idx) => {
+      const evFill = fill.timelineEvents?.[idx];
+      if (!evFill) return item;
+      return {
+        ...item,
+        event: mergeLocalizedTextFill(item.event, evFill) as Record<Language, string>
+      };
+    });
+  }
+  return out;
+}
+
+const RAW_OFFICIAL_DEEP_PERSONALITY_PROFILES: Record<string, PersonalityDeepProfile> = {
+  ...MULTILINGUAL_DEEP_PROFILES,
+  ...BATCH_1_DEEP_PROFILES,
+  ...BATCH_2_DEEP_PROFILES,
+  ...BATCH_3_DEEP_PROFILES,
+  ...BATCH_4_DEEP_PROFILES,
+  ...BATCH_5_DEEP_PROFILES,
+  ...BATCH_6_DEEP_PROFILES,
+  ...BATCH_7_DEEP_PROFILES,
+  ...BATCH_8_DEEP_PROFILES,
+  ...BATCH_9A_DEEP_PROFILES,
+  ...BATCH_9B_DEEP_PROFILES
+};
+
+export const OFFICIAL_DEEP_PERSONALITY_PROFILES: Record<string, PersonalityDeepProfile> = Object.fromEntries(
+  Object.entries(RAW_OFFICIAL_DEEP_PERSONALITY_PROFILES).map(([id, profile]) => {
+    const enriched = applyPersonalityEnrichment(profile, ALL_PERSONALITY_ENRICHMENTS[id]) || profile;
+    return [id, applyMultilingualFill(enriched, ALL_MULTILINGUAL_FILLS[id])];
+  })
+);
 
 /**
  * Retrieves or dynamically synthesizes a clean, non-duplicative deep profile for a personality.
@@ -487,7 +679,17 @@ export function getPersonalityDeepProfile(
   workText: string = '',
   customDeepProfile?: PersonalityDeepProfile
 ): PersonalityDeepProfile {
-  const official = OFFICIAL_DEEP_PERSONALITY_PROFILES[id];
+  const baseOfficial = OFFICIAL_DEEP_PERSONALITY_PROFILES[id];
+  const storyOverride = PERSONALITY_STORY_OVERRIDES[id];
+  const enrichment = ALL_PERSONALITY_ENRICHMENTS[id];
+  const mergedBase: PersonalityDeepProfile | undefined = baseOfficial || storyOverride
+    ? {
+        ...(baseOfficial || {}),
+        ...(storyOverride || {})
+      }
+    : undefined;
+  const official = applyPersonalityEnrichment(mergedBase, enrichment);
+
   const detectedArchetype = detectPersonalityArchetype(
     professionText,
     workText,
@@ -525,7 +727,9 @@ export interface BuildPersonalityArticleInput {
   achievementsTitle: string;
   challengesTitle: string;
   legacyTitle: string;
+  openingHookText?: string;
   whyImportantText?: string;
+  lifeStoryText?: string;
   traitsText?: string;
   worldviewText?: string;
   workText?: string;
@@ -535,6 +739,7 @@ export interface BuildPersonalityArticleInput {
   timelineEvents?: Array<{ year: string; text: string }>;
   societalImpactText?: string;
   relevanceTodayText?: string;
+  controversyText?: string;
   challengesText?: string;
   historicalNuanceText?: string;
   lessonsLearnedList?: string[];
@@ -543,6 +748,7 @@ export interface BuildPersonalityArticleInput {
 
 const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
   whyImportant: string;
+  lifeStory: string;
   characterAndWorldview: string;
   worksByArchetype: Record<PersonalityArchetype, string>;
   ideasAndAchievements: string;
@@ -552,26 +758,28 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
   lessons: string;
 }> = {
   bn: {
-    whyImportant: 'কেন তিনি স্মরণীয়',
-    characterAndWorldview: 'ব্যক্তিত্ব ও জীবনদর্শন',
+    whyImportant: 'পরিচয়',
+    lifeStory: 'জীবনের গল্প',
+    characterAndWorldview: 'চিন্তা ও দর্শন',
     worksByArchetype: {
-      writer: 'প্রধান সাহিত্যকর্ম ও সঙ্গীত সৃষ্টি',
-      scientist: 'মৌলিক গবেষণা ও বৈজ্ঞানিক আবিষ্কার',
-      political_leader: 'ঐতিহাসিক আন্দোলন ও রাষ্ট্রচিন্তা',
-      philosopher: 'প্রধান দার্শনিক রচনা ও চিন্তাপদ্ধতি',
-      artist: 'প্রধান শিল্পকর্ম ও সৃজনশীল ধারা',
-      entrepreneur: 'উদ্যোক্তা যাত্রা ও উদ্ভাবন',
+      writer: 'প্রধান কাজ ও অবদান',
+      scientist: 'প্রধান কাজ ও অবদান',
+      political_leader: 'প্রধান কাজ ও অবদান',
+      philosopher: 'প্রধান কাজ ও অবদান',
+      artist: 'প্রধান কাজ ও অবদান',
+      entrepreneur: 'প্রধান কাজ ও অবদান',
       general: 'প্রধান কাজ ও অবদান'
     },
-    ideasAndAchievements: 'মূল ভাবধারা ও উল্লেখযোগ্য অর্জন',
-    timeline: 'জীবনের প্রধান ঘটনাক্রম',
-    impactAndRelevance: 'সমাজে প্রভাব ও প্রাসঙ্গিকতা',
-    criticismAndContext: 'জীবনসংগ্রাম ও ঐতিহাসিক প্রেক্ষাপট',
-    lessons: 'জীবন থেকে শিক্ষা'
+    ideasAndAchievements: 'মূল ধারণা ও উল্লেখযোগ্য অর্জন',
+    timeline: 'সময়রেখা',
+    impactAndRelevance: 'প্রভাব ও আজকের প্রাসঙ্গিকতা',
+    criticismAndContext: 'বিতর্ক ও সমালোচনা',
+    lessons: 'শিক্ষা'
   },
   en: {
-    whyImportant: 'Historical Significance',
-    characterAndWorldview: 'Character & Philosophy of Life',
+    whyImportant: 'Introduction',
+    lifeStory: 'Life Story',
+    characterAndWorldview: 'Ideas & Worldview',
     worksByArchetype: {
       writer: 'Major Literary & Musical Works',
       scientist: 'Key Research & Scientific Discoveries',
@@ -584,12 +792,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'Core Ideas & Major Honors',
     timeline: 'Chronology of Key Events',
     impactAndRelevance: 'Societal Impact & Contemporary Relevance',
-    criticismAndContext: 'Life Struggles & Historical Context',
-    lessons: 'Key Takeaways From Their Life'
+    criticismAndContext: 'Controversies & Criticism',
+    lessons: 'Lessons'
   },
   hi: {
-    whyImportant: 'ऐतिहासिक महत्व',
-    characterAndWorldview: 'व्यक्तित्व और जीवन-दर्शन',
+    whyImportant: 'परिचय',
+    lifeStory: 'जीवन की कहानी',
+    characterAndWorldview: 'विचार और दृष्टिकोण',
     worksByArchetype: {
       writer: 'प्रमुख साहित्यिक और संगीत कृतियाँ',
       scientist: 'प्रमुख शोध और वैज्ञानिक खोजें',
@@ -602,12 +811,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'मूल विचार और प्रमुख सम्मान',
     timeline: 'जीवन की प्रमुख घटनाएँ',
     impactAndRelevance: 'सामाजिक प्रभाव और प्रासंगिकता',
-    criticismAndContext: 'जीवन-संघर्ष और ऐतिहासिक संदर्भ',
-    lessons: 'जीवन से मिलने वाली सीख'
+    criticismAndContext: 'विवाद और आलोचना',
+    lessons: 'सीख'
   },
   es: {
-    whyImportant: 'Importancia Histórica',
-    characterAndWorldview: 'Carácter y Filosofía de Vida',
+    whyImportant: 'Introducción',
+    lifeStory: 'Historia de vida',
+    characterAndWorldview: 'Ideas y cosmovisión',
     worksByArchetype: {
       writer: 'Principales Obras Literarias y Musicales',
       scientist: 'Investigaciones y Descubrimientos Clave',
@@ -620,12 +830,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'Ideas Centrales y Reconocimientos',
     timeline: 'Cronología de Hechos Clave',
     impactAndRelevance: 'Impacto Social y Vigencia Actual',
-    criticismAndContext: 'Desafíos y Contexto Histórico',
-    lessons: 'Enseñanzas de su Vida'
+    criticismAndContext: 'Controversias y críticas',
+    lessons: 'Lecciones'
   },
   ru: {
-    whyImportant: 'Историческое значение',
-    characterAndWorldview: 'Личность и мировоззрение',
+    whyImportant: 'Введение',
+    lifeStory: 'История жизни',
+    characterAndWorldview: 'Идеи и мировоззрение',
     worksByArchetype: {
       writer: 'Главные литературные и музыкальные труды',
       scientist: 'Ключевые исследования и открытия',
@@ -638,12 +849,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'Ключевые идеи и награды',
     timeline: 'Хронология ключевых событий',
     impactAndRelevance: 'Влияние на общество и актуальность',
-    criticismAndContext: 'Испытания и исторический контекст',
-    lessons: 'Главные жизненные уроки'
+    criticismAndContext: 'Споры и критика',
+    lessons: 'Уроки'
   },
   zh: {
-    whyImportant: '历史意义与重要地位',
-    characterAndWorldview: '性格特征与人生哲学',
+    whyImportant: '简介',
+    lifeStory: '生平故事',
+    characterAndWorldview: '思想与观念',
     worksByArchetype: {
       writer: '代表性文学与音乐作品',
       scientist: '核心研究与科学发现',
@@ -656,12 +868,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: '核心思想与重要荣誉',
     timeline: '生平重要大事记',
     impactAndRelevance: '社会影响与当代价值',
-    criticismAndContext: '人生磨难与历史背景',
-    lessons: '人生启示与精神传承'
+    criticismAndContext: '争议与批评',
+    lessons: '启发'
   },
   ar: {
-    whyImportant: 'الأهمية التاريخية',
-    characterAndWorldview: 'الشخصية وفلسفة الحياة',
+    whyImportant: 'مقدمة',
+    lifeStory: 'قصة الحياة',
+    characterAndWorldview: 'الأفكار والرؤية',
     worksByArchetype: {
       writer: 'أبرز الأعمال الأدبية والموسيقية',
       scientist: 'الأبحاث والاكتشافات العلمية الرائدة',
@@ -674,12 +887,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'الأفكار الجوهرية وأبرز الأوسمة',
     timeline: 'التسلسل الزمني لأهم الأحداث',
     impactAndRelevance: 'الأثر المجتمعي والأهمية المعاصرة',
-    criticismAndContext: 'التحديات والسياق التاريخي',
-    lessons: 'دروس مستفادة من حياته'
+    criticismAndContext: 'الجدل والانتقادات',
+    lessons: 'دروس'
   },
   fr: {
-    whyImportant: 'Importance Historique',
-    characterAndWorldview: 'Caractère et Philosophie de Vie',
+    whyImportant: 'Introduction',
+    lifeStory: 'Histoire de vie',
+    characterAndWorldview: 'Idées et vision du monde',
     worksByArchetype: {
       writer: 'Œuvres Littéraires et Musicales Majeures',
       scientist: 'Recherches et Découvertes Scientifiques',
@@ -692,12 +906,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'Idées Clés et Distinctions',
     timeline: 'Chronologie des Événements Clés',
     impactAndRelevance: 'Impact Social et Pertinence Actuelle',
-    criticismAndContext: 'Épreuves et Contexte Historique',
-    lessons: 'Leçons de Vie'
+    criticismAndContext: 'Controverses et critiques',
+    lessons: 'Leçons'
   },
   pt: {
-    whyImportant: 'Importância Histórica',
-    characterAndWorldview: 'Caráter e Filosofia de Vida',
+    whyImportant: 'Introdução',
+    lifeStory: 'História de vida',
+    characterAndWorldview: 'Ideias e visão de mundo',
     worksByArchetype: {
       writer: 'Principais Obras Literárias e Musicais',
       scientist: 'Pesquisas e Descobertas Científicas',
@@ -710,12 +925,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'Ideias Centrais e Reconhecimentos',
     timeline: 'Cronologia dos Principais Eventos',
     impactAndRelevance: 'Impacto Social e Relevância Atual',
-    criticismAndContext: 'Desafios e Contexto Histórico',
-    lessons: 'Lições de Vida'
+    criticismAndContext: 'Controvérsias e críticas',
+    lessons: 'Lições'
   },
   de: {
-    whyImportant: 'Historische Bedeutung',
-    characterAndWorldview: 'Charakter und Lebensphilosophie',
+    whyImportant: 'Einleitung',
+    lifeStory: 'Lebensgeschichte',
+    characterAndWorldview: 'Ideen und Weltbild',
     worksByArchetype: {
       writer: 'Bedeutende literarische und musikalische Werke',
       scientist: 'Forschung und wissenschaftliche Entdeckungen',
@@ -728,12 +944,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: 'Kernideen und Auszeichnungen',
     timeline: 'Chronologie wichtiger Lebensstationen',
     impactAndRelevance: 'Gesellschaftlicher Einfluss und Aktualität',
-    criticismAndContext: 'Lebensprüfungen und historischer Kontext',
-    lessons: 'Wichtige Lebenslehren'
+    criticismAndContext: 'Kontroversen und Kritik',
+    lessons: 'Lehren'
   },
   ja: {
-    whyImportant: '歴史的意義',
-    characterAndWorldview: '人物像と人生哲学',
+    whyImportant: '紹介',
+    lifeStory: '生涯の物語',
+    characterAndWorldview: '思想と考え方',
     worksByArchetype: {
       writer: '主要な文学・音楽作品',
       scientist: '主な研究と科学的発見',
@@ -746,12 +963,13 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: '中心思想と主な栄誉',
     timeline: '生涯の主な出来事',
     impactAndRelevance: '社会的影響と現代的意義',
-    criticismAndContext: '苦難と歴史的背景',
-    lessons: '生涯から学ぶ教訓'
+    criticismAndContext: '論争と批判',
+    lessons: '学び'
   },
   ko: {
-    whyImportant: '역사적 의의',
-    characterAndWorldview: '인품과 삶의 철학',
+    whyImportant: '소개',
+    lifeStory: '삶의 이야기',
+    characterAndWorldview: '사상과 관점',
     worksByArchetype: {
       writer: '주요 문학 및 음악 작품',
       scientist: '핵심 연구와 과학적 발견',
@@ -764,15 +982,15 @@ const CLEAN_EDITORIAL_HEADINGS: Record<Language, {
     ideasAndAchievements: '핵심 사상과 주요 영예',
     timeline: '생애 주요 연표',
     impactAndRelevance: '사회적 영향과 현대적 가치',
-    criticismAndContext: '시련과 역사적 배경',
-    lessons: '삶에서 배우는 교훈'
+    criticismAndContext: '논쟁과 비판',
+    lessons: '교훈'
   }
 };
 
 /**
- * Builds a clean, cohesive, book-summary-style Markdown essay (~500–800 words)
- * with role-adaptive `## ` topic headings and zero repetition across sections.
- * If a custom personality already has a Markdown essay with `## ` headings, it is used directly.
+ * Builds a clean, cohesive, story-first Markdown essay (~600–1200 words scale in Bengali)
+ * following the 9-point editorial standard with zero cross-section repetition.
+ * Optional sections (ideas, timeline, impact, controversy, lessons) render only when present.
  */
 export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleInput): string {
   const {
@@ -785,7 +1003,9 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     achievementsTitle,
     challengesTitle,
     legacyTitle,
+    openingHookText = '',
     whyImportantText = '',
+    lifeStoryText = '',
     traitsText = '',
     worldviewText = '',
     workText = '',
@@ -795,6 +1015,7 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     timelineEvents = [],
     societalImpactText = '',
     relevanceTodayText = '',
+    controversyText = '',
     challengesText = '',
     historicalNuanceText = '',
     lessonsLearnedList = [],
@@ -841,43 +1062,63 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     return `* ${cleaned}`;
   };
 
+  // Deduplicate exact normalized paragraphs/sentences across sections
+  const seenBlocks = new Set<string>();
+  const claimUniqueParagraph = (raw: string): string => {
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    const norm = trimmed.toLowerCase().replace(/[\s।.,!?;:'"“”()—-]+/g, ' ').trim();
+    if (norm.length > 20 && seenBlocks.has(norm)) return '';
+    if (norm.length > 20) seenBlocks.add(norm);
+    return trimmed;
+  };
+
   const sections: string[] = [];
 
-  // 1. Why Are They Important? (Core significance in 2–3 lines)
-  const openingSummary = whyImportantText.trim() || legacyText.trim();
+  // 1. Introduction (পরিচয়)
+  const openingSummary = claimUniqueParagraph(whyImportantText.trim() || legacyText.trim());
   if (openingSummary) {
     const h1 = cleanH ? cleanH.whyImportant : (cleanEditorial ? stripParens(labels.whyImportantTitle) : labels.whyImportantTitle);
     sections.push(`## ${h1}\n\n${openingSummary}`);
   }
 
-  // 2. Character, Mindset & Worldview (Unified narrative without repeating sentences)
-  const characterParagraphs: string[] = [];
-  if (traitsText.trim()) {
-    characterParagraphs.push(traitsText.trim());
-  }
-  if (worldviewText.trim() && worldviewText.trim() !== traitsText.trim()) {
-    characterParagraphs.push(worldviewText.trim());
-  }
-  if (characterParagraphs.length > 0) {
-    const h2 = cleanH
-      ? cleanH.characterAndWorldview
-      : cleanEditorial
-      ? stripParens(labels.worldviewTitle)
-      : worldviewText.trim()
-      ? `${traitsTitle} — ${labels.worldviewTitle.replace(/\s*\(Worldview\)/i, '')}`
-      : traitsTitle;
-    sections.push(`## ${h2}\n\n${characterParagraphs.join('\n\n')}`);
+  // 2. Life Story (জীবনের গল্প): Unique opening hook + flowing chronological narrative
+  const storyParagraphs: string[] = [];
+  if (lifeStoryText.trim()) {
+    const hook = claimUniqueParagraph(openingHookText);
+    if (hook) storyParagraphs.push(hook);
+    lifeStoryText
+      .split(/\n{2,}/)
+      .map(claimUniqueParagraph)
+      .filter(Boolean)
+      .forEach(p => storyParagraphs.push(p));
+
+    if (storyParagraphs.length > 0) {
+      const hStory = cleanH ? cleanH.lifeStory : (language === 'bn' ? 'জীবনের গল্প' : 'Life Story');
+      sections.push(`## ${hStory}\n\n${storyParagraphs.join('\n\n')}`);
+    }
+  } else {
+    // Legacy custom profiles without lifeStoryText fall back to traits + hook
+    const hook = claimUniqueParagraph(openingHookText);
+    if (hook) storyParagraphs.push(hook);
+    const t = claimUniqueParagraph(traitsText);
+    if (t) storyParagraphs.push(t);
+    if (storyParagraphs.length > 0) {
+      const hFallback = cleanH ? cleanH.lifeStory : traitsTitle;
+      sections.push(`## ${hFallback}\n\n${storyParagraphs.join('\n\n')}`);
+    }
   }
 
-  // 3. Main Work & Role-Adaptive Signature Creations / Discoveries / Movements
+  // 3. Major Works & Contributions (প্রধান কাজ ও অবদান)
   const workHeading = cleanH
     ? (cleanH.worksByArchetype[archetype] || cleanH.worksByArchetype.general)
     : signatureWorksList.length > 0
     ? (labels.signatureWorksTitle[archetype] || labels.signatureWorksTitle.general)
     : workTitle;
   const workParts: string[] = [];
-  if (workText.trim()) {
-    workParts.push(workText.trim());
+  const wText = claimUniqueParagraph(workText);
+  if (wText) {
+    workParts.push(wText);
   }
   if (signatureWorksList.length > 0) {
     workParts.push(signatureWorksList.map(formatEditorialBullet).filter(Boolean).join('\n'));
@@ -886,7 +1127,12 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     sections.push(`## ${workHeading}\n\n${workParts.join('\n\n')}`);
   }
 
-  // 4. Role-Adaptive Core Ideas / Theories & Major Achievements
+  // 4. Optional Ideas & Worldview (চিন্তা ও দর্শন)
+  const ideaParts: string[] = [];
+  const wView = claimUniqueParagraph(worldviewText);
+  if (wView) {
+    ideaParts.push(wView);
+  }
   const combinedIdeasAndHonors: string[] = [];
   const seenNormalized = new Set<string>();
   const addUniqueBullet = (text: string) => {
@@ -898,46 +1144,43 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
       combinedIdeasAndHonors.push(formatEditorialBullet(cleaned));
     }
   };
-
   if (coreIdeasList.length > 0) {
     coreIdeasList.forEach(addUniqueBullet);
   } else {
     achievementsList.forEach(addUniqueBullet);
   }
-
   if (combinedIdeasAndHonors.length > 0) {
+    ideaParts.push(combinedIdeasAndHonors.join('\n'));
+  }
+  if (ideaParts.length > 0) {
     const ideasHeading = cleanH
-      ? cleanH.ideasAndAchievements
+      ? cleanH.characterAndWorldview
       : coreIdeasList.length > 0
       ? stripParens(labels.coreIdeasTitle[archetype] || labels.coreIdeasTitle.general)
       : achievementsTitle;
-    sections.push(`## ${ideasHeading}\n\n${combinedIdeasAndHonors.join('\n')}`);
+    sections.push(`## ${ideasHeading}\n\n${ideaParts.join('\n\n')}`);
   }
 
-  // 5. Chronological Key Life Events (Timeline)
+  // 5. Optional Chronological Timeline (সময়রেখা)
   if (timelineEvents.length > 0) {
     const timelineLines = timelineEvents.map(ev => `* **${localizeTimelineYear(ev.year)}:** ${ev.text.trim()}`);
     const h5 = cleanH ? cleanH.timeline : (cleanEditorial ? stripParens(labels.timelineTitle) : labels.timelineTitle);
     sections.push(`## ${h5}\n\n${timelineLines.join('\n')}`);
   }
 
-  // 6. Impact on Society & Relevance Today (Unified paragraph block)
+  // 6. Optional Impact & Relevance Today (প্রভাব ও আজকের প্রাসঙ্গিকতা)
   const impactParagraphs: string[] = [];
-  if (societalImpactText.trim()) {
-    impactParagraphs.push(societalImpactText.trim());
-  }
-  if (relevanceTodayText.trim() && relevanceTodayText.trim() !== societalImpactText.trim()) {
-    impactParagraphs.push(relevanceTodayText.trim());
-  }
+  const sImpact = claimUniqueParagraph(societalImpactText);
+  if (sImpact) impactParagraphs.push(sImpact);
+  const rToday = claimUniqueParagraph(relevanceTodayText);
+  if (rToday) impactParagraphs.push(rToday);
   if (
-    impactParagraphs.length < 2 &&
-    whyImportantText.trim() &&
+    impactParagraphs.length === 0 &&
     legacyText.trim() &&
-    legacyText.trim() !== whyImportantText.trim() &&
-    legacyText.trim() !== societalImpactText.trim() &&
-    legacyText.trim() !== relevanceTodayText.trim()
+    legacyText.trim() !== whyImportantText.trim()
   ) {
-    impactParagraphs.push(legacyText.trim());
+    const leg = claimUniqueParagraph(legacyText);
+    if (leg) impactParagraphs.push(leg);
   }
   if (impactParagraphs.length > 0) {
     const impactHeading = cleanH
@@ -948,20 +1191,27 @@ export function buildPersonalityArticleMarkdown(input: BuildPersonalityArticleIn
     sections.push(`## ${impactHeading}\n\n${impactParagraphs.join('\n\n')}`);
   }
 
-  // 7. Controversies, Criticisms & Historical Context (Neutral & Evidence-based)
+  // 7. Optional Controversies & Criticism (বিতর্ক ও সমালোচনা)
+  // Prefer dedicated balanced controversySummary; do not force empty/personal-grief blocks.
   const nuanceParagraphs: string[] = [];
-  if (challengesText.trim()) {
-    nuanceParagraphs.push(challengesText.trim());
-  }
-  if (historicalNuanceText.trim() && historicalNuanceText.trim() !== challengesText.trim()) {
-    nuanceParagraphs.push(historicalNuanceText.trim());
+  if (controversyText.trim()) {
+    const c = claimUniqueParagraph(controversyText);
+    if (c) nuanceParagraphs.push(c);
+  } else {
+    const hn = claimUniqueParagraph(historicalNuanceText);
+    if (hn) nuanceParagraphs.push(hn);
+    else if (!lifeStoryText.trim()) {
+      // Only include legacy challengesText for older custom profiles without rewritten lifeStory
+      const ch = claimUniqueParagraph(challengesText);
+      if (ch) nuanceParagraphs.push(ch);
+    }
   }
   if (nuanceParagraphs.length > 0) {
     const h7 = cleanH ? cleanH.criticismAndContext : challengesTitle;
     sections.push(`## ${h7}\n\n${nuanceParagraphs.join('\n\n')}`);
   }
 
-  // 8. What Can We Learn From Their Life?
+  // 8. Optional Lessons (শিক্ষা)
   if (lessonsLearnedList.length > 0) {
     const lessonBullets = lessonsLearnedList.map(formatEditorialBullet).filter(Boolean).join('\n');
     const h8 = cleanH ? cleanH.lessons : (cleanEditorial ? stripParens(labels.lessonsTitle) : labels.lessonsTitle);

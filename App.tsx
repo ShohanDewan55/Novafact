@@ -1,6 +1,5 @@
 import React, { useState, useCallback, useEffect, useLayoutEffect, useMemo, useContext, useRef, Suspense, lazy } from 'react';
 import HomeScreen from './components/HomeScreen';
-import CategoryScreen from './components/CategoryScreen';
 import Header from './components/Header';
 import ConfirmationModal from './components/ConfirmationModal';
 import Toast from './components/Toast';
@@ -9,6 +8,7 @@ import { BottomNav, type BottomNavTab } from './components/BottomNav';
 import FloatingBackButton from './components/FloatingBackButton';
 import type { FavoritesTabType } from './components/FavoritesScreen';
 
+const CategoryScreen = lazy(() => import('./components/CategoryScreen'));
 const PersonalitiesScreen = lazy(() => import('./components/PersonalitiesScreen').then(m => ({ default: m.PersonalitiesScreen })));
 const BookSummariesScreen = lazy(() => import('./components/BookSummariesScreen').then(m => ({ default: m.BookSummariesScreen })));
 const AdminScreen = lazy(() => import('./components/AdminScreen').then(m => ({ default: m.AdminScreen })));
@@ -33,13 +33,25 @@ import { firestoreService } from './services/firestoreService';
 import { authService } from './services/authService';
 import type { View, Fact, Language, TranslatedString, HistoryData, Source, Theme, FactReadStats } from './types';
 import { CATEGORY_DATA, UI_TEXT } from './components/constants';
-import { DEFAULT_CUSTOM_FACTS } from './services/initialContent';
 import { isTextInLanguage } from './services/languageUtils';
 import { getFallbackFacts } from './services/fallbackData';
 import { getCategorySources } from './services/categorySources';
 import { AppContext } from './context/AppContext';
 import { AuthContext, AuthProvider } from './context/AuthContext';
 import { useInteractiveAI } from './hooks/useInteractiveAI';
+
+let cachedDefaultCustomFacts: Fact[] | null = null;
+let defaultCustomFactsPromise: Promise<Fact[]> | null = null;
+const loadDefaultCustomFacts = (): Promise<Fact[]> => {
+  if (cachedDefaultCustomFacts) return Promise.resolve(cachedDefaultCustomFacts);
+  if (!defaultCustomFactsPromise) {
+    defaultCustomFactsPromise = import('./services/initialContent').then((mod) => {
+      cachedDefaultCustomFacts = mod.DEFAULT_CUSTOM_FACTS;
+      return mod.DEFAULT_CUSTOM_FACTS;
+    });
+  }
+  return defaultCustomFactsPromise;
+};
 
 const MAX_RECENT_HISTORY = 100;
 const LEGACY_FOTD_BACKUP_CACHE_KEY = 'novafact_fotd_backup_cache';
@@ -62,8 +74,9 @@ const migrateLegacyFotdBackupCache = () => {
                     if (typeof text === 'string' && text.trim().length > 0) {
                         const cacheKey = getFotdBackupCacheKey(langKey as Language);
                         const raw = localStorage.getItem(cacheKey);
-                        let langFacts: TranslatedString[] = raw ? JSON.parse(raw) : [];
-                        const isDup = langFacts.some(f => f[langKey] === text || Object.values(f).includes(text));
+                        const parsedCache = raw ? JSON.parse(raw) : [];
+                        let langFacts: TranslatedString[] = Array.isArray(parsedCache) ? parsedCache : [];
+                        const isDup = langFacts.some(f => f && (f[langKey] === text || Object.values(f).includes(text)));
                         if (!isDup) {
                             langFacts.unshift({ [langKey]: text } as TranslatedString);
                             if (langFacts.length > MAX_BACKUP_FOTD) {
@@ -87,7 +100,8 @@ const getBackupFotd = (language: Language): TranslatedString | null => {
         const cacheKey = getFotdBackupCacheKey(language);
         const savedCache = localStorage.getItem(cacheKey);
         if (savedCache) {
-            const backupFacts: TranslatedString[] = JSON.parse(savedCache);
+            const parsed = JSON.parse(savedCache);
+            const backupFacts: TranslatedString[] = Array.isArray(parsed) ? parsed : [];
             const usableFacts = backupFacts.filter(f => 
                 f && typeof f === 'object' && 
                 typeof f[language] === 'string' && 
@@ -124,10 +138,12 @@ const updateBackupFotdCache = (newFact: TranslatedString, activeLanguage?: Langu
         targetLangs.forEach(lang => {
             const cacheKey = getFotdBackupCacheKey(lang);
             const savedCache = localStorage.getItem(cacheKey);
-            let backupFacts: TranslatedString[] = savedCache ? JSON.parse(savedCache) : [];
+            const parsedCache = savedCache ? JSON.parse(savedCache) : [];
+            let backupFacts: TranslatedString[] = Array.isArray(parsedCache) ? parsedCache : [];
 
             const factTextInLang = newFact[lang];
             const isDuplicate = backupFacts.some(f => {
+                if (!f || typeof f !== 'object') return false;
                 if (factTextInLang && f[lang] === factTextInLang) return true;
                 return Object.values(f).some(v => typeof v === 'string' && newVals.includes(v));
             });
@@ -179,7 +195,10 @@ const AppContent: React.FC = () => {
   const [language, setLanguage] = useState<Language>(() => {
     try {
       const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-      return (savedLanguage as Language) || 'en';
+      if (savedLanguage && Object.prototype.hasOwnProperty.call(UI_TEXT, savedLanguage)) {
+        return savedLanguage as Language;
+      }
+      return 'en';
     } catch (e) {
       console.error("Failed to read language from localStorage", e);
       return 'en';
@@ -218,7 +237,8 @@ const AppContent: React.FC = () => {
   const [readItemIds, setReadItemIds] = useState<string[]>(() => {
     try {
       const stored = localStorage.getItem('novafact_read_items');
-      return stored ? JSON.parse(stored) : [];
+      const parsed = stored ? JSON.parse(stored) : [];
+      return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
     } catch {
       return [];
     }
@@ -458,7 +478,7 @@ const AppContent: React.FC = () => {
     selectedTopicId,
   ]);
   
-  // Preload lazy screens early so parent/detail transitions never flash a loading spinner
+  // Gently preload only lightweight navigation tabs on idle; keep multi-MB datasets on demand
   useEffect(() => {
     let isCancelled = false;
     const scheduleIdle = (cb: () => void, delayMs: number) => {
@@ -474,31 +494,15 @@ const AppContent: React.FC = () => {
         if (isCancelled) return;
         import('./components/ExploreScreen');
         import('./components/SubjectsScreen');
-        import('./components/FavoritesScreen');
-        import('./components/HistoryScreen');
-        import('./components/BookSummariesScreen');
-        import('./components/PersonalitiesScreen');
+        import('./components/CategoryScreen');
         const humanImg = new Image();
         humanImg.src = '/assets/aistudio/human_inner_transparent.png';
-      }, 150);
-    }, 40);
-
-    const timer2 = window.setTimeout(() => {
-      if (isCancelled) return;
-      scheduleIdle(() => {
-        if (isCancelled) return;
-        import('./components/CreatureDetailScreen');
-        import('./components/SubjectDetailScreen');
-        import('./components/TopicDetailScreen');
-        import('./components/ResearchModal');
-        import('./components/AdminScreen');
-      }, 300);
-    }, 150);
+      }, 600);
+    }, 350);
 
     return () => {
       isCancelled = true;
       window.clearTimeout(timer1);
-      window.clearTimeout(timer2);
       if (backFallbackTimerRef.current !== null) {
         window.clearTimeout(backFallbackTimerRef.current);
       }
@@ -638,21 +642,39 @@ const AppContent: React.FC = () => {
       }
     }
 
-    // Instantly populate default/cached custom facts synchronously so there is zero delay or layout jump
-    const initialCustom = DEFAULT_CUSTOM_FACTS.filter(
-      f => f.category.toLowerCase() === category.toLowerCase() ||
-           (isPersonalityCat && (f.category.toLowerCase().includes('personalit') || f.category.includes('ব্যক্তিত্ব'))) ||
-           (isBookCat && (f.category.toLowerCase().includes('book') || f.category.includes('বই')))
-    );
-
     if (isPersonalityCat || isBookCat) {
       const customCacheKey = isBookCat ? '__custom_books__' : '__custom_personalities__';
       const cachedCustom = categoryCacheRef.current.get(customCacheKey);
-      setFacts(cachedCustom && cachedCustom.facts.length > 0 ? cachedCustom.facts : initialCustom);
-      setIsLoading(false);
-      setSkeletonFacts(false);
-      if (fromHistory && !forceRefresh && cachedCustom && cachedCustom.facts.length > 0) {
-        return;
+      if (cachedCustom && cachedCustom.facts.length > 0) {
+        setFacts(cachedCustom.facts);
+        setIsLoading(false);
+        setSkeletonFacts(false);
+        if (fromHistory && !forceRefresh) {
+          return;
+        }
+      } else if (cachedDefaultCustomFacts) {
+        const initialCustom = cachedDefaultCustomFacts.filter(
+          f => f.category.toLowerCase() === category.toLowerCase() ||
+               (isPersonalityCat && (f.category.toLowerCase().includes('personalit') || f.category.includes('ব্যক্তিত্ব'))) ||
+               (isBookCat && (f.category.toLowerCase().includes('book') || f.category.includes('বই')))
+        );
+        setFacts(initialCustom);
+        setIsLoading(false);
+        setSkeletonFacts(false);
+      } else {
+        setFacts([]);
+        setIsLoading(true);
+        setSkeletonFacts(false);
+        loadDefaultCustomFacts().then((loadedDefaults) => {
+          if (requestId !== currentRequestIdRef.current) return;
+          const initialCustom = loadedDefaults.filter(
+            f => f.category.toLowerCase() === category.toLowerCase() ||
+                 (isPersonalityCat && (f.category.toLowerCase().includes('personalit') || f.category.includes('ব্যক্তিত্ব'))) ||
+                 (isBookCat && (f.category.toLowerCase().includes('book') || f.category.includes('বই')))
+          );
+          setFacts(prev => (prev.length > 0 ? prev : initialCustom));
+          setIsLoading(false);
+        }).catch(() => {});
       }
     } else {
       setFacts([]);
@@ -853,12 +875,15 @@ const AppContent: React.FC = () => {
       try {
         const savedFotd = localStorage.getItem('novafact_fotd');
         if (savedFotd) {
-          const { date, fact, sources } = JSON.parse(savedFotd);
-          if (date === today && fact && fact[language]) {
-            setFactOfTheDay(fact);
-            setFotdSources(sources || []);
-            setIsFotdLoading(false);
-            return;
+          const parsedFotd = JSON.parse(savedFotd);
+          if (parsedFotd && typeof parsedFotd === 'object') {
+            const { date, fact, sources } = parsedFotd;
+            if (date === today && fact && typeof fact === 'object' && fact[language]) {
+              setFactOfTheDay(fact);
+              setFotdSources(Array.isArray(sources) ? sources : []);
+              setIsFotdLoading(false);
+              return;
+            }
           }
         }
       } catch (e) {
@@ -869,8 +894,12 @@ const AppContent: React.FC = () => {
     try {
       const { fact: newFactPart, sources } = await fetchFactOfTheDay(language);
       
-      const currentCache = JSON.parse(localStorage.getItem('novafact_fotd') || '{}');
-      const updatedFact = (currentCache.date === today)
+      let currentCache: any = {};
+      try {
+        const rawCache = JSON.parse(localStorage.getItem('novafact_fotd') || '{}');
+        if (rawCache && typeof rawCache === 'object') currentCache = rawCache;
+      } catch {}
+      const updatedFact = (currentCache.date === today && currentCache.fact && typeof currentCache.fact === 'object')
         ? { ...currentCache.fact, ...newFactPart }
         : newFactPart;
 
@@ -1703,12 +1732,65 @@ const AppContent: React.FC = () => {
   );
 };
 
+class AppErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  declare state: { hasError: boolean };
+  declare readonly props: { children: React.ReactNode };
+
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: unknown) {
+    console.error('App render error caught by ErrorBoundary:', error);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      let lang = 'en';
+      try {
+        lang = localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'en';
+      } catch {}
+      const isBn = lang === 'bn';
+      return (
+        <div className="min-h-screen bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col items-center justify-center p-6 text-center">
+          <h1 className="text-xl font-bold mb-2">
+            {isBn ? 'অ্যাপটি লোড হতে সমস্যা হয়েছে' : 'Something went wrong'}
+          </h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-md">
+            {isBn
+              ? 'দয়া করে পেজটি রিলোড করুন। সমস্যা থাকলে পুনরায় চেষ্টা করুন।'
+              : 'Please reload the page to recover.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow transition-colors"
+          >
+            {isBn ? 'রিলোড করুন' : 'Reload App'}
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 const App: React.FC = () => {
     return (
-        <AuthProvider>
-            <AppContent />
-        </AuthProvider>
-    )
-}
+        <AppErrorBoundary>
+            <AuthProvider>
+                <AppContent />
+            </AuthProvider>
+        </AppErrorBoundary>
+    );
+};
 
 export default App;

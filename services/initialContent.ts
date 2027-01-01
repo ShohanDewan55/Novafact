@@ -1,6 +1,16 @@
 import type { Fact } from '../types';
 import { MULTILINGUAL_PERSONALITIES, MULTILINGUAL_BOOKS } from './multilingualOfficialData';
 import { MULTILINGUAL_BOOK_DETAILS, MULTILINGUAL_BOOK_SUMMARIES } from './multilingualBookSummaries';
+import { BATCH_1_IDS } from './officialPersonalitiesBatch1';
+import { BATCH_2_IDS } from './officialPersonalitiesBatch2';
+import { BATCH_3_IDS } from './officialPersonalitiesBatch3';
+import { BATCH_4_IDS } from './officialPersonalitiesBatch4';
+import { BATCH_5_IDS } from './officialPersonalitiesBatch5';
+import { BATCH_6_IDS } from './officialPersonalitiesBatch6';
+import { BATCH_7_IDS } from './officialPersonalitiesBatch7';
+import { BATCH_8_IDS } from './officialPersonalitiesBatch8';
+import { BATCH_9A_IDS } from './officialPersonalitiesBatch9a';
+import { BATCH_9B_IDS } from './officialPersonalitiesBatch9b';
 
 export const DEFAULT_CUSTOM_FACTS: Fact[] = [
   // -------------------------------------------------------------
@@ -15,16 +25,6 @@ export const DEFAULT_CUSTOM_FACTS: Fact[] = [
     date: '2026-01-01',
     personalityDetail: MULTILINGUAL_PERSONALITIES['pers-kazi-nazrul'] as any,
     text: MULTILINGUAL_PERSONALITIES['pers-kazi-nazrul'].personalityTraits
-  },
-  {
-    id: 'pers-bangabandhu',
-    category: 'Great Personalities',
-    title: MULTILINGUAL_PERSONALITIES['pers-bangabandhu'].title,
-    subtitle: MULTILINGUAL_PERSONALITIES['pers-bangabandhu'].subtitle,
-    imageUrl: '',
-    date: '2026-01-01',
-    personalityDetail: MULTILINGUAL_PERSONALITIES['pers-bangabandhu'] as any,
-    text: MULTILINGUAL_PERSONALITIES['pers-bangabandhu'].personalityTraits
   },
   {
     id: 'pers-tagore',
@@ -56,6 +56,86 @@ export const DEFAULT_CUSTOM_FACTS: Fact[] = [
     personalityDetail: MULTILINGUAL_PERSONALITIES['pers-apjadbul'] as any,
     text: MULTILINGUAL_PERSONALITIES['pers-apjadbul'].personalityTraits
   },
+  ...BATCH_1_IDS.map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-30',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
+  ...BATCH_2_IDS.map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-30',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
+  ...BATCH_3_IDS.map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-30',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
+  ...BATCH_4_IDS.map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-30',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
+  ...BATCH_5_IDS.map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-31',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
+  ...BATCH_6_IDS.map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-31',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
+  ...BATCH_7_IDS.map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-31',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
+  ...[...BATCH_8_IDS, ...BATCH_9A_IDS, ...BATCH_9B_IDS].map((id) => ({
+    id,
+    category: 'Great Personalities' as const,
+    title: MULTILINGUAL_PERSONALITIES[id].title,
+    subtitle: MULTILINGUAL_PERSONALITIES[id].subtitle,
+    imageUrl: '',
+    date: '2026-12-31',
+    personalityDetail: MULTILINGUAL_PERSONALITIES[id] as any,
+    text: MULTILINGUAL_PERSONALITIES[id].personalityTraits
+  })),
 
   // -------------------------------------------------------------
   // Book Summaries (All 12 Languages Supported)

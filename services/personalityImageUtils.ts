@@ -8,9 +8,6 @@ export function getAutomaticPersonalityPortrait(name: string): string {
   if (lower.includes('nazrul') || lower.includes('নজরুল')) {
     return 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=600';
   }
-  if (lower.includes('bangabandhu') || lower.includes('বঙ্গবন্ধু') || lower.includes('mujib') || lower.includes('মুজিব')) {
-    return 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=600';
-  }
   if (lower.includes('tagore') || lower.includes('rabindranath') || lower.includes('রবীন্দ্রনাথ')) {
     return 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=600';
   }

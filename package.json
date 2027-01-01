@@ -12,7 +12,8 @@
     "start": "node dist/server.cjs",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
-    "audit:books": "tsx scripts/audit-books.ts"
+    "audit:books": "tsx scripts/audit-books.ts",
+    "audit:personalities": "tsx scripts/audit-personalities.ts"
   },
   "dependencies": {
     "@google/genai": "^1.19.0",

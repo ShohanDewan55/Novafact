@@ -221,9 +221,15 @@ export interface GeneratedPersonalityProfile {
     profession?: string;
     nationality?: string;
     keyContribution?: string;
+    isLiving?: boolean;
+    asOfDate?: string;
+    openingHook?: string;
+    whyImportant?: string;
+    lifeStory?: string;
     personalityTraits?: string;
     mainWork?: string;
     achievements?: string[];
+    controversySummary?: string;
     challengesAndCriticisms?: string;
     legacy?: string;
     articleMarkdown?: string;

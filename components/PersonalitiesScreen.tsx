@@ -337,28 +337,6 @@ export const getPersonalityDesign = (id: string, titleEn: string = '', titleBn: 
     };
   }
 
-  if (text.includes('bangabandhu') || text.includes('বঙ্গবন্ধু') || text.includes('mujib') || text.includes('মুজিব')) {
-    return {
-      bg: 'from-emerald-800 via-green-900 to-red-950',
-      label: 'জাতির জনক',
-      svg: (
-        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-emerald-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
-          {/* Red Sun in background */}
-          <circle cx="32" cy="24" r="14" fill="#EF4444" fillOpacity="0.75" />
-          {/* Jatiya Smriti Soudho (7 Overlapping Triangles) - Iconic National Smriti Soudho */}
-          <polygon points="32,6 29,48 35,48" fill="currentColor" fillOpacity="0.9" stroke="currentColor" strokeWidth="1" />
-          <polygon points="32,12 25,48 39,48" fill="currentColor" fillOpacity="0.7" stroke="currentColor" strokeWidth="1" />
-          <polygon points="32,18 21,48 43,48" fill="currentColor" fillOpacity="0.5" stroke="currentColor" strokeWidth="1" />
-          <polygon points="32,24 17,48 47,48" fill="currentColor" fillOpacity="0.4" stroke="currentColor" strokeWidth="1" />
-          <polygon points="32,30 13,48 51,48" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="1" />
-          <polygon points="32,36 9,48 55,48" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1" />
-          {/* Base structure */}
-          <rect x="8" y="48" width="48" height="4" rx="1" fill="currentColor" fillOpacity="0.8" />
-        </svg>
-      )
-    };
-  }
-
   if (text.includes('tagore') || text.includes('রবীন্দ্রনাথ')) {
     return {
       bg: 'from-amber-800 via-yellow-900 to-stone-950',
@@ -415,6 +393,919 @@ export const getPersonalityDesign = (id: string, titleEn: string = '', titleBn: 
           <circle cx="12" cy="16" r="1.5" fill="currentColor" />
           <circle cx="52" cy="18" r="1.5" fill="currentColor" />
           <circle cx="48" cy="30" r="1" fill="currentColor" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('rokeya') || text.includes('রোকেয়া') || text.includes('রোকেয়া')) {
+    return {
+      bg: 'from-teal-800 via-cyan-900 to-slate-950',
+      label: 'নারীশিক্ষার পথিকৃৎ',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-teal-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Open Book & Rising Lamp / Sun symbolizing education */}
+          <path d="M12 22 C20 18, 28 20, 32 24 C36 20, 44 18, 52 22 V46 C44 42, 36 44, 32 48 C28 44, 20 42, 12 46 Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <line x1="32" y1="24" x2="32" y2="48" stroke="currentColor" strokeWidth="2" />
+          <circle cx="32" cy="14" r="4" fill="currentColor" />
+          <path d="M32 6 V8 M24 10 L26 11 M40 10 L38 11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('vidyasagar') || text.includes('বিদ্যাসাগর')) {
+    return {
+      bg: 'from-orange-800 via-amber-900 to-stone-950',
+      label: 'শিক্ষাবিদ ও সংস্কারক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-orange-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Lamp + Pen Nib symbolizing knowledge and reform */}
+          <path d="M32 10 L44 30 L36 46 H28 L20 30 Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <line x1="32" y1="10" x2="32" y2="28" stroke="currentColor" strokeWidth="2" />
+          <circle cx="32" cy="31" r="3" fill="currentColor" />
+          <rect x="24" y="46" width="16" height="6" rx="2" fill="currentColor" fillOpacity="0.6" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('jc-bose') || text.includes('jagadish') || text.includes('জগদীশচন্দ্র')) {
+    return {
+      bg: 'from-emerald-800 via-teal-900 to-slate-950',
+      label: 'বিজ্ঞানী',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-emerald-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Radio Waves + Plant Leaf symbolizing microwave & plant biophysics */}
+          <path d="M18 46 C18 30, 30 18, 46 18 C46 34, 34 46, 18 46 Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M18 46 L38 26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M14 26 A14 14 0 0 1 28 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.8" />
+          <path d="M10 22 A20 20 0 0 1 24 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.5" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('lalon') || text.includes('লালন')) {
+    return {
+      bg: 'from-amber-900 via-orange-950 to-stone-950',
+      label: 'বাউল সাধক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Minimal Ektara (iconic Baul instrument) */}
+          <circle cx="32" cy="40" r="11" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.5" />
+          <path d="M25 32 L29 10 H35 L39 32" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <line x1="32" y1="10" x2="32" y2="48" stroke="currentColor" strokeWidth="2" />
+          <circle cx="32" cy="9" r="3" fill="currentColor" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('sn-bose') || text.includes('satyendra') || text.includes('সত্যেন্দ্রনাথ')) {
+    return {
+      bg: 'from-violet-800 via-indigo-900 to-slate-950',
+      label: 'পদার্থবিজ্ঞানী',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-violet-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Quantum wave + boson particles */}
+          <path d="M8 32 Q16 14, 24 32 T40 32 T56 32" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="20" cy="24" r="4" fill="currentColor" fillOpacity="0.85" />
+          <circle cx="32" cy="32" r="5" fill="currentColor" />
+          <circle cx="44" cy="40" r="4" fill="currentColor" fillOpacity="0.85" />
+          <circle cx="32" cy="32" r="18" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" strokeOpacity="0.7" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('satyajit') || text.includes('সত্যজিৎ')) {
+    return {
+      bg: 'from-slate-800 via-zinc-900 to-black',
+      label: 'চলচ্চিত্র নির্মাতা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Classic Film Reel & Camera Frame */}
+          <rect x="10" y="18" width="32" height="28" rx="4" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.5" />
+          <polygon points="42,26 56,19 56,45 42,38" fill="currentColor" fillOpacity="0.35" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="20" cy="28" r="3" fill="currentColor" />
+          <circle cx="32" cy="28" r="3" fill="currentColor" />
+          <line x1="16" y1="38" x2="36" y2="38" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('ibn sina') || text.includes('avicenna') || text.includes('ইবনে সিনা')) {
+    return {
+      bg: 'from-emerald-800 via-teal-900 to-slate-950',
+      label: 'চিকিৎসক ও দার্শনিক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-emerald-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Medical Scroll & Mortar */}
+          <path d="M16 14 H44 A4 4 0 0 1 48 18 V46 A4 4 0 0 1 44 50 H16 Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.5" />
+          <path d="M32 23 V39 M24 31 H40" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="20" y1="14" x2="20" y2="50" stroke="currentColor" strokeWidth="2" opacity="0.6" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('galileo') || text.includes('গ্যালিলিও')) {
+    return {
+      bg: 'from-indigo-800 via-blue-900 to-slate-950',
+      label: 'জ্যোতির্বিদ',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Refracting Telescope & Star */}
+          <line x1="16" y1="42" x2="46" y2="18" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+          <line x1="14" y1="44" x2="48" y2="16" stroke="currentColor" strokeWidth="2" opacity="0.5" />
+          <path d="M32 30 L24 52 M32 30 L40 52" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="51" cy="13" r="3" fill="currentColor" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('newton') || text.includes('নিউটন')) {
+    return {
+      bg: 'from-violet-900 via-indigo-950 to-slate-950',
+      label: 'পদার্থবিজ্ঞানী',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-violet-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Optical Prism & Light Rays */}
+          <line x1="8" y1="34" x2="24" y2="30" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <polygon points="32,14 48,46 16,46" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <line x1="40" y1="30" x2="56" y2="24" stroke="#fca5a5" strokeWidth="2" strokeLinecap="round" />
+          <line x1="41" y1="33" x2="56" y2="33" stroke="#fde047" strokeWidth="2" strokeLinecap="round" />
+          <line x1="42" y1="36" x2="56" y2="42" stroke="#93c5fd" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('darwin') || text.includes('ডারউইন')) {
+    return {
+      bg: 'from-green-800 via-emerald-900 to-stone-950',
+      label: 'প্রকৃতিবিদ',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-lime-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Branching Tree of Life */}
+          <path d="M32 52 V28" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M32 36 C24 34 18 28 16 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M32 34 C40 32 46 26 48 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M32 28 C28 22 26 16 32 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="16" cy="16" r="4" fill="currentColor" fillOpacity="0.45" />
+          <circle cx="48" cy="16" r="4" fill="currentColor" fillOpacity="0.45" />
+          <circle cx="32" cy="12" r="4" fill="currentColor" fillOpacity="0.45" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('curie') || text.includes('কুরি')) {
+    return {
+      bg: 'from-cyan-800 via-teal-900 to-slate-950',
+      label: 'পদার্থ ও রসায়নবিদ',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-cyan-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Laboratory Flask & Glow */}
+          <path d="M26 14 H38 M28 14 V26 L16 46 A4 4 0 0 0 19.5 52 H44.5 A4 4 0 0 0 48 46 L36 26 V14" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="32" cy="40" r="5" fill="currentColor" fillOpacity="0.55" />
+          <circle cx="28" cy="34" r="2" fill="currentColor" />
+          <circle cx="37" cy="32" r="1.5" fill="currentColor" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('tesla') || text.includes('টেসলা')) {
+    return {
+      bg: 'from-sky-800 via-indigo-900 to-slate-950',
+      label: 'উদ্ভাবক ও প্রকৌশলী',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Tesla Coil & Electric Arc */}
+          <rect x="24" y="42" width="16" height="8" rx="2" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="2" />
+          <rect x="28" y="24" width="8" height="18" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2" />
+          <ellipse cx="32" cy="20" rx="12" ry="5" fill="currentColor" fillOpacity="0.35" stroke="currentColor" strokeWidth="2" />
+          <path d="M20 18 L12 12 L16 20 L8 22 M44 18 L52 12 L48 20 L56 22" stroke="#fde047" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('socrates') || text.includes('সক্রেটিস')) {
+    return {
+      bg: 'from-stone-700 via-slate-800 to-zinc-950',
+      label: 'গ্রিক দার্শনিক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Question Mark & Greek Pillar Base */}
+          <path d="M24 24 C24 16 40 16 40 24 C40 30 32 30 32 37" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="32" cy="45" r="2.8" fill="currentColor" />
+          <line x1="18" y1="53" x2="46" y2="53" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('plato') || text.includes('প্লেটো')) {
+    return {
+      bg: 'from-blue-900 via-slate-900 to-zinc-950',
+      label: 'দার্শনিক ও শিক্ষাবিদ',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-blue-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Classical Academy Temple */}
+          <polygon points="32,12 52,24 12,24" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <line x1="20" y1="24" x2="20" y2="46" stroke="currentColor" strokeWidth="3" />
+          <line x1="32" y1="24" x2="32" y2="46" stroke="currentColor" strokeWidth="3" />
+          <line x1="44" y1="24" x2="44" y2="46" stroke="currentColor" strokeWidth="3" />
+          <line x1="12" y1="48" x2="52" y2="48" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('aristotle') || text.includes('অ্যারিস্টটল')) {
+    return {
+      bg: 'from-amber-900 via-stone-900 to-slate-950',
+      label: 'দার্শনিক ও বিজ্ঞানী',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Owl of Wisdom / Logic Scrolls */}
+          <rect x="14" y="16" width="36" height="32" rx="4" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.5" />
+          <line x1="32" y1="16" x2="32" y2="48" stroke="currentColor" strokeWidth="2" />
+          <line x1="20" y1="26" x2="27" y2="26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="20" y1="33" x2="27" y2="33" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="37" y1="26" x2="44" y2="26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="37" y1="33" x2="44" y2="33" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('confucius') || text.includes('কনফুসিয়াস')) {
+    return {
+      bg: 'from-red-900 via-rose-950 to-stone-950',
+      label: 'চীনা দার্শনিক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Bamboo Scroll */}
+          <rect x="18" y="14" width="6" height="36" rx="2" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="2" />
+          <rect x="29" y="14" width="6" height="36" rx="2" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="2" />
+          <rect x="40" y="14" width="6" height="36" rx="2" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="2" />
+          <line x1="14" y1="24" x2="50" y2="24" stroke="currentColor" strokeWidth="2" />
+          <line x1="14" y1="40" x2="50" y2="40" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('ibn khaldun') || text.includes('khaldun') || text.includes('ইবনে খালদুন')) {
+    return {
+      bg: 'from-teal-900 via-emerald-950 to-slate-950',
+      label: 'ইতিহাস ও সমাজবিদ',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-teal-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Cycle & Compass (Rise/Fall of Societies) */}
+          <circle cx="32" cy="32" r="18" stroke="currentColor" strokeWidth="2.5" strokeDasharray="5 3" />
+          <polygon points="32,16 38,32 32,48 26,32" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2" />
+          <circle cx="32" cy="32" r="3" fill="currentColor" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('rumi') || text.includes('রুমি')) {
+    return {
+      bg: 'from-amber-800 via-orange-950 to-stone-950',
+      label: 'কবি ও সুফি সাধক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Stylized Ney Reed Flute & Swirl */}
+          <line x1="16" y1="48" x2="48" y2="16" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+          <path d="M22 24 C22 14 40 12 42 22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
+          <circle cx="26" cy="38" r="1.8" fill="#451a03" />
+          <circle cx="32" cy="32" r="1.8" fill="#451a03" />
+          <circle cx="38" cy="26" r="1.8" fill="#451a03" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('shakespeare') || text.includes('শেকসপিয়র')) {
+    return {
+      bg: 'from-rose-900 via-purple-950 to-slate-950',
+      label: 'নাট্যকার ও কবি',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-rose-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Quill Pen & Stage Mask */}
+          <path d="M46 14 C36 16 24 28 18 46 L26 42 C36 36 46 26 46 14 Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <line x1="16" y1="50" x2="46" y2="14" stroke="currentColor" strokeWidth="2" />
+          <line x1="14" y1="50" x2="48" y2="50" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('ashoka') || text.includes('অশোক')) {
+    return {
+      bg: 'from-amber-800 via-orange-950 to-stone-950',
+      label: 'মৌর্য সম্রাট ও শাসক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Ashoka Dharma Chakra */}
+          <circle cx="32" cy="32" r="20" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.5" />
+          <circle cx="32" cy="32" r="5" fill="currentColor" fillOpacity="0.4" stroke="currentColor" strokeWidth="2" />
+          <line x1="32" y1="12" x2="32" y2="52" stroke="currentColor" strokeWidth="1.8" />
+          <line x1="12" y1="32" x2="52" y2="32" stroke="currentColor" strokeWidth="1.8" />
+          <line x1="18" y1="18" x2="46" y2="46" stroke="currentColor" strokeWidth="1.8" />
+          <line x1="46" y1="18" x2="18" y2="46" stroke="currentColor" strokeWidth="1.8" />
+          <line x1="24" y1="13.5" x2="40" y2="50.5" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
+          <line x1="40" y1="13.5" x2="24" y2="50.5" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
+          <line x1="13.5" y1="24" x2="50.5" y2="40" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
+          <line x1="13.5" y1="40" x2="50.5" y2="24" stroke="currentColor" strokeWidth="1.2" opacity="0.7" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('alexander') || text.includes('আলেকজান্ডার')) {
+    return {
+      bg: 'from-yellow-800 via-red-950 to-slate-950',
+      label: 'মেসিডোনিয়ার শাসক ও সেনাপতি',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-yellow-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Macedonian Sunburst & Spear */}
+          <circle cx="32" cy="32" r="8" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="2.2" />
+          <line x1="32" y1="8" x2="32" y2="20" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="32" y1="44" x2="32" y2="56" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="8" y1="32" x2="20" y2="32" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="44" y1="32" x2="56" y2="32" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="15" y1="15" x2="23" y2="23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="41" y1="41" x2="49" y2="49" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="49" y1="15" x2="41" y2="23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="23" y1="41" x2="15" y2="49" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('julius caesar') || text.includes('সিজার')) {
+    return {
+      bg: 'from-red-900 via-rose-950 to-stone-950',
+      label: 'রোমান সেনাপতি ও রাষ্ট্রনায়ক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-red-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Roman Laurel Wreath */}
+          <path d="M22 48 C14 40 12 24 22 14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M42 48 C50 40 52 24 42 14" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M18 38 L12 34 M16 28 L10 24 M20 20 L15 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M46 38 L52 34 M48 28 L54 24 M44 20 L49 15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <path d="M24 50 L32 46 L40 50" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="32" cy="28" r="6" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('genghis khan') || text.includes('চেঙ্গিস খান')) {
+    return {
+      bg: 'from-slate-800 via-zinc-900 to-amber-950',
+      label: 'মঙ্গোল সাম্রাজ্যের প্রতিষ্ঠাতা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Composite Bow & Arrow */}
+          <path d="M18 14 C28 18 28 24 24 32 C28 40 28 46 18 50" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+          <line x1="18" y1="14" x2="18" y2="50" stroke="currentColor" strokeWidth="1.5" opacity="0.65" />
+          <line x1="18" y1="32" x2="48" y2="32" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <polyline points="42,26 50,32 42,38" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('lincoln') || text.includes('লিংকন')) {
+    return {
+      bg: 'from-blue-900 via-slate-900 to-neutral-950',
+      label: 'মার্কিন রাষ্ট্রপতি ও আইনজীবী',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Classic Stovepipe Hat Silhouette */}
+          <rect x="20" y="14" width="24" height="30" rx="2" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2.5" />
+          <line x1="20" y1="38" x2="44" y2="38" stroke="currentColor" strokeWidth="2" opacity="0.7" />
+          <line x1="10" y1="45" x2="54" y2="45" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('gandhi') || text.includes('গান্ধী')) {
+    return {
+      bg: 'from-orange-800 via-amber-950 to-stone-950',
+      label: 'স্বাধীনতা আন্দোলনের নেতা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-orange-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Minimalist Charkha Wheel */}
+          <circle cx="28" cy="34" r="14" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.4" />
+          <circle cx="28" cy="34" r="3" fill="currentColor" />
+          <line x1="28" y1="20" x2="28" y2="48" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="14" y1="34" x2="42" y2="34" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="18" y1="24" x2="38" y2="44" stroke="currentColor" strokeWidth="1.6" />
+          <line x1="38" y1="24" x2="18" y2="44" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M40 24 L52 30 L52 44" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('mandela') || text.includes('ম্যান্ডেলা')) {
+    return {
+      bg: 'from-emerald-800 via-teal-950 to-slate-950',
+      label: 'দক্ষিণ আফ্রিকার রাষ্ট্রপতি ও নেতা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-emerald-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Rising Sun of Freedom */}
+          <path d="M12 42 H52" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M18 42 A14 14 0 0 1 46 42" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.5" />
+          <line x1="32" y1="14" x2="32" y2="22" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="18" y1="22" x2="23" y2="27" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="46" y1="22" x2="41" y2="27" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="20" y1="49" x2="44" y2="49" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" opacity="0.6" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('mother teresa') || text.includes('মাদার তেরেসা')) {
+    return {
+      bg: 'from-sky-800 via-blue-950 to-slate-950',
+      label: 'মানবসেবিকা ও মিশনারি',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-100 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Heart Held in Two Simple Lines */}
+          <path d="M32 42 C20 34 18 24 24 20 C28 18 31 20 32 23 C33 20 36 18 40 20 C46 24 44 34 32 42 Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M12 40 C16 48 24 52 32 52 C40 52 48 48 52 40" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" opacity="0.8" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('da vinci') || text.includes('দা ভিঞ্চি')) {
+    return {
+      bg: 'from-stone-800 via-amber-950 to-slate-950',
+      label: 'চিত্রশিল্পী, বিজ্ঞানী ও উদ্ভাবক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-100 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Vitruvian Circle & Square */}
+          <circle cx="32" cy="32" r="20" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="16" y="19" width="32" height="32" stroke="currentColor" strokeWidth="2" opacity="0.78" />
+          <circle cx="32" cy="24" r="3" fill="currentColor" />
+          <line x1="20" y1="30" x2="44" y2="30" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="32" y1="27" x2="32" y2="40" stroke="currentColor" strokeWidth="2" />
+          <line x1="32" y1="40" x2="24" y2="50" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="32" y1="40" x2="40" y2="50" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('muhammad') || text.includes('মুহাম্মদ')) {
+    return {
+      bg: 'from-emerald-900 via-teal-950 to-slate-950',
+      label: 'নবী ও সমাজসংস্কারক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-emerald-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Respectful Geometric Rub el Hizb (8-pointed star) & Crescent */}
+          <rect x="20" y="20" width="24" height="24" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="20" y="20" width="24" height="24" transform="rotate(45 32 32)" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.2" />
+          <circle cx="32" cy="32" r="5" fill="currentColor" fillOpacity="0.5" />
+        </svg>
+      )
+    };
+  }
+
+  if ((text.includes('moses') || text.includes('মুসা')) && !text.includes('mansa') && !text.includes('মানসা')) {
+    return {
+      bg: 'from-indigo-900 via-slate-900 to-amber-950',
+      label: 'নবী ও আইনদাতা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Symbolic Stone Tablets of Law */}
+          <path d="M16 48 V22 A8 8 0 0 1 32 22 V48 Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.2" />
+          <path d="M32 48 V22 A8 8 0 0 1 48 22 V48 Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.2" />
+          <line x1="20" y1="28" x2="28" y2="28" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="20" y1="34" x2="28" y2="34" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="20" y1="40" x2="28" y2="40" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="36" y1="28" x2="44" y2="28" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="36" y1="34" x2="44" y2="34" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="36" y1="40" x2="44" y2="40" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('jesus') || text.includes('যীশু') || text.includes('ঈসা')) {
+    return {
+      bg: 'from-sky-900 via-indigo-950 to-slate-950',
+      label: 'আধ্যাত্মিক শিক্ষক ও নবী',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-100 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Symbolic Radiating Light & Olive Arc */}
+          <circle cx="32" cy="32" r="8" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="2.2" />
+          <line x1="32" y1="10" x2="32" y2="19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="32" y1="45" x2="32" y2="54" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="10" y1="32" x2="19" y2="32" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="45" y1="32" x2="54" y2="32" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M16 48 C22 44 42 44 48 48" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.65" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('buddha') || text.includes('বুদ্ধ')) {
+    return {
+      bg: 'from-amber-800 via-purple-950 to-slate-950',
+      label: 'আধ্যাত্মিক শিক্ষক ও দার্শনিক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Symbolic Lotus Blossom */}
+          <path d="M32 16 C37 24 38 34 32 44 C26 34 27 24 32 16 Z" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="2.2" />
+          <path d="M32 44 C22 40 16 32 14 24 C22 25 28 31 32 44 Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2" />
+          <path d="M32 44 C42 40 48 32 50 24 C42 25 36 31 32 44 Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2" />
+          <line x1="14" y1="48" x2="50" y2="48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" opacity="0.7" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('elon musk') || text.includes('ইলন মাস্ক')) {
+    return {
+      bg: 'from-slate-900 via-cyan-950 to-indigo-950',
+      label: 'উদ্যোক্তা ও মহাকাশ প্রযুক্তি',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-cyan-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Minimalist Rocket */}
+          <path d="M32 10 C38 18 40 30 39 42 H25 C24 30 26 18 32 10 Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <circle cx="32" cy="26" r="4" fill="currentColor" fillOpacity="0.45" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M25 38 L18 46 L26 44 M39 38 L46 46 L38 44" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M28 48 L32 55 L36 48" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.75" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('bill gates') || text.includes('বিল গেটস')) {
+    return {
+      bg: 'from-blue-900 via-sky-950 to-slate-950',
+      label: 'সফটওয়্যার ও বিশ্ব-স্বাস্থ্য',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Clean Four-Pane Grid */}
+          <rect x="14" y="14" width="16" height="16" rx="2" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="34" y="14" width="16" height="16" rx="2" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="14" y="34" width="16" height="16" rx="2" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="34" y="34" width="16" height="16" rx="2" fill="currentColor" fillOpacity="0.28" stroke="currentColor" strokeWidth="2.2" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('jeff bezos') || text.includes('জেফ বেজোস')) {
+    return {
+      bg: 'from-amber-900 via-orange-950 to-slate-950',
+      label: 'ই-কমার্স ও ক্লাউড সেবা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Parcel Box & Cloud Arc */}
+          <path d="M16 26 L32 16 L48 26 V44 L32 54 L16 44 Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+          <path d="M16 26 L32 35 L48 26" stroke="currentColor" strokeWidth="2.2" />
+          <line x1="32" y1="35" x2="32" y2="54" stroke="currentColor" strokeWidth="2.2" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('berners-lee') || text.includes('বার্নার্স')) {
+    return {
+      bg: 'from-teal-900 via-cyan-950 to-slate-950',
+      label: 'ওয়ার্ল্ড ওয়াইড ওয়েব উদ্ভাবক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-teal-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Connected Globe / Web */}
+          <circle cx="32" cy="32" r="20" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="2.4" />
+          <ellipse cx="32" cy="32" rx="9" ry="20" stroke="currentColor" strokeWidth="2" />
+          <line x1="12" y1="32" x2="52" y2="32" stroke="currentColor" strokeWidth="2" />
+          <line x1="15" y1="22" x2="49" y2="22" stroke="currentColor" strokeWidth="1.6" opacity="0.7" />
+          <line x1="15" y1="42" x2="49" y2="42" stroke="currentColor" strokeWidth="1.6" opacity="0.7" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('mansa musa') || text.includes('মানসা মুসা')) {
+    return {
+      bg: 'from-yellow-800 via-amber-950 to-stone-950',
+      label: 'মালি সাম্রাজ্যের শাসক',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-yellow-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Stylized Crown & Gold Disc */}
+          <path d="M14 44 L18 22 L32 33 L46 22 L50 44 Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <circle cx="32" cy="17" r="4" fill="currentColor" fillOpacity="0.5" stroke="currentColor" strokeWidth="1.8" />
+          <line x1="14" y1="49" x2="50" y2="49" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('rockefeller') || text.includes('রকফেলার')) {
+    return {
+      bg: 'from-zinc-800 via-slate-900 to-amber-950',
+      label: 'শিল্পপতি ও চিকিৎসা দাতা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Stylized Oil Drop */}
+          <path d="M32 10 C32 10 48 28 48 39 C48 48 40.8 54 32 54 C23.2 54 16 48 16 39 C16 28 32 10 32 10 Z" fill="currentColor" fillOpacity="0.24" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M26 42 C26 38 28 34 30 31" stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('carnegie') || text.includes('কার্নেগি')) {
+    return {
+      bg: 'from-emerald-900 via-slate-900 to-stone-950',
+      label: 'ইস্পাত শিল্প ও লাইব্রেরি',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-emerald-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Classical Library Pediment & Columns */}
+          <polygon points="10,24 32,12 54,24" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+          <line x1="18" y1="24" x2="18" y2="46" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+          <line x1="32" y1="24" x2="32" y2="46" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+          <line x1="46" y1="24" x2="46" y2="46" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+          <line x1="12" y1="48" x2="52" y2="48" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('laozi') || text.includes('lao tzu') || text.includes('লাওৎসে')) {
+    return {
+      bg: 'from-cyan-900 via-teal-950 to-slate-950',
+      label: 'তাও দর্শন',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-cyan-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Flowing water & balance circle */}
+          <circle cx="32" cy="32" r="21" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="2.5" />
+          <path d="M32 11a10.5 10.5 0 0 1 0 21 10.5 10.5 0 0 0 0 21" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="32" cy="21.5" r="3" fill="currentColor" />
+          <circle cx="32" cy="42.5" r="3" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('sun tzu') || text.includes('সান জু')) {
+    return {
+      bg: 'from-amber-900 via-stone-900 to-slate-950',
+      label: 'রণকৌশল ও প্রজ্ঞা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Bamboo scroll slips bound together */}
+          <rect x="13" y="14" width="7" height="36" rx="2" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="24" y="14" width="7" height="36" rx="2" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="35" y="14" width="7" height="36" rx="2" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2.2" />
+          <rect x="46" y="14" width="7" height="36" rx="2" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2.2" />
+          <line x1="11" y1="23" x2="55" y2="23" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="11" y1="41" x2="55" y2="41" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('zoroaster') || text.includes('zarathustra') || text.includes('জরথুস্ত্র')) {
+    return {
+      bg: 'from-orange-900 via-amber-950 to-slate-950',
+      label: 'প্রাচীন ইরানি দর্শন',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-orange-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Non-figural radiant flame & chalice */}
+          <path d="M32 10c7 9 11 15 11 22a11 11 0 1 1-22 0c0-7 4-13 11-22Z" fill="currentColor" fillOpacity="0.25" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M32 23c3 4 4.5 6.5 4.5 9.5a4.5 4.5 0 1 1-9 0c0-3 1.5-5.5 4.5-9.5Z" fill="currentColor" fillOpacity="0.55" />
+          <path d="M18 48h28" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+          <path d="M24 53h16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('chanakya') || text.includes('kautilya') || text.includes('চাণক্য')) {
+    return {
+      bg: 'from-rose-950 via-stone-900 to-slate-950',
+      label: 'রাষ্ট্রনীতি ও অর্থশাস্ত্র',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-rose-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          {/* Balanced scales of statecraft */}
+          <line x1="32" y1="12" x2="32" y2="50" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+          <line x1="14" y1="20" x2="50" y2="20" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+          <path d="M14 20l-6 14h12l-6-14Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M50 20l-6 14h12l-6-14Z" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+          <line x1="21" y1="50" x2="43" y2="50" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  // Batch 8: 4 Prophets (respectful non-figural geometric/architectural symbols)
+  if (text.includes('abraham') || text.includes('ibrahim') || text.includes('ইব্রাহিম')) {
+    return {
+      bg: 'from-emerald-950 via-teal-950 to-slate-950',
+      label: 'একেশ্বরবাদের ঐতিহ্য',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <rect x="20" y="20" width="24" height="24" rx="2" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.6" />
+          <line x1="20" y1="27" x2="44" y2="27" stroke="currentColor" strokeWidth="2.2" />
+          <path d="M32 9v5M14 14l4 4M50 14l-4 4M32 50v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('noah') || text.includes('nuh') || text.includes('নূহ')) {
+    return {
+      bg: 'from-sky-950 via-blue-950 to-slate-950',
+      label: 'প্রাচীন নবী ও ঐতিহ্য',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M12 34h40l-7 10H19l-7-10Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+          <rect x="21" y="24" width="22" height="10" rx="1.5" stroke="currentColor" strokeWidth="2.2" />
+          <path d="M10 50c6-4 12-4 18 0s12 4 18 0 6-4 8-2" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('david') || text.includes('dawud') || text.includes('দাউদ')) {
+    return {
+      bg: 'from-indigo-950 via-slate-900 to-amber-950',
+      label: 'নবী, রাজা ও কাব্য',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <polygon points="32,12 48,40 16,40" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+          <polygon points="32,52 16,24 48,24" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('solomon') || text.includes('sulaiman') || text.includes('সুলাইমান')) {
+    return {
+      bg: 'from-amber-950 via-yellow-950 to-slate-950',
+      label: 'প্রজ্ঞা ও ন্যায়বিচার',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-yellow-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M14 44h36l-3-20-9 9-6-13-6 13-9-9-3 20Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <line x1="14" y1="50" x2="50" y2="50" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  // Batch 9A & 9B: 10 Major Rulers
+  if (text.includes('hammurabi') || text.includes('হাম্মুরাবি')) {
+    return {
+      bg: 'from-stone-900 via-amber-950 to-slate-950',
+      label: 'প্রাচীন আইন-সংহিতা',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-stone-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M20 52V20a12 12 0 0 1 24 0v32H20Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.4" />
+          <line x1="25" y1="28" x2="39" y2="28" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="25" y1="35" x2="39" y2="35" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+          <line x1="25" y1="42" x2="35" y2="42" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('cyrus') || text.includes('সাইরাস')) {
+    return {
+      bg: 'from-amber-900 via-orange-950 to-slate-950',
+      label: 'পারস্য সাম্রাজ্য',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <rect x="14" y="23" width="36" height="18" rx="9" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.4" />
+          <line x1="22" y1="29" x2="42" y2="29" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="22" y1="35" x2="42" y2="35" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('qin shi huang') || text.includes('চিন শি')) {
+    return {
+      bg: 'from-slate-900 via-stone-900 to-red-950',
+      label: 'প্রথম চীনা সম্রাট',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-red-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M10 46V26h8v6h10v-6h8v6h10v-6h8v20H10Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.3" strokeLinejoin="round" />
+          <rect x="27" y="37" width="10" height="9" fill="currentColor" fillOpacity="0.35" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('augustus') || text.includes('অগাস্টাস')) {
+    return {
+      bg: 'from-purple-950 via-rose-950 to-slate-950',
+      label: 'রোমান সাম্রাজ্য',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-rose-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M16 18h32M18 24h28M22 24v22M32 24v22M42 24v22M14 48h36" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('umar') || text.includes('উমর')) {
+    return {
+      bg: 'from-emerald-950 via-teal-950 to-slate-950',
+      label: 'প্রশাসন ও ন্যায়বিচার',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-emerald-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <line x1="32" y1="14" x2="32" y2="50" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="16" y1="22" x2="48" y2="22" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="16" cy="34" r="5" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2" />
+          <circle cx="48" cy="34" r="5" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="2" />
+          <line x1="22" y1="50" x2="42" y2="50" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('charlemagne') || text.includes('শার্লামেন')) {
+    return {
+      bg: 'from-blue-950 via-indigo-950 to-slate-950',
+      label: 'ইউরোপীয় সম্রাট',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-blue-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M18 46V26l14-12 14 12v20H18Z" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M32 14v32M24 32h16" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('saladin') || text.includes('সালাহউদ্দিন')) {
+    return {
+      bg: 'from-teal-950 via-emerald-950 to-slate-950',
+      label: 'জেরুজালেম ও কূটনীতি',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-teal-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M32 11l16 7v14c0 10-7 17-16 21-9-4-16-11-16-21V18l16-7Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M32 22l2.6 5.5L41 28l-4.5 4.2 1.2 6-5.7-3-5.7 3 1.2-6L23 28l6.4-.5L32 22Z" fill="currentColor" fillOpacity="0.45" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('akbar') || text.includes('আকবর')) {
+    return {
+      bg: 'from-red-950 via-amber-950 to-slate-950',
+      label: 'মুঘল সম্রাট',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M16 48V24a16 16 0 0 1 32 0v24" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M23 48V34a9 9 0 0 1 18 0v14" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.2" />
+          <line x1="12" y1="48" x2="52" y2="48" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('suleiman') || text.includes('সুলেমান')) {
+    return {
+      bg: 'from-emerald-950 via-slate-900 to-amber-950',
+      label: 'অটোমান সুলতান',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-amber-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <path d="M16 44c0-11 7-20 16-20s16 9 16 20H16Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M32 14v10M12 44h40M14 50h36" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      )
+    };
+  }
+
+  if (text.includes('napoleon') || text.includes('নেপোলিয়ন')) {
+    return {
+      bg: 'from-blue-950 via-slate-900 to-rose-950',
+      label: 'ফরাসি সম্রাট ও আইন',
+      svg: (
+        <svg className="w-16 h-16 sm:w-20 sm:h-20 text-sky-200 drop-shadow-lg" viewBox="0 0 64 64" fill="none">
+          <rect x="18" y="14" width="28" height="36" rx="3" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.4" />
+          <line x1="25" y1="24" x2="39" y2="24" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="25" y1="32" x2="39" y2="32" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+          <line x1="25" y1="40" x2="34" y2="40" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
       )
     };
@@ -689,16 +1580,23 @@ export const PersonalitiesScreen: React.FC<Props> = ({
       return Array.isArray(arr) ? arr.filter(item => typeof item === 'string' && item.trim().length > 0) : [];
     };
 
+    const openingHookText = getStrictDeepText(deepProfile.openingHook, 'openingHook');
     const whyImportantText = getStrictDeepText(deepProfile.whyImportant, 'whyImportant');
+    const lifeStoryText = getStrictDeepText(deepProfile.lifeStory, 'lifeStory');
     const worldviewText = getStrictDeepText(deepProfile.worldview, 'worldview');
     const signatureWorksList = getStrictDeepList(deepProfile.signatureWorks);
     const coreIdeasList = getStrictDeepList(deepProfile.coreIdeas);
     const societalImpactText = getStrictDeepText(deepProfile.societalImpact, 'societalImpact');
     const relevanceTodayText = getStrictDeepText(deepProfile.relevanceToday, 'relevanceToday');
+    const controversyText = getStrictDeepText(deepProfile.controversySummary, 'controversySummary');
     const lessonsLearnedList = getStrictDeepList(deepProfile.lessonsLearned);
     const historicalNuanceText = getStrictDeepText(deepProfile.historicalNuance, 'historicalNuance');
     const relatedPeopleList = getStrictDeepList(deepProfile.relatedPeople);
+    const relatedBooksList = getStrictDeepList(deepProfile.relatedBooks);
     const relatedTopicsList = getStrictDeepList(deepProfile.relatedTopics);
+    const sourcesList = Array.isArray(deepProfile.sources)
+      ? deepProfile.sources.filter(src => src && typeof src.title === 'string' && src.title.trim().length > 0)
+      : [];
     const timelineEvents = (deepProfile.timeline || [])
       .map(item => ({
         year: item.year,
@@ -726,7 +1624,9 @@ export const PersonalitiesScreen: React.FC<Props> = ({
       achievementsTitle: text.achievementsTitle,
       challengesTitle: text.challengesTitle,
       legacyTitle: text.legacyTitle,
+      openingHookText,
       whyImportantText,
+      lifeStoryText,
       traitsText: getDetailVal(detail.personalityTraits, 'traits', 'personalityTraits'),
       worldviewText,
       workText: getDetailVal(detail.mainWork, 'work', 'mainWork'),
@@ -736,6 +1636,7 @@ export const PersonalitiesScreen: React.FC<Props> = ({
       timelineEvents,
       societalImpactText,
       relevanceTodayText,
+      controversyText,
       challengesText: getDetailVal(detail.challengesAndCriticisms, 'challenges', 'challengesAndCriticisms'),
       historicalNuanceText,
       lessonsLearnedList,
@@ -774,9 +1675,65 @@ export const PersonalitiesScreen: React.FC<Props> = ({
 
         if (p.id === 'pers-tagore' && /(tagore|রবীন্দ্রনাথ|ঠাকুর|тагор|泰戈尔|طاغور|タゴール|타고르)/i.test(cleanLabel)) return true;
         if (p.id === 'pers-kazi-nazrul' && /(nazrul|নজরুল|назрул|纳兹鲁尔|نذر الإسلام|ナズルル|나즈룰)/i.test(cleanLabel)) return true;
-        if (p.id === 'pers-bangabandhu' && /(mujib|bangabandhu|বঙ্গবন্ধু|মুজিব|муджибур|穆吉布|مجيب الرحمن|ムジブル|무지부르)/i.test(cleanLabel)) return true;
         if (p.id === 'pers-einstein' && /(einstein|আইনস্টাইন|эйнштейн|爱因斯坦|أينشتاين|アインシュタイン|아인슈타인)/i.test(cleanLabel)) return true;
         if (p.id === 'pers-apjadbul' && /(kalam|কালাম|калам|卡拉姆|كلام|カラム|칼람)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-begum-rokeya' && /(rokeya|roquiah|রোকেয়া|রোকেয়া)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-vidyasagar' && /(vidyasagar|বিদ্যাসাগর)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-jc-bose' && /(jagadish|জগদীশচন্দ্র)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-lalon' && /(lalon|লালন)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-sn-bose' && /(satyendra|সত্যেন্দ্রনাথ)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-satyajit-ray' && /(satyajit|সত্যজিৎ)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-ibn-sina' && /(ibn sina|avicenna|ইবনে সিনা|ابن سينا|アヴィセンナ|이븐 시나)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-galileo' && /(galileo|galilée|galileu|গ্যালিলিও|ガリレオ|갈릴레오)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-newton' && /(newton|নিউটন|ньютон|牛顿|نيوتن|ニュートン|뉴턴)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-darwin' && /(darwin|ডারউইন|дарвин|达尔文|داروين|ダーウィン|다윈)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-marie-curie' && /(curie|কুরি|кюри|居里|كوري|キュリー|퀴리)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-nikola-tesla' && /(tesla|টেসলা|тесла|特斯拉|تسلا|テスラ|테슬라)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-socrates' && /(socrates|সক্রেটিস|сократ|苏格拉底|سقراط|ソクラテス|소크라테스)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-plato' && /(plato|প্লেটো|платон|柏拉图|أفلاطون|プラトン|플라톤)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-aristotle' && /(aristotle|অ্যারিস্টটল|аристотель|亚里士多德|أرسطو|アリストテレス|아리스토텔레스)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-confucius' && /(confucius|কনফুসিয়াস|конфуций|孔子|كونفوشيوس|공자)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-ibn-khaldun' && /(khaldun|ইবনে খালদুন|хальдун|赫勒敦|خلدون|ハルドゥーン|할둔)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-rumi' && /(rumi|rûmî|রুমি|руми|鲁米|الرومي|ルーミー|루미)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-shakespeare' && /(shakespeare|শেকসপিয়র|шекспир|莎士比亚|شكسبير|シェイクスピア|셰익스피어)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-ashoka' && /(ashoka|অশোক|अशोक|ашока|阿育王|أشوكا|アショーカ|아소카)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-alexander' && /(alexander|আলেকজান্ডার|सिकंदर|александр|亚历山大|الإسكندر|アレクサンドロス|알렉산드로스)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-julius-caesar' && /(julius caesar|caesar|সিজার|सीज़र|цезарь|凯撒|قيصر|カエサル|카이사르)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-genghis-khan' && /(genghis|chinggis|চেঙ্গিস|चंगेज़|чингисхан|成吉思汗|جنكيز|チンギス|칭기즈)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-lincoln' && /(lincoln|লিংকন|लिंकन|линкольн|林肯|لينكولن|リンカーン|링컨)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-gandhi' && /(gandhi|গান্ধী|गांधी|ганди|甘地|غاندي|ガンディー|간디)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-mandela' && /(mandela|ম্যান্ডেলা|मंडेला|мандела|曼德拉|مانديلا|マンデラ|만델라)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-mother-teresa' && /(mother teresa|teresa|তেরেসা|टेरेसा|тереза|特蕾莎|تيريزا|テレサ|테레사)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-da-vinci' && /(da vinci|davinci|দা ভিঞ্চি|दा विंची|да винчи|达芬奇|دا فينشي|ダ・ヴィンチ|다빈치)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-muhammad' && /(muhammad|mohammed|মুহাম্মদ|মুহাম্মাদ|मुहम्मद|мухаммед|穆罕默德|محمد|ムハンマド|무함마드)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-moses' && !/(mansa|মানসা|मंसा|манса|曼萨|مانسا|マンサ|만사)/i.test(cleanLabel) && /(moses|musa|মুসা|मूसा|моисей|摩西|موسى|モーセ|모세)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-jesus' && /(jesus|christ|isa|যীশু|যিশু|ঈসা|यीशु|ईसा|иисус|耶稣|يسوع|عيسى|イエス|예수)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-buddha' && /(buddha|siddhartha|gautama|বুদ্ধ|সিদ্ধার্থ|बुद्ध|будда|佛陀|بوذا|ブッダ|붓다)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-elon-musk' && /(elon musk|musk|ইলন মাস্ক|মাস্ক|मस्क|маск|马斯克|ماسك|マスク|머스크)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-bill-gates' && /(bill gates|gates|বিল গেটস|গেটস|गेट्स|гейтс|盖茨|غيتس|ゲイツ|게이츠)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-jeff-bezos' && /(jeff bezos|bezos|জেফ বেজোস|বেজোস|बेजोस|безос|贝索斯|بيزوس|ベゾス|베이조스)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-tim-berners-lee' && /(berners-lee|berners lee|বার্নার্স|बर्नर्स|бернерс|伯纳斯|بيرنرز|バーナーズ|버너스리)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-mansa-musa' && /(mansa musa|মানসা মুসা|मंसा मूसा|манса муса|曼萨|مانسا موسى|マンサ|만사)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-rockefeller' && /(rockefeller|রকফেলার|रॉकफेलर|рокфеллер|洛克菲勒|روكفلر|ロックフェラー|록펠러)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-carnegie' && /(carnegie|কার্নেগি|कार्नेगी|карнеги|卡内基|كارنيغي|カーネギー|카네기)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-laozi' && /(laozi|lao tzu|লাওৎসে|लाओत्से|лао-цзы|老子|لاوتسي|老子|노자)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-sun-tzu' && /(sun tzu|sunzi|সান জু|सुन त्ज़ु|сунь-цзы|孙子|سون تزو|孫子|손자)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-zoroaster' && /(zoroaster|zarathustra|জরথুস্ত্র|ज़रथुष्ट्र|заратуштра|琐罗亚斯德|زرادشت|ゾロアスター|조로아스터)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-chanakya' && /(chanakya|kautilya|চাণক্য|चाणक्य|чанакья|考底利耶|تشاناكيا|チャーナキヤ|차나키야)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-abraham' && /(abraham|ibrahim|ইব্রাহিম|इब्राहीम|अब्राहम|авраам|ибрахим|亚伯拉罕|إبراهيم|アブラハム|아브라함)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-noah' && /(noah|nuh|নূহ|নোয়া|नूह|ной|нух|诺亚|نوح|ノア|노아)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-david' && /(david|dawud|দাউদ|ডেভিড|दाऊद|давид|大卫|داود|ダビデ|다윗)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-solomon' && /(solomon|sulaiman|সুলাইমান|সলোমন|सुलैमान|соломон|所罗门|سليمان|ソロモン|솔로몬)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-hammurabi' && /(hammurabi|হাম্মুরাবি|हम्मुराबी|хаммурапи|汉谟拉比|حمورابي|ハンムラビ|함무라비)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-cyrus' && /(cyrus|সাইরাস|साइरस|кир|居鲁士|كورش|キュロス|키루스)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-qin-shi-huang' && /(qin shi huang|চিন শি|चिन शी|цинь шихуанди|秦始皇|تشين شي|始皇帝|진시황)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-augustus' && /(augustus|অগাস্টাস|ऑगस्टस|август|奥古斯都|أغسطس|アウグストゥス|아우구스투스)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-umar' && /(umar|omar|উমর|उमर|умар|欧麦尔|عمر|ウマル|우마르)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-charlemagne' && /(charlemagne|carlomagno|শার্লামেন|शारलेमेन|карл великий|查理曼|شارلمان|カール大帝|샤를마뉴)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-saladin' && /(saladin|সালাহউদ্দিন|सलाउद्दीन|саладин|萨拉丁|صلاح الدين|サラディン|살라딘)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-akbar' && /(akbar|আকবর|अकबर|акбар|阿克巴|أكبر|アクバル|악바르)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-suleiman' && /(suleiman|süleyman|soliman|সুলেমান|सुलेमान|сулейман|苏莱曼|سليمان القانوني|スレイマン|쉴레이만)/i.test(cleanLabel)) return true;
+        if (p.id === 'pers-napoleon' && /(napoleon|napoleón|নেপোলিয়ন|नेपोलियन|наполеон|拿破仑|نابليون|ナポレオン|나폴레옹)/i.test(cleanLabel)) return true;
 
         return false;
       });
@@ -973,19 +1930,35 @@ export const PersonalitiesScreen: React.FC<Props> = ({
               </div>
             )}
 
-            {/* Book-Summary Style Flowing Essay Body with Topic Headings (## ...) */}
+            {/* Living-person verification date notice */}
+            {deepProfile.isLiving && deepProfile.asOfDate && (
+              <div className="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2">
+                <svg className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>
+                  {deepLabels.livingAsOfPrefix} <strong className="font-semibold">{deepProfile.asOfDate}</strong>
+                </span>
+              </div>
+            )}
+
+            {/* Story-First Flowing Essay Body with Topic Headings (## ...) */}
             <div className="pt-2">
               <MarkdownRenderer text={articleMarkdown} cleanEditorial />
             </div>
 
-            {/* Footer: Clickable Related Personalities & Related Topics */}
-            {(relatedPeopleList.length > 0 || relatedTopicsList.length > 0) && (
+            {/* Footer: Clickable Related Personalities, Related Books & Related Topics */}
+            {(relatedPeopleList.length > 0 || relatedBooksList.length > 0 || relatedTopicsList.length > 0) && (
               <div className="pt-8 mt-8 border-t border-slate-200 dark:border-slate-700/80 space-y-4">
                 <h3 className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
                   <span>{deepLabels.connectionsHeading}</span>
                 </h3>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className={`grid grid-cols-1 gap-4 ${
+                  [relatedPeopleList.length > 0, relatedBooksList.length > 0, relatedTopicsList.length > 0].filter(Boolean).length >= 3
+                    ? 'sm:grid-cols-2 lg:grid-cols-3'
+                    : 'sm:grid-cols-2'
+                }`}>
                   {relatedPeopleList.length > 0 && (
                     <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70">
                       <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
@@ -1021,6 +1994,24 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                     </div>
                   )}
 
+                  {relatedBooksList.length > 0 && (
+                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70">
+                      <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                        {deepLabels.relatedBooksTitle}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {relatedBooksList.map((bookName, idx) => (
+                          <span
+                            key={idx}
+                            className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-medium"
+                          >
+                            {bookName}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {relatedTopicsList.length > 0 && (
                     <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70">
                       <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
@@ -1039,6 +2030,71 @@ export const PersonalitiesScreen: React.FC<Props> = ({
                     </div>
                   )}
                 </div>
+              </div>
+            )}
+
+            {/* Visible Sources (সূত্র) Section for Readers */}
+            {sourcesList.length > 0 && (
+              <div className="pt-6 mt-6 border-t border-slate-200 dark:border-slate-700/80 space-y-3">
+                <h3 className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                  <svg className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>{deepLabels.sourcesTitle}</span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {deepLabels.editorialVerificationHint}
+                </p>
+                <ul className="space-y-2.5">
+                  {sourcesList.map((src, idx) => {
+                    const safeUrl = src.url && /^https?:\/\/\S+\.\S+/i.test(src.url.trim()) ? src.url.trim() : '';
+                    const localizedNote = src.note?.[language]?.trim() || src.note?.en?.trim() || src.note?.bn?.trim() || '';
+                    return (
+                      <li
+                        key={idx}
+                        className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-200/70 dark:border-slate-700/60 text-xs sm:text-sm"
+                      >
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          {safeUrl ? (
+                            <a
+                              href={safeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-blue-700 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
+                            >
+                              <span>{src.title}</span>
+                              <span className="text-[11px] inline-block rtl:-scale-x-100" aria-hidden="true">↗</span>
+                            </a>
+                          ) : (
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">
+                              {src.title}
+                            </span>
+                          )}
+                          {src.authorOrOrg && (
+                            <span className="text-xs text-slate-500 dark:text-slate-400">
+                              — {src.authorOrOrg}
+                            </span>
+                          )}
+                          {src.year && (
+                            <span className="text-xs text-slate-400 dark:text-slate-500">
+                              ({src.year})
+                            </span>
+                          )}
+                        </div>
+                        {localizedNote && (
+                          <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                            {localizedNote}
+                          </p>
+                        )}
+                        {src.verifiedDate && (
+                          <span className="inline-block text-[11px] text-slate-400 dark:text-slate-500 mt-1">
+                            {deepLabels.verifiedOnLabel}: {src.verifiedDate}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             )}
           </div>
