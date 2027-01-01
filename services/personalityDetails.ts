@@ -20,40 +20,38 @@ export interface PersonalityDetail {
 export const PERSONALITY_DETAILS: Record<string, PersonalityDetail> = {
   'pers-kazi-nazrul': {
     biodata: {
-      lifespan: { bn: '২৪ মে ১৮৯৯ – ২৯ আগস্ট ১৯৭৬ (৭৭ বছর)', en: '24 May 1899 – 29 August 1976 (77 Years)' },
-      profession: { bn: 'কবি, গীতিকার, সুরকার ও সাংবাদিক', en: 'Poet, Lyricist, Composer & Journalist' },
-      nationality: { bn: 'বাঙালি (বাংলাদেশ ও ভারত)', en: 'Bengali (Bangladesh & India)' },
-      keyContribution: { bn: 'বিদ্রোহী কবিতা, ৩,০০০+ গান ও ঔপনিবেশিক শাসনবিরোধী প্রতিবাদ', en: 'Rebel Poetry, 3,000+ Songs & Anti-Colonial Resistance' }
+      lifespan: { bn: '২৪ মে ১৮৯৯ – ২৯ আগস্ট ১৯৭৬', en: '24 May 1899 – 29 August 1976' },
+      profession: { bn: 'কবি, গীতিকার ও লেখক', en: 'Poet, Songwriter & Writer' },
+      nationality: { bn: 'বাঙালি (ভারত ও বাংলাদেশ)', en: 'Bengali (India & Bangladesh)' },
+      keyContribution: { bn: 'বিদ্রোহী কবিতা, হাজার হাজার গান ও সামাজিক বিভেদ নিয়ে প্রবন্ধ', en: 'Rebel poetry, thousands of songs (Nazrul Geeti) & essays on social division' }
     },
     personalityTraits: {
-      bn: 'তিনি ছিলেন সাহসী, খোলা মনের ও দরদি মানুষ। প্রথম বিশ্বযুদ্ধে সৈনিক হিসেবে কাজ করার অভিজ্ঞতা তাঁর মনে গভীর ছাপ ফেলেছিল। কোনো অন্যায় দেখলে তিনি চুপ থাকতেন না এবং সব ধর্মের মানুষকে সমান চোখে দেখতেন।',
-      en: 'Fearless, open-hearted, and deeply empathetic. Shaped by his service in the British Indian Army (49th Bengalee Regiment) during World War I, he stood firmly against injustice and treated people of all faiths as equals.'
+      bn: 'তিনি গান, কবিতা আর গ্রামের লোকগীতি ভালোবাসতেন, দ্রুত শিখতেন এবং অনেক কিছু পড়তেন। কলকাতায় পাঠক ও শ্রোতারা তাঁর উৎসাহ পছন্দ করত।',
+      en: 'He loved music, poetry, and village folk songs, learned quickly, and read widely. In Kolkata, audiences liked his energy.'
     },
     mainWork: {
-      bn: 'মাত্র বাইশ বছরের সক্রিয় সাহিত্যজীবনে তিনি কবিতা, গান, উপন্যাস, নাটক ও সাংবাদিকতায় গভীর প্রতিভার স্বাক্ষর রাখেন। বিশেষ করে "ধূমকেতু" (১৯২২) ও "লাঙল" (১৯২৫) পত্রিকা পরিচালনার মাধ্যমে তিনি সাধারণ মানুষের মনে স্বাধীনতার আকাঙ্ক্ষা জাগিয়ে তোলেন।',
-      en: 'Led anti-colonial resistance through poetry and fearless journalism ("Dhumketu", "Langal") while transforming Bengali music by composing over 3,000 songs ("Nazrul Geeti").'
+      bn: 'তিনি বিদ্রোহী কবিতা, অগ্নিবীণা বই, প্রবন্ধ ও সম্পাদকীয় লিখেছেন। পাশাপাশি শাস্ত্রীয় রাগ ও লোকসুরে হাজার হাজার নজরুল গীতি রচনা করেছেন।',
+      en: 'He wrote "Bidrohi", Agnibina, essays, and editorials. He also wrote thousands of songs known as Nazrul Geeti, set to classical ragas and folk tunes.'
     },
     achievements: {
       bn: [
-        '১৯২১ সালের ডিসেম্বরে বিখ্যাত "বিদ্রোহী" কবিতা রচনা',
-        'বাংলা গজল এবং ইসলামি ও শ্যামাসঙ্গীতের সমৃদ্ধ ধারা সৃষ্টি',
-        'ভারতের "পদ্মভূষণ" (১৯৬০) এবং বাংলাদেশের "একুশে পদক" (১৯৭৬) লাভ',
-        'স্বাধীন বাংলাদেশে রাষ্ট্রীয় মর্যাদায় "জাতীয় কবি" হিসেবে স্বীকৃতি'
+        '১৯২২ সালে কলকাতার বিজলি পত্রিকায় বিদ্রোহী কবিতা প্রকাশ',
+        'ভক্তিমূলক, প্রেম, প্রকৃতি, স্বাধীনতা ও সামাজিক ন্যায়বিচার নিয়ে হাজার হাজার গান রচনা',
+        '১৯৭২ সালে ঢাকায় আমন্ত্রিত হওয়ার পর স্বাধীন বাংলাদেশের জাতীয় কবির মর্যাদা লাভ'
       ],
       en: [
-        'Composed the iconic poem "Bidrohi" (The Rebel) in December 1921',
-        'Pioneered Bengali Ghazals and enriched both Islamic devotional songs and Shyama Sangeet',
-        'Awarded India\'s Padma Bhushan (1960) and Bangladesh\'s Ekushey Padak (1976)',
-        'Honored as the National Poet of Bangladesh after independence in 1972'
+        'Published "Bidrohi" (The Rebel) in the Kolkata magazine Bijli in 1922',
+        'Wrote thousands of songs known as Nazrul Geeti, including devotional, romantic, nature, and social-justice songs',
+        'Honoured as the national poet of Bangladesh (Jatiya Kabi) after being invited to Dhaka in 1972'
       ]
     },
     challengesAndCriticisms: {
-      bn: 'শৈশবে বাবাকে হারিয়ে চরম দারিদ্র্যের কারণে তাঁকে লেটো গানের দলে এবং রুটির দোকানে কাজ করে জীবিকা চালাতে হয়। পরবর্তীতে বিদ্রোহী লেখার কারণে ব্রিটিশ সরকার তাঁর পাঁচটি বই নিষিদ্ধ করে এবং তাঁকে কারাবরণ করতে হয়। পাশাপাশি অসাম্প্রদায়িক ও প্রথাবিরোধী লেখার কারণে হিন্দু ও মুসলিম উভয় সম্প্রদায়ের রক্ষণশীলদের তীব্র সমালোচনার মুখে তাঁকে পড়তে হয় এবং প্রিয় শিশুপুত্র বুলবুলের অকালমৃত্যু ও আজীবন আর্থিক অনটন তাঁর ব্যক্তিগত জীবনকে গভীর বেদনায় ভরে তোলে।',
-      en: 'Losing his father early, he worked in a folk theater troupe and a bakery to survive. British authorities banned five of his books and imprisoned him for sedition, during which he held a hunger strike (sources vary between 39 and 40 days). He also faced criticism from orthodox groups for his non-sectarian writings, endured severe poverty, and suffered the tragic death of his young son Bulbul.'
+      bn: 'ছোটবেলায় বাবা মারা যাওয়া, ১৯২২ সালে কারাবরণ ও ১৯৩০ সালে ছেলে বুলবুলের মৃত্যু তাঁর জীবনে বড় ধাক্কা ছিল। পাশাপাশি তিনি ধর্মীয় ও সাহিত্যিক সমালোচনা এবং ১৯৩০-এর দশকের শেষ থেকে দীর্ঘ অসুস্থতার মুখোমুখি হন।',
+      en: 'He lost his father early, faced imprisonment in 1922, and lost his son Bulbul in 1930. He also faced religious and literary criticism, plus a long illness from the late 1930s.'
     },
     legacy: {
-      bn: 'অন্যায়ের প্রতিবাদ এবং সব ধর্মের মানুষের মিলনের প্রতীক হিসেবে তিনি সবসময় মানুষের হৃদয়ে বেঁচে থাকবেন।',
-      en: 'Remembered worldwide as a lasting voice against injustice and religious division. His famous song "Chol Chol Chol" (1928) is the official military marching song of Bangladesh.'
+      bn: 'তাঁর গান আজও স্কুলে, বিয়েতে, সাংস্কৃতিক অনুষ্ঠানে, রেডিও ও টেলিভিশনে গাওয়া হয়। তাঁর গভীর উত্তরাধিকার হলো এই বিশ্বাস যে সাধারণ মানুষের কথা বলার, গান গাওয়ার এবং আরও ন্যায্য পৃথিবী দাবি করার অধিকার আছে।',
+      en: 'His songs are sung in schools, at weddings, in cultural programmes, and on radio and television. His deeper legacy is the belief that ordinary people have the right to speak, to sing, and to demand a fairer world.'
     }
   },
 

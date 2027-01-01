@@ -23,8 +23,13 @@ const s = (
 export const EARLY_PERSONALITY_ENRICHMENTS: Record<string, Partial<PersonalityDeepProfile>> = {
   'pers-kazi-nazrul': {
     sources: [
-      s('Kazi Nazrul Islam — Biography', 'Encyclopædia Britannica', 'https://www.britannica.com/biography/Kazi-Nazrul-Islam', 'জীবনকাল, সাহিত্যকর্ম, কারাদণ্ড ও অসুস্থতা যাচাইকৃত।', 'Verified lifespan, literary works, imprisonment, and illness timeline.'),
-      s('Islam, Kazi Nazrul', 'Banglapedia', 'https://en.banglapedia.org/index.php/Islam,_Kazi_Nazrul', '৪৯তম বেঙ্গল রেজিমেন্ট, বিদ্রোহী কবিতা, অগ্নিবীণা ও বিতর্ক যাচাইকৃত।', 'Verified 49th Bengal Regiment, Bidrohi, Agnibeena, and historical context.')
+      s(
+        'kazi-nazrul-islam (second draft, for review)',
+        'Novafact ব্যক্তিত্ব - ইংরেজি উৎস (Google Drive)',
+        'https://docs.google.com/document/d/193ixXZ5xq2vu4cy1ju7rR90AWhNgOYR9aKFUNacjNog/edit',
+        'একমাত্র উৎস হিসেবে ব্যবহৃত। অনিশ্চিত ৫টি তথ্য বাদ দেওয়া হয়েছে।',
+        'Used as the single source of truth; 5 unverified points excluded.'
+      )
     ]
   },
   'pers-tagore': {

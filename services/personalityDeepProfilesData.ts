@@ -13,399 +13,386 @@ export const MULTILINGUAL_DEEP_PROFILES: Record<string, PersonalityDeepProfile> 
   'pers-kazi-nazrul': {
     archetype: 'writer',
     whyImportant: {
-      en: 'Through his fearless poetry and songs, he awakened the people of Bengal against British colonial rule and spoke powerfully for equal rights among all religions, classes, and between men and women.',
-      bn: 'ব্রিটিশ শাসনের অধীনে থাকা পরাধীন মানুষকে তিনি তাঁর তেজস্বী কবিতা ও গানের মাধ্যমে জাগিয়ে তুলেছিলেন। একই সাথে তিনি সব ধর্মের মানুষের মিলন, শ্রমজীবী মানুষের অধিকার এবং নারী-পুরুষের সমান মর্যাদার পক্ষে আজীবন কথা বলেছেন।',
-      hi: 'उन्होंने अपनी निर्भीक कविताओं और गीतों के माध्यम से ब्रिटिश शासन के अधीन समाज को जगाया और सभी धर्मों, श्रमिकों तथा महिला-पुरुष की समानता के लिए सशक्त आवाज उठाई।',
-      es: 'A través de su valiente poesía y sus canciones, despertó al pueblo frente al dominio colonial británico y defendió la igualdad entre todas las religiones, clases sociales y entre mujeres y hombres.',
-      ru: 'Своей смелой поэзией и песнями он пробудил народ в борьбе против британского колониального господства и решительно выступал за равенство всех религий, сословий, мужчин и женщин.',
-      zh: '他以无畏的诗歌与音乐唤醒了英国殖民统治下的民众，并终生为不同宗教的团结、劳工权益以及男女平等而疾呼。',
-      ar: 'أيقظ بقصائده وأغانيه الشجاعة وعي الشعوب تحت الحكم الاستعماري البريطاني، ودافع بقوة عن المساواة بين جميع الأديان والطبقات وبين المرأة والرجل.',
-      fr: 'Par sa poésie courageuse et ses chants, il a éveillé le peuple face à la domination coloniale britannique et a défendu l\'égalité entre toutes les religions, les classes sociales et les sexes.',
-      pt: 'Por meio de sua poesia corajosa e de suas canções, despertou o povo contra o domínio colonial britânico e defendeu a igualdade entre todas as religiões, classes sociais e gêneros.',
-      de: 'Mit seiner mutigen Poesie und seinen Liedern weckte er das Volk unter britischer Kolonialherrschaft auf und setzte sich entschieden für die Gleichberechtigung aller Religionen, Schichten und Geschlechter ein.',
-      ja: '恐れを知らない詩と歌によって英国植民地支配下の人々を目覚めさせ、あらゆる宗教・階層・男女の平等を力強く訴えました。',
-      ko: '두려움 없는 시와 노래로 영국 식민 지배 아래 있던 민중을 일깨웠으며, 모든 종교와 계층, 남녀의 평등한 권리를 위해 힘차게 목소리를 높였습니다.'
+      en: 'His rebel poems, songs, and essays challenged the British empire, caste rules, unfair treatment of women, and the divide between Hindus and Muslims.',
+      bn: 'তাঁর বিদ্রোহী কবিতা, গান ও প্রবন্ধ ব্রিটিশ শাসন, জাতপাতের নিয়ম, নারীর প্রতি অন্যায় আচরণ এবং হিন্দু ও মুসলিমদের মধ্যকার বিভেদের বিরুদ্ধে কথা বলেছে।',
+      hi: 'उनकी विद्रोही कविताओं, गीतों और निबंधों ने ब्रिटिश साम्राज्य, जाति के नियमों, महिलाओं के साथ अन्याय और हिंदू-मुस्लिम विभाजन को चुनौती दी।',
+      es: 'Sus poemas rebeldes, canciones y ensayos cuestionaron el imperio británico, las reglas de casta, el trato a las mujeres y la división entre hindúes y musulmanes.',
+      ru: 'Его бунтарские стихи, песни и эссе бросали вызов Британской империи, правилам каст, обращению с женщинами и расколу между индусами и мусульманами.',
+      zh: '他的反叛诗歌、歌曲和散文挑战了大英帝国、种姓规条、对女性的不公以及印度教徒与穆斯林之间的分裂。',
+      ar: 'تحدّت قصائده المتمردة وأغانيه ومقالاته الإمبراطورية البريطانية وقواعد الطبقات ومعاملة النساء والانقسام بين الهندوس والمسلمين.',
+      fr: 'Ses poèmes rebelles, chansons et essais ont remis en question l\'Empire britannique, les castes, le traitement des femmes et la division entre hindous et musulmans.',
+      pt: 'Seus poemas rebeldes, canções e ensaios desafiaram o império britânico, as castas, o tratamento das mulheres e a divisão entre hindus e muçulmanos.',
+      de: 'Seine rebellischen Gedichte, Lieder und Essays wandten sich gegen das britische Empire, Kastenregeln, den Umgang mit Frauen und die Spaltung zwischen Hindus und Muslimen.',
+      ja: '彼の反逆の詩、歌、エッセイは大英帝国、カーストの掟、女性の扱い、ヒンドゥーとムスリムの分断に異議を唱えました。',
+      ko: '그의 반항적인 시, 노래, 수필은 영국 제국, 카스트 규칙, 여성 대우, 힌두와 무슬림 사이의 분열에 맞섰습니다.'
     },
     worldview: {
-      en: 'The core message of Nazrul\'s life was: "Nothing is higher than humanity, nothing is nobler." He believed that foreign colonial rule, the oppression of the poor by the powerful, and religious fanaticism were the biggest obstacles to human freedom.',
-      bn: 'নজরুলের জীবনদর্শনের মূল কথা ছিল— "মানুষের চেয়ে বড় কিছু নাই, নহে কিছু মহীয়ান।" তিনি বিশ্বাস করতেন, বিদেশি শাসকদের অত্যাচার, ধনী-প্রভাবশালীদের হাতে গরিবের বঞ্চনা এবং ধর্মীয় অন্ধত্বই মানুষের মুক্তির পথে সবচেয়ে বড় বাধা।',
-      hi: 'नजरूल के जीवन-दर्शन का मूल मंत्र था— "मनुष्य से बढ़कर कुछ भी नहीं है।" उनका मानना था कि विदेशी शासन का अत्याचार, गरीबों का शोषण और धार्मिक कट्टरता मानव स्वतंत्रता के सबसे बड़े शत्रु हैं।',
-      es: 'El principio central de la vida de Nazrul era: "Nada es más grande que el ser humano". Consideraba que la opresión colonial, el abuso contra los pobres y el fanatismo religioso eran los mayores obstáculos para la libertad.',
-      ru: 'Главным жизненным принципом Назрула были слова: «Нет ничего выше и благороднее человека». Он считал колониальный гнет, эксплуатацию бедных и религиозный фанатизм главными преградами на пути к свободе.',
-      zh: '纳兹鲁尔人生哲学的核心是：“没有什么比人更崇高。”他认为外国殖民压迫、权贵对穷人的欺压以及宗教盲从是人类自由最大的阻碍。',
-      ar: 'كانت الفلسفة الجوهرية في حياة نذر الإسلام: "لا شيء أسمى من الإنسان ولا أنبل منه". وكان يرى أن الظلم الاستعماري، واضطهاد الفقراء، والتعصب الديني هي أكبر العوائق أمام حرية الإنسان.',
-      fr: 'La conviction profonde de Nazrul était : « Rien n\'est plus grand ni plus noble que l\'être humain ». Il considérait l\'oppression coloniale, l\'exploitation des pauvres et le fanatisme religieux comme les principaux obstacles à la liberté.',
-      pt: 'O pensamento central de Nazrul era: "Nada é maior nem mais nobre do que o ser humano". Ele via a opressão colonial, a exploração dos pobres e o fanatismo religioso como os maiores obstáculos à liberdade humana.',
-      de: 'Der Leitgedanke von Nazruls Lebensphilosophie lautete: „Nichts ist größer und edler als der Mensch.“ Fremdherrschaft, Unterdrückung der Armen und religiösen Fanatismus sah er als größte Hindernisse der Freiheit.',
-      ja: 'ノズルルの人生哲学の核心は「人間以上に尊く気高いものはない」という言葉にあります。外国の植民地支配、貧しい人々への抑圧、宗教的盲信こそが人間の自由を阻む最大の壁であると考えました。',
-      ko: '나즈룰의 삶의 철학은 "인간보다 더 위대하고 고귀한 것은 없다"는 믿음에 있었습니다. 그는 외세의 식민 통치, 가난한 이들에 대한 착취, 종교적 맹신이 인간 자유의 가장 큰 걸림돌이라고 보았습니다.'
+      en: 'In his essays and editorials, he argued that divisions weakened everyone. Writing across both religious traditions reflected his wish to be a poet of the whole community.',
+      bn: 'প্রবন্ধ ও সম্পাদকীয়তে তিনি যুক্তি দিতেন যে এসব বিভেদ সবাইকেই দুর্বল করে দেয়। যাঁরা তাঁর পক্ষে বলেন, তাঁদের মতে দুটো ধর্মীয় ধারায় লেখা ছিল সবার কবি হওয়ার ইচ্ছার অংশ।',
+      hi: 'अपने निबंधों और संपादकीयों में उन्होंने तर्क दिया कि ये विभाजन सबको कमजोर करते हैं। समर्थकों के अनुसार दोनों परंपराओं में लिखना पूरे समाज का कवि बनने की उनकी इच्छा थी।',
+      es: 'En ensayos y editoriales sostuvo que estas divisiones debilitaban a todos. Escribir en ambas tradiciones reflejaba su deseo de ser un poeta de toda la comunidad.',
+      ru: 'В эссе и статьях он утверждал, что эти разделения ослабляют всех. Творчество в обеих традициях отражало желание быть поэтом всей общины.',
+      zh: '他在散文和社论中认为这些分裂削弱了所有人。横跨两种宗教传统的写作反映了他想成为整个社群诗人的愿望。',
+      ar: 'جادل في مقالاته وافتتاحياته بأن هذه الانقسامات تُضعف الجميع. والكتابة في التقليدين عكست رغبته في أن يكون شاعرًا للمجتمع كله.',
+      fr: 'Dans ses essais et éditoriaux, il soutenait que ces divisions affaiblissaient tout le monde. Écrire dans les deux traditions traduisait son souhait d\'être le poète de toute la communauté.',
+      pt: 'Em ensaios e editoriais, argumentou que essas divisões enfraqueciam a todos. Escrever nas duas tradições refletia seu desejo de ser poeta de toda a comunidade.',
+      de: 'In Essays und Leitartikeln argumentierte er, dass diese Trennungen alle schwächten. Das Schreiben in beiden Traditionen spiegelte seinen Wunsch wider, ein Dichter der gesamten Gemeinschaft zu sein.',
+      ja: 'エッセイや社説で分断はすべての人を弱めると主張しました。双方の伝統で書いたことは、社会全体の詩人でありたいという願いの表れでした。',
+      ko: '수필과 사설에서 이러한 분열이 모두를 약하게 만든다고 주장했습니다. 두 전통을 아우른 글쓰기는 공동체 전체의 시인이 되고자 한 바람이었습니다.'
     },
     signatureWorks: {
       en: [
-        'Agnibeena (1922) — Famous poetry collection containing the landmark poem "Bidrohi" (The Rebel)',
-        'Bisher Bashi (1924) & Bhangar Gaan (1924) — Protest poetry books banned by the British government',
-        'Samyabadi (1925) — Poems calling for equal rights for women, working people, and all religions',
-        'Nazrul Geeti (3,000+ songs) — A rich treasury of Bengali Ghazals, classical ragas, Islamic songs, and Shyama Sangeet'
+        '"Bidrohi" (The Rebel) — Published in 1922 in the Kolkata magazine Bijli',
+        'Agnibina (The Lyre of Fire) — Poetry collection banned by the British government in 1922',
+        'Nazrul Geeti — Thousands of songs set to classical ragas and folk tunes'
       ],
       bn: [
-        'অগ্নিবীণা (১৯২২) — তাঁর প্রথম ও সবচেয়ে বিখ্যাত কাব্যগ্রন্থ, যেখানে রয়েছে আলোচিত "বিদ্রোহী" কবিতা।',
-        'বিষের বাঁশি ও ভাঙার গান (১৯২৪) — ব্রিটিশ শাসনের অন্যায়ের বিরুদ্ধে লেখা জ্বালাময়ী কবিতার বই, যা ওই সময়ের সরকার নিষিদ্ধ করেছিল।',
-        'সাম্যবাদী ও সর্বহারা (১৯২৫–১৯২৬) — নারী-পুরুষ, শ্রমজীবী মানুষ ও সব ধর্মের সমান অধিকার নিয়ে লেখা কাব্যগ্রন্থ।',
-        'নজরুল সঙ্গীত (৩,০০০-এর বেশি গান) — বাংলা গজল, রাগপ্রধান গান, ইসলামী হামদ-নাত ও শ্যামাসঙ্গীতের এক বিশাল ও বৈচিত্র্যময় ভাণ্ডার।'
+        'বিদ্রোহী — ১৯২২ সালে কলকাতার বিজলি পত্রিকায় প্রকাশিত কবিতা',
+        'অগ্নিবীণা — ১৯২২ সালে ব্রিটিশ সরকারের নিষিদ্ধ করা কবিতার বই',
+        'নজরুল গীতি — শাস্ত্রীয় রাগ ও লোকসুরে লেখা হাজার হাজার গান'
       ],
       hi: [
-        'अग्निबीना (1922) — प्रसिद्ध काव्य संग्रह, जिसमें चर्चित कविता "विद्रोही" शामिल है',
-        'विषेर बांशी (1924) और भांगार गान (1924) — अन्याय के खिलाफ लिखी गई काव्य पुस्तकें, जिन्हें ब्रिटिश सरकार ने प्रतिबंधित किया',
-        'साम्यवादी (1925) — महिला, श्रमिक और सभी धर्मों के समान अधिकारों का संदेश देने वाली कविताएँ',
-        'नजरूल गीति (3,000+ गीत) — बंगाली ग़ज़ल, शास्त्रीय राग, इस्लामी हम्द-नात और श्यामा संगीत का विशाल खजाना'
+        '"बिद्रोही" — 1922 में कोलकाता की पत्रिका बिजली में प्रकाशित कविता',
+        'अग्निबीना — 1922 में ब्रिटिश सरकार द्वारा प्रतिबंधित काव्य संग्रह',
+        'नजरूल गीति — शास्त्रीय रागों और लोकधुनों पर लिखे गए हजारों गीत'
       ],
       es: [
-        'Agnibeena (1922) — Célebre poemario que incluye el poema histórico "Bidrohi" (El Rebelde)',
-        'Bisher Bashi (1924) y Bhangar Gaan (1924) — Libros de poesía de protesta prohibidos por el gobierno británico',
-        'Samyabadi (1925) — Poemas que defienden la igualdad de derechos para mujeres, trabajadores y todas las religiones',
-        'Nazrul Geeti (más de 3.000 canciones) — Valioso repertorio de ghazals bengalíes, ragas clásicas y cantos espirituales'
+        '"Bidrohi" (El Rebelde) — Poema publicado en 1922 en la revista Bijli de Calcuta',
+        'Agnibina (La lira de fuego) — Colección prohibida por el gobierno británico en 1922',
+        'Nazrul Geeti — Miles de canciones con ragas clásicas y melodías populares'
       ],
       ru: [
-        '«Агнибина» (1922) — знаменитый сборник стихов, включающий известную поэму «Бидрохи» (Бунтарь)',
-        '«Ядовитая флейта» (1924) и «Песнь разрушения» (1924) — протестные книги стихов, запрещенные британскими властями',
-        '«Самьябади» (1925) — стихи о равных правах женщин, трудящихся и представителей всех религий',
-        'Назрул Гити (более 3000 песен) — богатое наследие бенгальских газелей, классических раг и духовных песнопений'
+        '«Bidrohi» («Бунтарь») — стихотворение, опубликованное в 1922 году в журнале Bijli',
+        'Agnibina («Огненная лира») — сборник, запрещённый британскими властями в 1922 году',
+        'Nazrul Geeti — тысячи песен на классические раги и народные мелодии'
       ],
       zh: [
-        '《火琴》(1922) — 收录代表作《叛逆者》的诗集',
-        '《毒笛》(1924)与《破毁之歌》(1924) — 遭英国殖民政府查禁的抗争诗集',
-        '《平等主义者》(1925) — 呼吁男女平等、劳工权益与宗教平等的诗作',
-        '纳兹鲁尔之歌 (3,000余首) — 汇集孟加拉加扎勒、古典拉格、伊斯兰赞歌与夏玛圣歌的音乐宝库'
+        '《叛逆者》 — 1922年发表于加尔各答《闪电》杂志的诗作',
+        '《火琴》 — 1922年被英国政府查禁的诗集',
+        '纳兹鲁尔之歌 — 配以古典拉格和民间曲调的数千首歌曲'
       ],
       ar: [
-        'أغنيبينا (1922) — الديوان الشعري الشهير الذي يضم قصيدته المعروفة "المتمرد" (بيدروهي)',
-        'مزمار السم (1924) وأغنية التحطيم (1924) — دواوين شعرية احتجاجية حظرتها الحكومة البريطانية',
-        'ساميابادي (1925) — قصائد تدعو إلى المساواة في الحقوق للمرأة والعمال وأتباع جميع الأديان',
-        'نذرول غيتي (أكثر من 3000 أغنية) — ثروة موسيقية تجمع الغزل البنغالي والمقامات الكلاسيكية والأناشيد الإسلامية والروحية'
+        '"بيدروهي" (المتمرد) — قصيدة نُشرت عام 1922 في مجلة "بيجلي" بكلكتا',
+        '"أغنيبينا" (قيثارة النار) — ديوان حظرته الحكومة البريطانية عام 1922',
+        'نذرول غيتي — آلاف الأغاني على مقامات كلاسيكية وألحان شعبية'
       ],
       fr: [
-        'Agnibeena (1922) — Recueil célèbre contenant le poème emblématique « Bidrohi » (Le Rebelle)',
-        'Bisher Bashi (1924) et Bhangar Gaan (1924) — Recueils de poésie contestataire interdits par le gouvernement britannique',
-        'Samyabadi (1925) — Poèmes appelant à l\'égalité des droits pour les femmes, les travailleurs et toutes les religions',
-        'Nazrul Geeti (plus de 3 000 chansons) — Riche répertoire de ghazals bengalis, ragas classiques et chants spirituels'
+        '« Bidrohi » (Le Rebelle) — poème publié en 1922 dans la revue Bijli de Calcutta',
+        'Agnibina (La Lyre de feu) — recueil interdit par le gouvernement britannique en 1922',
+        'Nazrul Geeti — milliers de chansons composées sur des ragas classiques et des airs populaires'
       ],
       pt: [
-        'Agnibeena (1922) — Célebre coletânea de poemas que inclui o clássico "Bidrohi" (O Rebelde)',
-        'Bisher Bashi (1924) e Bhangar Gaan (1924) — Livros de poesia de protesto proibidos pelo governo britânico',
-        'Samyabadi (1925) — Poemas que defendem direitos iguais para mulheres, trabalhadores e todas as religiões',
-        'Nazrul Geeti (mais de 3.000 canções) — Rico acervo de gazais bengalis, ragas clássicas e cânticos espirituais'
+        '"Bidrohi" (O Rebelde) — poema publicado em 1922 na revista Bijli de Calcutá',
+        'Agnibina (A Lira de Fogo) — coletânea proibida pelo governo britânico em 1922',
+        'Nazrul Geeti — milhares de canções com ragas clássicas e melodias folclóricas'
       ],
       de: [
-        'Agnibeena (1922) — Berühmter Gedichtband mit dem bekannten Gedicht „Bidrohi“ (Der Rebell)',
-        'Bisher Bashi (1924) & Bhangar Gaan (1924) — Von der britischen Kolonialregierung verbotene Protestgedichte',
-        'Samyabadi (1925) — Gedichte für die Gleichberechtigung von Frauen, Arbeitern und allen Religionen',
-        'Nazrul Geeti (über 3.000 Lieder) — Reicher Liederschatz aus bengalischen Ghaselen, Ragas und spiritueller Musik'
+        '„Bidrohi“ (Der Rebell) — 1922 in der Zeitschrift Bijli in Kalkutta veröffentlichtes Gedicht',
+        'Agnibina (Die Feuerleier) — 1922 von der britischen Regierung verbotener Gedichtband',
+        'Nazrul Geeti — Tausende von Liedern mit klassischen Ragas und Volksmelodien'
       ],
       ja: [
-        '『アグニビーナ（炎の琴）』(1922年) — 代表的な詩『反逆者（ビドロヒ）』を収めた詩集',
-        '『毒の笛』(1924年)・『破壊の歌』(1924年) — 英国政府によって発禁処分を受けた抵抗詩集',
-        '『平等主義者（サムヤバディ）』(1925年) — 女性・労働者・すべての宗教の平等を訴えた詩集',
-        'ノズルル・ギーティ（3,000曲以上） — ベンガル・ガザル、古典ラーガ、イスラム賛歌、シャーマー音楽の豊かな宝庫'
+        '『ビドロヒ』（反逆者） — 1922年にコルカタの雑誌『ビジュリ』に発表された詩',
+        '『アグニビーナ』（炎の琴） — 1922年に英国政府により発禁となった詩集',
+        'ノズルル・ギーティ — 古典ラーガや民謡の旋律をつけた数千曲の歌'
       ],
       ko: [
-        '아그니비나 (1922) — 대표작 "저항자"가 수록된 시집',
-        '독피리 (1924) & 파괴의 노래 (1924) — 영국 식민 정부가 금서로 지정한 저항 시집',
-        '삼야바디 (1925) — 여성, 노동자, 모든 종교의 평등한 권리를 노래한 시집',
-        '나즈룰 기티 (3,000곡 이상) — 벵골 가잘, 고전 라가, 이슬람 찬가와 샤마 성가를 아우르는 음악 유산'
+        '"비드로히"(반항자) — 1922년 콜카타 잡지 비즐리에 발표된 시',
+        '아그니비나(불의 리라) — 1922년 영국 정부가 금지한 시집',
+        '나즈룰 기티 — 고전 라가와 민속 선율을 입힌 수천 곡의 노래'
       ]
     },
     coreIdeas: {
       en: [
-        'Call for Complete Independence: In 1922, through his magazine "Dhumketu", he was among the first to demand complete freedom of India from British rule.',
-        'Religious Harmony: By writing heartfelt Islamic Hamd-Naat for Muslims and devotional Shyama Sangeet for Hindus, he set a rare example of unity.',
-        'Equal Dignity of Women: In his poem "Nari", he declared that half of everything great and beneficial in the world was created by women, and half by men.'
+        'Opposition to domination: Rejecting the British empire, caste rules, fear, and the pride of the powerful.',
+        'Speaking against divisions: Opposing caste unfairness, poor treatment of women, and the divide between Hindus and Muslims.',
+        'Songs across traditions: Writing devotional songs to Hindu deities alongside Islamic songs in praise of God and the Prophet.'
       ],
       bn: [
-        'পূর্ণ স্বাধীনতার দাবি: ১৯২২ সালে নিজের সম্পাদিত "ধূমকেতু" পত্রিকায় তিনিই প্রথম সারিতে থেকে ব্রিটিশ শাসন থেকে পূর্ণ স্বাধীনতার দাবি তোলেন।',
-        'সব ধর্মের সম্প্রীতি: একদিকে ইসলামী হামদ-নাত ও গজল এবং অন্যদিকে শ্যামাসঙ্গীত ও ভজন রচনা করে তিনি বাংলা সংস্কৃতিতে অসাম্প্রদায়িক মিলনের বিরল দৃষ্টান্ত স্থাপন করেন।',
-        'নারীর সমান মর্যাদা: "নারী" কবিতায় তিনি স্পষ্ট ভাষায় লেখেন— পৃথিবীতে কল্যাণকর যা-কিছু সৃষ্টি হয়েছে, তার অর্ধেক করেছে নারী আর অর্ধেক করেছে নর।',
-        'জাতীয় ও আন্তর্জাতিক সম্মাননা: সাহিত্যে গুরুত্বপূর্ণ অবদানের জন্য তিনি কলকাতা বিশ্ববিদ্যালয়ের "জগত্তারিণী স্বর্ণপদক" (১৯৪৫), ভারতের "পদ্মভূষণ" (১৯৬০), ঢাকা বিশ্ববিদ্যালয়ের সম্মানসূচক ডি.লিট (১৯৭৪) এবং বাংলাদেশের "একুশে পদক" (১৯৭৬) লাভ করেন।'
+        'আধিপত্যের বিরোধিতা: ব্রিটিশ শাসন, জাতপাতের নিয়ম, ভয় ও ক্ষমতাবানদের অহংকার—কোনো প্রভুকে মানতে না চাওয়া।',
+        'বিভেদের বিরুদ্ধে কথা: জাতপাতের অন্যায়, নারীর প্রতি আচরণ এবং হিন্দু ও মুসলিমদের মধ্যকার বিভেদের বিরোধিতা।',
+        'দুই ঐতিহ্যের গান: হিন্দু দেবদেবীর ভক্তিমূলক গান এবং আল্লাহ ও নবীর প্রশংসায় ইসলামি গান—দুটোই রচনা করা।'
       ],
       hi: [
-        'पूर्ण स्वतंत्रता की मांग: 1922 में अपनी पत्रिका "धूमकेतु" के माध्यम से उन्होंने ब्रिटिश शासन से भारत की पूर्ण स्वतंत्रता की पुरजोर मांग की।',
-        'धार्मिक सौहार्द: मुस्लिम समाज के लिए इस्लामी हम्द-नात और हिंदू समाज के लिए श्यामा संगीत व भजन लिखकर उन्होंने एकता की अनूठी मिसाल पेश की।',
-        'महिलाओं का समान सम्मान: अपनी प्रसिद्ध कविता "नारी" में उन्होंने लिखा कि दुनिया की हर महान और कल्याणकारी रचना में आधा योगदान नारी का और आधा पुरुष का है।'
+        'प्रभुत्व का विरोध: ब्रिटिश साम्राज्य, जाति के नियमों, डर और शक्तिशाली लोगों के घमंड को अस्वीकार करना।',
+        'विभाजन के खिलाफ आवाज: जातिगत अन्याय, महिलाओं के साथ व्यवहार और हिंदू-मुस्लिम विभाजन का विरोध।',
+        'दोनों परंपराओं के गीत: हिंदू देवी-देवताओं के भक्ति गीत और ईश्वर तथा पैगंबर की प्रशंसा में इस्लामी गीत लिखना।'
       ],
       es: [
-        'Exigencia de Independencia Total: En 1922, desde su revista "Dhumketu", exigió abiertamente la independencia total frente al dominio británico.',
-        'Armonía entre Religiones: Compuso tanto cantos islámicos (Hamd-Naat) como himnos devocionales hindúes (Shyama Sangeet), uniendo a ambas comunidades.',
-        'Igualdad de la Mujer: En su poema "Nari" afirmó que la mitad de toda gran creación beneficiosa para la humanidad fue hecha por la mujer y la otra mitad por el hombre.'
+        'Rechazo a todo dominio: Rechazar el imperio británico, las reglas de casta, el miedo y el orgullo de los poderosos.',
+        'Contra las divisiones: Oponerse a la injusticia de casta, el trato a las mujeres y la división entre hindúes y musulmanes.',
+        'Canciones de ambas tradiciones: Escribir cantos devocionales hindúes y canciones islámicas en alabanza a Dios y al Profeta.'
       ],
       ru: [
-        'Требование полной независимости: В 1922 году в своем журнале «Дхумкету» он одним из первых потребовал полной независимости от британского правления.',
-        'Межрелигиозное согласие: Создавая как исламские духовные песни, так и индуистские гимны Шьяма Сангит, он показал редкий пример братства.',
-        'Равное достоинство женщин: В поэме «Женщина» он провозгласил, что половина всех великих свершений человечества создана женщинами, а половина — мужчинами.'
+        'Неприятие господства: Отказ принимать Британскую империю, кастовые правила, страх и гордыню сильных.',
+        'Против разделений: Выступления против кастовой несправедливости, обращения с женщинами и раскола между индусами и мусульманами.',
+        'Песни двух традиций: Создание как индуистских духовных песен, так и исламских песен о Боге и Пророке.'
       ],
       zh: [
-        '呼吁完全独立：1922年，他在自己主编的《彗星》杂志上率先公开要求摆脱英国统治、实现完全独立。',
-        '宗教和谐共生：他既为穆斯林创作伊斯兰赞歌，也为印度教徒创作虔诚的夏玛圣歌，树立了跨宗教团结的典范。',
-        '女性平等尊严：在名诗《女性》中他写道：“世间一切伟大而造福人类的创造，一半归功于女性，一半归功于男性。”'
+        '反对一切主宰：拒绝大英帝国、种姓规条、恐惧以及权贵们的傲慢。',
+        '反对社会分裂：反对种姓不公、女性处境不公以及印度教徒与穆斯林之间的分裂。',
+        '跨越传统的歌曲：既创作印度教虔敬歌曲，也创作颂扬真主与先知的伊斯兰歌曲。'
       ],
       ar: [
-        'المطالبة بالاستقلال الكامل: في عام 1922، ومن خلال مجلته "دومكيتو"، كان في طليعة من طالبوا بالاستقلال التام عن الحكم البريطاني.',
-        'التآخي بين الأديان: ضرب أروع مثال للوحدة بتأليف الأناشيد الإسلامية (الحمد والنعت) للمسلمين والتراتيل الروحية للهندوس.',
-        'المساواة الكاملة للمرأة: أعلن في قصيدته الشهيرة "المرأة" أن نصف كل إنجاز عظيم وخير في العالم صنعته المرأة ونصفه الآخر صنعه الرجل.'
+        'رفض السيطرة: رفض الإمبراطورية البريطانية وقواعد الطبقات والخوف وغرور الأقوياء.',
+        'مناهضة الانقسامات: معارضة ظلم الطبقات ومعاملة النساء والانقسام بين الهندوس والمسلمين.',
+        'أغانٍ من التقاليد المختلفة: كتابة أناشيد هندوسية وأخرى إسلامية في مدح الله والنبي.'
       ],
       fr: [
-        'Appel à l\'indépendance totale : En 1922, dans sa revue « Dhumketu », il fut l\'un des premiers à réclamer l\'indépendance complète vis-à-vis de la couronne britannique.',
-        'Harmonie religieuse : En composant des chants islamiques pour les musulmans et des chants dévotionnels pour les hindous, il a bâti un pont fraternel entre les communautés.',
-        'Égale dignité des femmes : Dans son poème « Nari », il proclame que la moitié de tout ce qui est grand et bienfaisant dans le monde a été accomplie par les femmes.'
+        'Refus de la domination : Rejeter l\'Empire britannique, les règles de caste, la peur et l\'orgueil des puissants.',
+        'Contre les divisions : S\'opposer à l\'injustice des castes, au traitement des femmes et à la division entre hindous et musulmans.',
+        'Chants des deux traditions : Composer des chants dévotionnels hindous et des chants islamiques.'
       ],
       pt: [
-        'Exigência de Independência Total: Em 1922, na revista "Dhumketu", esteve entre os primeiros a exigir independência completa do domínio britânico.',
-        'Harmonia Religiosa: Ao compor tanto cânticos islâmicos quanto hinos devocionais hindus, deu um exemplo único de fraternidade entre comunidades.',
-        'Igualdade da Mulher: No poema "Nari", declarou que metade de tudo o que há de grandioso e benéfico no mundo foi criado pelas mulheres, e metade pelos homens.'
+        'Recusa de dominação: Rejeitar o império britânico, as regras de casta, o medo e o orgulho dos poderosos.',
+        'Contra divisões: Opor-se à injustiça das castas, ao tratamento das mulheres e à divisão entre hindus e muçulmanos.',
+        'Canções das duas tradições: Escrever canções devocionais hindus e canções islâmicas em louvor a Deus e ao Profeta.'
       ],
       de: [
-        'Forderung nach voller Unabhängigkeit: 1922 forderte er in seiner Zeitschrift „Dhumketu“ als einer der Ersten die vollständige Unabhängigkeit von Großbritannien.',
-        'Religiöse Eintracht: Indem er sowohl islamische Lobgesänge als auch hinduistische Andachtslieder komponierte, schuf er ein einzigartiges Vorbild des Zusammenhalts.',
-        'Gleiche Würde der Frau: In seinem Gedicht „Nari“ erklärte er, dass die Hälfte aller großen und segensreichen Schöpfungen der Welt von Frauen vollbracht wurde.'
+        'Ablehnung von Herrschaft: Das britische Empire, Kastenregeln, Angst und den Stolz der Mächtigen ablehnen.',
+        'Gegen Spaltung: Gegen Kastenunrecht, den Umgang mit Frauen und die Spaltung zwischen Hindus und Muslimen.',
+        'Lieder beider Traditionen: Hinduistische Andachtslieder und islamische Lieder zum Lob Gottes und des Propheten schreiben.'
       ],
       ja: [
-        '完全独立の要求：1922年、自ら編集した雑誌『ドゥムケトゥ』において、英国支配からの完全な独立をいち早く要求しました。',
-        '宗教間の調和：イスラム教徒のための賛歌とヒンドゥー教徒のための宗教歌の双方を作曲し、融和の模範を示しました。',
-        '女性の対等な尊厳：詩『女性（ナリ）』の中で「世界の偉大で善き創造の半分は女性がつくり、半分は男性がつくった」と宣言しました。'
+        '支配の拒絶：大英帝国、カーストの掟、恐怖、権力者の傲慢を拒むこと。',
+        '分断への批判：カーストの不公平、女性の扱い、ヒンドゥーとムスリムの分断への反対。',
+        '双方の伝統の歌：ヒンドゥー教の神々への祈りの歌と、神や預言者をたたえるイスラムの歌の両方を書くこと。'
       ],
       ko: [
-        '완전한 독립 요구: 1922년 자신이 편집한 잡지 "둠케투"를 통해 영국 통치로부터의 완전한 독립을 앞장서서 요구했습니다.',
-        '종교 간 화합: 무슬림을 위한 이슬람 찬가와 힌두교도를 위한 성가를 모두 작곡하여 종교 화합의 모범을 보였습니다.',
-        '여성의 동등한 존엄성: 시 "여성"에서 세상의 모든 위대하고 이로운 창조물의 절반은 여성이, 절반은 남성이 이룬 것이라고 선언했습니다.'
+        '지배에 대한 거부: 영국 제국, 카스트 규칙, 두려움, 권력자들의 오만을 거부함.',
+        '분열 반대: 카스트의 부당함, 여성에 대한 대우, 힌두와 무슬림 사이의 분열에 반대함.',
+        '두 전통의 노래: 힌두 신들을 향한 노래와 신 및 예언자를 찬양하는 이슬람 노래를 함께 씀.'
       ]
     },
     timeline: [
       {
-        year: '1917',
+        year: '1899',
         event: {
-          en: 'Joined the 49th Bengalee Regiment of the British Indian Army during World War I; while stationed in Karachi, he deeply studied Persian literature and music.',
-          bn: 'প্রথম বিশ্বযুদ্ধের সময় ৪৯তম বাঙালি পল্টনে সৈনিক হিসেবে যোগ দেন এবং করাচির সেনানিবাসে থাকাকালে ফারসি সাহিত্য ও সঙ্গীত চর্চা করেন।',
-          hi: 'प्रथम विश्व युद्ध के दौरान 1917 में वे 49वीं बंगाली रेजिमेंट में सैनिक के रूप में शामिल हुए और कराची छावनी में रहते हुए फारसी साहित्य व संगीत का गहरा अध्ययन किया।',
-          es: 'En 1917 se unió al 49.º Regimiento Bengalí durante la Primera Guerra Mundial y, destinado en Karachi, estudió a fondo la literatura y la música persas.',
-          ru: 'В 1917 году во время Первой мировой войны вступил в 49-й Бенгальский полк и, находясь в Карачи, глубоко изучил персидскую литературу и музыку.',
-          zh: '1917年一战期间加入第49孟加拉团，驻扎卡拉奇军营期间深入研习波斯文学与音乐。',
-          ar: 'في عام 1917، انضم إلى الفوج البنغالي التاسع والأربعين خلال الحرب العالمية الأولى، وأثناء وجوده في كراتشي درس الأدب الفارسي والموسيقى بعمق.',
-          fr: 'En 1917, pendant la Première Guerre mondiale, il rejoint le 49e régiment bengali et étudie la littérature et la musique persanes lors de son affectation à Karachi.',
-          pt: 'Em 1917, durante a Primeira Guerra Mundial, ingressou no 49º Regimento Bengali e, em Karachi, estudou profundamente a literatura e a música persas.',
-          de: '1917 trat er im Ersten Weltkrieg dem 49. Bengalischen Regiment bei und studierte während seiner Stationierung in Karatschi intensiv persische Literatur und Musik.',
-          ja: '第一次世界大戦中の1917年に第49ベンガル連隊に入隊し、カラチ駐屯中にペルシャ文学と音楽を深く学びました。',
-          ko: '제1차 세계대전 중인 1917년 제49벵골연대에 입대하여 카라치에 주둔하는 동안 페르시아 문학과 음악을 깊이 연구했습니다.'
+          en: 'Born on 24 May 1899 in Churulia, a village in the Asansol area of Bengal.',
+          bn: '২৪ মে ১৮৯৯ বাংলার আসানসোল এলাকার চুরুলিয়া গ্রামে জন্ম।',
+          hi: '24 मई 1899 को बंगाल के आसनसोल क्षेत्र के चुरुलिया गांव में जन्म।',
+          es: 'Nació el 24 de mayo de 1899 en Churulia, una aldea de la zona de Asansol en Bengala.',
+          ru: 'Родился 24 мая 1899 года в деревне Чурулия в районе Асансол в Бенгалии.',
+          zh: '1899年5月24日出生于孟加拉阿桑索尔地区的丘鲁利亚村。',
+          ar: 'وُلد في 24 مايو 1899 في قرية تشوروليا بمنطقة أسانسول في البنغال.',
+          fr: 'Né le 24 mai 1899 à Churulia, un village de la région d\'Asansol au Bengale.',
+          pt: 'Nasceu em 24 de maio de 1899 em Churulia, uma aldeia na área de Asansol em Bengala.',
+          de: 'Geboren am 24. Mai 1899 in Churulia, einem Dorf in der Gegend von Asansol in Bengalen.',
+          ja: '1899年5月24日、ベンガル地方アサンソル近郊のチュルリア村に生まれる。',
+          ko: '1899년 5월 24일 벵골 아산솔 지역의 추룰리아 마을에서 태어남.'
         }
       },
       {
-        year: '1921–1922',
+        year: '1917–1920',
         event: {
-          en: 'Wrote his famous poem "Bidrohi" in December 1921; in August 1922 he launched the twice-weekly magazine "Dhumketu" and published his first poetry book "Agnibeena" in October 1922.',
-          bn: '১৯২১ সালের ডিসেম্বরে রচনা করেন খ্যাত কবিতা "বিদ্রোহী"; পরের বছর আগস্টে প্রকাশ করেন সপ্তাহে দুইবার প্রকাশিত পত্রিকা "ধূমকেতু" এবং অক্টোবরে প্রকাশিত হয় তাঁর প্রথম কাব্যগ্রন্থ "অগ্নিবীণা"।',
-          hi: 'दिसंबर 1921 में प्रसिद्ध कविता "विद्रोही" लिखी; अगस्त 1922 में सप्ताह में दो बार छपने वाली पत्रिका "धूमकेतु" शुरू की और अक्टूबर 1922 में पहला काव्य संग्रह "अग्निबीना" प्रकाशित हुआ।',
-          es: 'Escribió el célebre poema "Bidrohi" en diciembre de 1921; en agosto de 1922 fundó la revista bisemanal "Dhumketu" y en octubre publicó su primer poemario, "Agnibeena".',
-          ru: 'В декабре 1921 года написал знаменитую поэму «Бидрохи», в августе 1922 года основал выходивший дважды в неделю журнал «Дхумкету», а в октябре выпустил сборник «Агнибина».',
-          zh: '1921年12月写下著名诗作《叛逆者》；1922年8月创办每周两期的《彗星》杂志，同年10月出版首部诗集《火琴》。',
-          ar: 'كتب قصيدته المعروفة "المتمرد" في ديسمبر 1921، وأصدر مجلة "دومكيتو" في أغسطس 1922، ثم نشر ديوانه الشعري الأول "أغنيبينا" في أكتوبر 1922.',
-          fr: 'Compose son célèbre poème « Bidrohi » en décembre 1921, lance le bihebdomadaire « Dhumketu » en août 1922 et publie son premier recueil « Agnibeena » en octobre 1922.',
-          pt: 'Escreveu o conhecido poema "Bidrohi" em dezembro de 1921; em agosto de 1922 lançou a revista bissemanal "Dhumketu" e, em outubro, publicou o livro "Agnibeena".',
-          de: 'Verfasste im Dezember 1921 das bekannte Gedicht „Bidrohi“, gründete im August 1922 die zweimal wöchentlich erscheinende Zeitschrift „Dhumketu“ und veröffentlichte im Oktober „Agnibeena“.',
-          ja: '1921年12月に有名な詩『反逆者』を執筆し、1922年8月に週2回刊の雑誌『ドゥムケトゥ』を創刊、同年10月に第一詩集『アグニビーナ』を出版しました。',
-          ko: '1921년 12월 널리 알려진 시 "저항자"를 집필했고, 1922년 8월 주 2회 발행 잡지 "둠케투"를 창간했으며 그해 10월 첫 시집 "아그니비나"를 출간했습니다.'
+          en: 'Joined the British Indian Army in 1917 and served in Karachi; returned in 1920.',
+          bn: '১৯১৭ সালে ব্রিটিশ ভারতীয় সেনাবাহিনীতে যোগ দিয়ে করাচিতে যান; ১৯২০ সালে বাংলায় ফিরে আসেন।',
+          hi: '1917 में ब्रिटिश भारतीय सेना में शामिल होकर कराची भेजे गए; 1920 में बंगाल लौटे।',
+          es: 'Se unió al Ejército Indio Británico en 1917 y sirvió en Karachi; regresó en 1920.',
+          ru: 'В 1917 году вступил в Британскую индийскую армию и служил в Карачи; вернулся в 1920 году.',
+          zh: '1917年加入英属印度军队并在卡拉奇服役；1920年回到孟加拉。',
+          ar: 'التحق بالجيش الهندي البريطاني عام 1917 وخدم في كراتشي، وعاد عام 1920.',
+          fr: 'Rejoignit l\'armée indienne britannique en 1917 à Karachi ; revint en 1920.',
+          pt: 'Ingressou no Exército Indiano Britânico em 1917 em Karachi; voltou em 1920.',
+          de: 'Trat 1917 in die britisch-indische Armee in Karatschi ein; kehrte 1920 zurück.',
+          ja: '1917年に英領インド陸軍に入隊してカラチで勤務し、1920年に戻る。',
+          ko: '1917년 영국령 인도 육군에 입대해 카라치에서 복무하고 1920년 귀향함.'
         }
       },
       {
-        year: '1923',
+        year: '1922',
         event: {
-          en: 'Arrested by the British government for his political poem "Anandamoyeer Agamane" and sentenced to one year in prison; in Hooghly Jail, he held a 39-day hunger strike protesting mistreatment of prisoners.',
-          bn: '"আনন্দময়ীর আগমনে" কবিতা লেখার কারণে ব্রিটিশ সরকার তাঁকে গ্রেপ্তার করে এক বছরের কারাদণ্ড দেয়; হুগলি জেলে বন্দীদের ওপর অন্যায়ের প্রতিবাদে তিনি টানা ৩৯ দিন অনশন করেন।',
-          hi: '"आनंदमयीर आगमने" कविता लिखने के कारण ब्रिटिश सरकार ने उन्हें गिरफ्तार कर एक वर्ष की सजा सुनाई; हुगली जेल में कैदियों के साथ अन्याय के खिलाफ उन्होंने 39 दिनों तक अनशन किया।',
-          es: 'Arrestado por el gobierno británico por su poema político "Anandamoyeer Agamane" y condenado a un año de prisión; en la cárcel de Hooghly mantuvo una huelga de hambre de 39 días.',
-          ru: 'Арестован британскими властями за политическое стихотворение «Анандамойир Агамане» и приговорен к году тюрьмы; в тюрьме Хугли держал 39-дневную голодовку в защиту узников.',
-          zh: '因发表政治诗作《欢乐女神的降临》被英国殖民当局判处一年监禁；在胡格利监狱中，他为抗议虐待政治犯而绝食39天。',
-          ar: 'اعتقلته الحكومة البريطانية بسبب قصيدته السياسية "قدوم أنانداموي" وحكمت عليه بالسجن لمدة عام، وخاض في سجن هوغلي إضرابًا عن الطعام دام 39 يومًا احتجاجًا على سوء معاملة السجناء.',
-          fr: 'Arrêté par le gouvernement britannique pour son poème politique « Anandamoyeer Agamane » et condamné à un an de prison, il mène une grève de la faim de 39 jours à la prison de Hooghly.',
-          pt: 'Preso pelo governo britânico pelo poema político "Anandamoyeer Agamane" e condenado a um ano de prisão; no presídio de Hooghly, fez uma greve de fome de 39 dias.',
-          de: 'Wegen seines politischen Gedichts „Anandamoyeer Agamane“ von der britischen Regierung zu einem Jahr Haft verurteilt; im Gefängnis von Hooghly trat er in einen 39-tägigen Hungerstreik.',
-          ja: '政治詩『アナンダモイの到来』により英国政府に逮捕され1年の禁錮刑を受け、フーグリー刑務所で囚人への不当な扱いに抗議して39日間の断食を行いました。',
-          ko: '정치시 "아난다모이의 도래"로 영국 정부에 체포되어 1년 징역형을 선고받았으며, 후글리 감옥에서 수감자 학대에 항의하여 39일간 단식 투쟁을 벌였습니다.'
+          en: '"Bidrohi" appeared in Bijli; Agnibina was banned and he was held in Alipore jail.',
+          bn: 'বিজলি পত্রিকায় বিদ্রোহী প্রকাশিত হয়; অগ্নিবীণা নিষিদ্ধ হয় এবং তাঁকে আলিপুর জেলে রাখা হয়।',
+          hi: 'बिजली में "बिद्रोही" प्रकाशित हुई; अग्निबीना पर प्रतिबंध लगा और उन्हें अलीपुर जेल में रखा गया।',
+          es: '"Bidrohi" apareció en Bijli; Agnibina fue prohibido y estuvo preso en Alipore.',
+          ru: '«Bidrohi» вышло в Bijli; Agnibina запретили, а его поместили в тюрьму Алипур.',
+          zh: '《叛逆者》在《闪电》发表；《火琴》被禁，他被关押在阿里普尔监狱。',
+          ar: 'نُشرت "بيدروهي" في "بيجلي"، وحُظر "أغنيبينا" واحتُجز في سجن أليبور.',
+          fr: '« Bidrohi » parut dans Bijli ; Agnibina fut interdit et il fut détenu à Alipore.',
+          pt: '"Bidrohi" saiu na Bijli; Agnibina foi proibido e ele ficou preso em Alipore.',
+          de: '„Bidrohi“ erschien in Bijli; Agnibina wurde verboten und er kam ins Gefängnis Alipore.',
+          ja: '『ビジュリ』に『ビドロヒ』が掲載され、『アグニビーナ』が発禁となりアリプール刑務所に収監。',
+          ko: '비즐리에 "비드로히"가 실렸고 아그니비나가 금지되며 알리푸르 감옥에 수감됨.'
         }
       },
       {
-        year: '1942',
+        year: '1924–1930',
         event: {
-          en: 'In July 1942, at the age of 43, he fell seriously ill while working at All India Radio in Kolkata and permanently lost his speech and active memory due to Pick\'s disease.',
-          bn: 'জুলাই মাসে মাত্র ৪৩ বছর বয়সে কলকাতা বেতার কেন্দ্রে কাজ করার সময় তিনি গুরুতর অসুস্থ হয়ে পড়েন এবং মস্তিষ্কের জটিল পিকস রোগে আক্রান্ত হয়ে চিরতরে কথা বলার শক্তি হারান।',
-          hi: 'जुलाई 1942 में मात्र 43 वर्ष की आयु में कोलकाता रेडियो केंद्र में कार्य करते समय वे गंभीर रूप से बीमार पड़े और मस्तिष्क के पिक रोग के कारण हमेशा के लिए अपनी वाणी खो बैठे।',
-          es: 'En julio de 1942, a los 43 años, enfermó gravemente mientras trabajaba en la radio de Calcuta y perdió para siempre el habla y la memoria activa debido a la enfermedad de Pick.',
-          ru: 'В июле 1942 года в возрасте 43 лет тяжело заболел во время работы на радио в Калькутте и навсегда потерял речь из-за неврологического заболевания — болезни Пика.',
-          zh: '1942年7月，年仅43岁的他在加尔各答广播电台工作时突发重病，后确诊为罕见的脑部退行性疾病（皮克病），从此永久失去语言能力。',
-          ar: 'في يوليو 1942، وعن عمر يناهز 43 عامًا، أُصيب بمرض شديد أثناء عمله في إذاعة كلكتا وفقد قدرته على النطق نهائيًا بسبب مرض بيك العصبي.',
-          fr: 'En juillet 1942, à l\'âge de 43 ans, il tombe gravement malade alors qu\'il travaille à la radio de Calcutta et perd définitivement la parole en raison de la maladie neurologique de Pick.',
-          pt: 'Em julho de 1942, aos 43 anos, adoeceu gravemente enquanto trabalhava na rádio de Calcutá e perdeu permanentemente a fala devido à doença neurológica de Pick.',
-          de: 'Im Juli 1942 erkrankte er im Alter von 43 Jahren während seiner Arbeit beim Rundfunk in Kalkutta schwer und verlor infolge der Pick-Krankheit dauerhaft seine Sprache.',
-          ja: '1942年7月、43歳の時にコルカタ放送局での勤務中に重病に倒れ、脳の変性疾患（ピック病）により発話能力を永遠に失いました。',
-          ko: '1942년 7월, 43세의 나이에 콜카타 방송국에서 근무하던 중 중병으로 쓰러졌고, 뇌 질환인 피크병으로 인해 언어 능력을 영구히 상실했습니다.'
+          en: 'Married singer Pramila Devi in 1924; their son Bulbul died in 1930.',
+          bn: '১৯২৪ সালে গায়িকা প্রমীলা দেবীকে বিয়ে করেন; ১৯৩০ সালে তাঁদের ছেলে বুলবুল মারা যায়।',
+          hi: '1924 में गायिका प्रमिला देवी से विवाह किया; 1930 में उनके बेटे बुलबुल का निधन हो गया।',
+          es: 'Se casó con la cantante Pramila Devi en 1924; su hijo Bulbul murió en 1930.',
+          ru: 'В 1924 году женился на певице Прамиле Деви; их сын Булбул умер в 1930 году.',
+          zh: '1924年与歌手普拉米拉·黛维结婚；1930年儿子布尔布尔去世。',
+          ar: 'تزوج من المغنية براميلا ديفي عام 1924، وتوفي ابنهما بلبل عام 1930.',
+          fr: 'Épousa la chanteuse Pramila Devi en 1924 ; leur fils Bulbul mourut en 1930.',
+          pt: 'Casou-se com a cantora Pramila Devi em 1924; o filho deles, Bulbul, morreu em 1930.',
+          de: 'Heiratete 1924 die Sängerin Pramila Devi; ihr Sohn Bulbul starb 1930.',
+          ja: '1924年に歌手のプロミラ・デヴィと結婚。1930年に息子のブルブルが亡くなる。',
+          ko: '1924년 가수 프라밀라 데비와 결혼했으며, 1930년 아들 불불이 세상을 떠남.'
         }
       },
       {
         year: '1972–1976',
         event: {
-          en: 'On 24 May 1972, he was brought to Dhaka with state honors and recognized as the National Poet of Bangladesh; in 1976 he received the Ekushey Padak and passed away in Dhaka on 29 August 1976.',
-          bn: '১৯৭২ সালের ২৪ মে স্বাধীন বাংলাদেশে তাঁকে রাষ্ট্রীয় মর্যাদায় ঢাকায় নিয়ে আসা হয় এবং "জাতীয় কবি"র সম্মান দেওয়া হয়; ১৯৭৬ সালের ২৯ আগস্ট ঢাকায় তিনি মৃত্যুবরণ করেন।',
-          hi: '24 मई 1972 को स्वतंत्र बांग्लादेश में उन्हें राजकीय सम्मान के साथ ढाका लाया गया और राष्ट्रीय कवि का सम्मान दिया गया; 1976 में उन्हें एकुशे पदक मिला और 29 अगस्त 1976 को ढाका में उनका निधन हुआ।',
-          es: 'El 24 de mayo de 1972 fue llevado a Daca con honores de Estado y reconocido como Poeta Nacional de Bangladés; en 1976 recibió el Ekushey Padak y falleció el 29 de agosto de 1976.',
-          ru: '24 мая 1972 года с государственными почестями был перевезен в Дакку и провозглашен Национальным поэтом Бангладеш; в 1976 году награжден медалью «Экушей Падак» и скончался 29 августа 1976 года.',
-          zh: '1972年5月24日，独立后的孟加拉国以国家礼遇将他迎至首都达卡并尊为国诗人；1976年获颁艾库谢奖章，同年8月29日在达卡逝世。',
-          ar: 'في 24 مايو 1972، استُقبل في دكا بتكريم رسمي ومنح لقب الشاعر الوطني لبنغلاديش؛ وفي عام 1976 نال وسام "إيكوشي باداك" وتوفي في دكا يوم 29 أغسطس 1976.',
-          fr: 'Le 24 mai 1972, il est accueilli à Dacca avec les honneurs d\'État et reconnu comme Poète national du Bangladesh ; décoré de l\'Ekushey Padak en 1976, il s\'éteint à Dacca le 29 août 1976.',
-          pt: 'Em 24 de maio de 1972, foi levado a Daca com honras de Estado e reconhecido como Poeta Nacional de Bangladesh; em 1976 recebeu a medalha Ekushey Padak e faleceu em 29 de agosto de 1976.',
-          de: 'Am 24. Mai 1972 wurde er mit staatlichen Ehren nach Dhaka gebracht und als Nationaldichter Bangladeschs geehrt; 1976 erhielt er den Ekushey Padak und verstarb am 29. August 1976 in Dhaka.',
-          ja: '1972年5月24日に国賓待遇でダッカに迎えられ、バングラデシュの国民的詩人として顕彰されました。1976年にエクシェイ・ポドック賞を受章し、同年8月29日にダッカで逝去しました。',
-          ko: '1972년 5월 24일 국빈 예우로 다카에 초청되어 방글라데시 국민 시인으로 추대되었으며, 1976년 에쿠셰 파닥 훈장을 수훈하고 그해 8월 29일 다카에서 영면했습니다.'
+          en: 'Invited to Dhaka in 1972 as national poet (Jatiya Kabi); died on 29 August 1976.',
+          bn: '১৯৭২ সালে ঢাকায় আমন্ত্রিত হয়ে জাতীয় কবির মর্যাদা পান; ২৯ আগস্ট ১৯৭৬ মারা যান।',
+          hi: '1972 में ढाका आमंत्रित होकर राष्ट्रीय कवि बने; 29 अगस्त 1976 को निधन हुआ।',
+          es: 'Invitado a Daca en 1972 como poeta nacional (Jatiya Kabi); murió el 29 de agosto de 1976.',
+          ru: 'Приглашён в Дакку в 1972 году как национальный поэт (Jatiya Kabi); умер 29 августа 1976 года.',
+          zh: '1972年受邀赴达卡并被尊为国诗人；1976年8月29日逝世。',
+          ar: 'دُعي إلى دكا عام 1972 شاعرًا وطنيًا (جاتيا كابي)، وتوفي في 29 أغسطس 1976.',
+          fr: 'Invité à Dacca en 1972 comme poète national (Jatiya Kabi) ; mort le 29 août 1976.',
+          pt: 'Convidado a Daca em 1972 como poeta nacional (Jatiya Kabi); morreu em 29 de agosto de 1976.',
+          de: '1972 als Nationaldichter (Jatiya Kabi) nach Dhaka eingeladen; starb am 29. August 1976.',
+          ja: '1972年にダッカへ招かれて国民的詩人（ジャティヤ・コビ）となり、1976年8月29日に死去。',
+          ko: '1972년 다카로 초청되어 국민 시인(자티야 코비)이 되었고 1976년 8월 29일 별세함.'
         }
       }
     ],
     societalImpact: {
-      en: 'His fiery poems and patriotic songs gave immense courage to freedom fighters during both the anti-British movement and the 1971 Bangladesh Liberation War. He also brought literature closer to ordinary people by naturally blending Arabic, Persian, and Sanskrit words into everyday Bengali.',
-      bn: 'ব্রিটিশবিরোধী আন্দোলন এবং ১৯৭১ সালের বাংলাদেশের মুক্তিযুদ্ধে তাঁর কবিতা ও দেশাত্মবোধক গান মুক্তিযোদ্ধাদের মনে বিপুল সাহস ও প্রেরণা জুগিয়েছিল। তাঁর লেখা বিখ্যাত "চল্‌ চল্‌ চল্‌" (১৯২৮) গানটি বাংলাদেশের জাতীয় রণসঙ্গীত। এছাড়া বাংলা ভাষার সাথে আরবি, ফারসি ও সংস্কৃত শব্দের স্বাভাবিক মিলন ঘটিয়ে তিনি সাহিত্যের ভাষাকে সাধারণ মানুষের আরও কাছে নিয়ে আসেন।',
-      hi: 'ब्रिटिश विरोधी आंदोलन और 1971 के बांग्लादेश मुक्ति संग्राम दोनों में उनकी कविताओं और देशभक्ति गीतों ने स्वतंत्रता सेनानियों में अदम्य साहस भरा। साथ ही उन्होंने अरबी, फारसी और संस्कृत शब्दों के सहज प्रयोग से बंगाली साहित्य की भाषा को आम लोगों के करीब लाया।',
-      es: 'Sus poemas y canciones patrióticas infundieron un enorme valor a los combatientes tanto en el movimiento antibritánico como en la Guerra de Liberación de Bangladés de 1971, acercando además la lengua literaria al pueblo.',
-      ru: 'Его стихи и патриотические песни придавали огромную смелость борцам за свободу как во время антибританского движения, так и в войне за независимость Бангладеш 1971 года, а его живой язык приблизил литературу к простым людям.',
-      zh: '在反抗英国殖民运动和1971年孟加拉国解放战争期间，他的诗歌与爱国歌曲为自由战士注入了无穷勇气。他还自然地将阿拉伯语、波斯语和梵语词汇融入孟加拉语，使文学更加贴近普通民众。',
-      ar: 'منحت قصائده وأناشيده الوطنية شجاعة هائلة للمناضلين خلال حركة مقاومة الاستعمار البريطاني وحرب تحرير بنغلاديش عام 1971، كما قرّب الأدب من عامة الناس بمزجه السلس بين الكلمات البنغالية والعربية والفارسية.',
-      fr: 'Ses poèmes et chants patriotiques ont insufflé un immense courage aux combattants de la liberté lors du mouvement antibritannique et de la guerre de libération du Bangladesh en 1971, tout en rapprochant la langue littéraire du peuple.',
-      pt: 'Seus poemas e canções patrióticas deram enorme coragem aos combatentes tanto no movimento antibritânico quanto na Guerra de Libertação de Bangladesh em 1971, aproximando a literatura do povo comum.',
-      de: 'Seine Gedichte und patriotischen Lieder gaben Freiheitskämpfern sowohl in der antibritischen Bewegung als auch im Befreiungskrieg von Bangladesch 1971 großen Mut und brachten die Literatursprache den einfachen Menschen näher.',
-      ja: '彼の詩と愛国歌は、反英独立運動と1971年のバングラデシュ独立戦争の双方で自由の戦士たちに大きな勇気を与えました。また、アラビア語・ペルシャ語・サンスクリット語の語彙を自然に織り交ぜ、文学を庶民に身近なものにしました。',
-      ko: '그의 시와 애국가는 반영 독립운동과 1971년 방글라데시 독립전쟁 모두에서 자유 전사들에게 큰 용기를 주었습니다. 또한 아랍어, 페르시아어, 산스크리트어 어휘를 자연스럽게 결합해 문학 언어를 일반 대중에게 가까이 다가서게 했습니다.'
+      en: 'Young Bengalis recited his poems and saw him as a symbol of resistance. His songs are heard widely in schools, weddings, cultural events, radio, and television.',
+      bn: 'বাংলার তরুণরা তাঁর কবিতা আবৃত্তি করত এবং তাঁকে প্রতিবাদের প্রতীক হিসেবে দেখত। স্কুলে, বিয়েতে, সাংস্কৃতিক অনুষ্ঠানে, রেডিও ও টেলিভিশনে তাঁর গান ব্যাপকভাবে শোনা যায়।',
+      hi: 'बंगाल के युवा उनकी कविताएं सुनाते थे और उन्हें विरोध का प्रतीक मानते थे। उनके गीत स्कूलों, शादियों, सांस्कृतिक कार्यक्रमों, रेडियो और टेलीविजन पर व्यापक रूप से सुनाई देते हैं।',
+      es: 'Los jóvenes bengalíes recitaban sus poemas y lo veían como símbolo de resistencia. Sus canciones suenan en escuelas, bodas, eventos culturales, radio y televisión.',
+      ru: 'Молодые бенгальцы читали его стихи и видели в нём символ сопротивления. Его песни широко звучат в школах, на свадьбах, по радио и телевидению.',
+      zh: '孟加拉年轻人曾朗诵他的诗歌，视他为反抗象征。他的歌曲在学校、婚礼、文化活动、广播和电视中广泛传唱。',
+      ar: 'ردد الشباب البنغاليون قصائده واعتبروه رمزًا للمقاومة. وتُسمع أغانيه على نطاق واسع في المدارس والأعراس والبرامج الثقافية والإذاعة والتلفزيون.',
+      fr: 'Les jeunes Bengalis récitaient ses poèmes et le voyaient comme un symbole de résistance. Ses chansons sont diffusées dans les écoles, mariages, radios et télévisions.',
+      pt: 'Jovens bengalis recitavam seus poemas e o viam como símbolo de resistência. Suas canções são ouvidas em escolas, casamentos, eventos culturais, rádio e televisão.',
+      de: 'Junge Bengalen trugen seine Gedichte vor und sahen ihn als Symbol des Widerstands. Seine Lieder erklingen in Schulen, bei Hochzeiten, im Radio und Fernsehen.',
+      ja: 'ベンガルの若者は彼の詩を暗唱し抵抗の象徴とみなしました。歌は学校、結婚式、文化行事、ラジオ、テレビで広く親しまれています。',
+      ko: '벵골 젊은이들은 그의 시를 낭송하며 저항의 상징으로 여겼습니다. 그의 노래는 학교, 결혼식, 문화 행사, 라디오, 텔레비전에서 널리 들립니다.'
     },
     relevanceToday: {
-      en: 'In today\'s world of religious division and social inequality, Nazrul\'s message of human unity, mutual respect among faiths, and equal rights for women and working people remains deeply relevant.',
-      bn: 'ধর্মীয় বিভেদ ও সামাজিক বৈষম্যের বর্তমান সময়ে নজরুলের মানুষের মিলনের বাণী, সব ধর্মের প্রতি সম্মান এবং নারী ও শ্রমজীবী মানুষের সমান অধিকারের চিন্তা আজও আমাদের সঠিক পথ দেখায়।',
-      hi: 'धार्मिक विभाजन और सामाजिक असमानता के आज के दौर में नजरूल का मानव एकता, सभी धर्मों के प्रति सम्मान तथा महिलाओं और श्रमिकों के समान अधिकार का संदेश आज भी सही राह दिखाता है।',
-      es: 'En un mundo marcado por divisiones religiosas y desigualdad social, el mensaje de Nazrul sobre la unidad humana, el respeto entre creencias y los derechos de las mujeres y los trabajadores sigue siendo una guía esencial.',
-      ru: 'В современном мире религиозных разногласий и социального неравенства идеи Назрула о человеческом единстве, уважении ко всем вероисповеданиям и правах женщин и трудящихся остаются актуальным ориентиром.',
-      zh: '在当今仍存在宗教隔阂与社会不平等的世界里，纳兹鲁尔关于人类团结、尊重不同信仰以及保障妇女与劳工平等权利的思想，依然指引着正确的方向。',
-      ar: 'في عالمنا اليوم الذي يشهد انقسامات دينية وتفاوتًا اجتماعيًا، تظل رسالة نذر الإسلام في الإخاء الإنساني واحترام جميع الأديان وإنصاف المرأة والعمال هاديًا أخلاقيًا حيًا.',
-      fr: 'Dans le monde actuel marqué par les divisions religieuses et les inégalités sociales, le message de Nazrul sur l\'unité humaine, le respect mutuel des croyances et les droits des femmes et des travailleurs demeure essentiel.',
-      pt: 'No mundo atual de divisões religiosas e desigualdade social, a mensagem de Nazrul sobre união humana, respeito entre religiões e direitos iguais para mulheres e trabalhadores continua profundamente atual.',
-      de: 'In einer Gegenwart voller religiöser Spannungen und sozialer Ungleichheit bleibt Nazruls Botschaft von menschlicher Verbundenheit, gegenseitigem Respekt der Religionen sowie gleichen Rechten für Frauen und Arbeiter hochaktuell.',
-      ja: '宗教的対立や社会的不平等が続く現代において、人間の連帯、すべての信仰への敬意、そして女性と労働者の平等を訴えたノズルルの思想は今なお確かな道標となっています。',
-      ko: '종교적 갈등과 사회적 불평등이 존재하는 오늘날, 인류의 화합과 모든 종교에 대한 존중, 그리고 여성과 노동자의 평등한 권리를 외친 나즈룰의 메시지는 여전히 올바른 길을 제시합니다.'
+      en: 'His lines about freedom and equality still appear in speeches and protests, and some phrases have become slogans.',
+      bn: 'স্বাধীনতা ও সমতা নিয়ে তাঁর পঙ্‌ক্তিগুলো এখনো বক্তৃতা ও প্রতিবাদে উঠে আসে এবং তাঁর কিছু কথা স্লোগান হয়ে গেছে।',
+      hi: 'स्वतंत्रता और समानता पर उनकी पंक्तियां आज भी भाषणों और विरोध प्रदर्शनों में आती हैं और कुछ वाक्य नारे बन गए हैं।',
+      es: 'Sus versos sobre libertad e igualdad siguen apareciendo en discursos y protestas, y algunas frases se han vuelto consignas.',
+      ru: 'Его строки о свободе и равенстве по-прежнему звучат в речах и на акциях протеста, а некоторые фразы стали лозунгами.',
+      zh: '他关于自由与平等的诗句依然出现在演讲和抗议活动中，一些话语已成为口号。',
+      ar: 'لا تزال أبياته عن الحرية والمساواة تظهر في الخطب والاحتجاجات، وأصبحت بعض عباراته شعارات.',
+      fr: 'Ses vers sur la liberté et l\'égalité apparaissent encore dans les discours et manifestations, et certaines expressions sont devenues des slogans.',
+      pt: 'Seus versos sobre liberdade e igualdade ainda aparecem em discursos e protestos, e algumas frases viraram palavras de ordem.',
+      de: 'Seine Zeilen über Freiheit und Gleichheit erscheinen weiterhin in Reden und bei Protesten, und manche Formulierungen sind zu Slogans geworden.',
+      ja: '自由と平等についての彼の言葉はいまも演説や抗議の場に現れ、一部はスローガンになっています。',
+      ko: '자유와 평등에 관한 그의 구절은 지금도 연설과 시위에 등장하며 일부 표현은 구호가 되었습니다.'
     },
     lessonsLearned: {
       en: [
-        'Standing Against Injustice: True talent and creativity never bow before unjust power, but always stand beside oppressed people.',
-        'Respect for All Faiths: Holding fast to one\'s own identity while respecting people of all religions and cultures is the foundation of a peaceful society.',
-        'Overcoming Hardship: Even amidst severe childhood poverty and deep personal sorrow, strong determination can create works that change history.'
+        'Ordinary people have the right to speak, to sing, and to demand a fairer world.',
+        'Divisions based on caste, gender, and religion weaken everyone.',
+        'A fair account should hold both praise and criticism side by side.'
       ],
       bn: [
-        'অন্যায়ের বিরুদ্ধে মাথা নত না করা: সত্যিকারের প্রতিভা কখনো অন্যায়ের কাছে হার মানে না, বরং সবসময় অসহায় ও বঞ্চিত মানুষের পাশে দাঁড়ায়।',
-        'সব ধর্ম ও মানুষের প্রতি শ্রদ্ধা: নিজের পরিচয় বজায় রেখেও সব ধর্ম ও সংস্কৃতির মানুষকে সম্মান করা একটি সুন্দর সমাজের মূল ভিত্তি।',
-        'কঠিন পরিস্থিতি জয়ের মনোবল: শৈশবের চরম দারিদ্র্য ও জীবনের গভীর দুঃখ-কষ্টের মাঝেও দৃঢ় মনোবল থাকলে ইতিহাস বদলে দেওয়ার মতো কাজ করা সম্ভব।'
+        'সাধারণ মানুষের কথা বলার, গান গাওয়ার এবং আরও ন্যায্য পৃথিবী দাবি করার অধিকার আছে।',
+        'জাতপাত, নারী-পুরুষ ও ধর্মের বিভেদ সবাইকেই দুর্বল করে দেয়।',
+        'একটি ন্যায্য বর্ণনায় প্রশংসা ও সমালোচনা পাশাপাশিই থাকা উচিত।'
       ],
       hi: [
-        'अन्याय के आगे न झुकना: सच्ची प्रतिभा कभी अन्यायपूर्ण सत्ता के आगे सिर नहीं झुकाती, बल्कि हमेशा पीड़ित और वंचित लोगों के साथ खड़ी होती है।',
-        'सभी धर्मों और लोगों का सम्मान: अपनी पहचान बनाए रखते हुए सभी धर्मों और संस्कृतियों का आदर करना ही एक शांतिपूर्ण समाज की नींव है।',
-        'कठिनाइयों को जीतने का हौसला: बचपन की घोर गरीबी और गहरे दुखों के बीच भी मजबूत इच्छाशक्ति से इतिहास बदलने वाला कार्य किया जा सकता है।'
+        'आम लोगों को बोलने, गाने और अधिक न्यायपूर्ण दुनिया की मांग करने का अधिकार है।',
+        'जाति, लिंग और धर्म पर आधारित विभाजन सबको कमजोर करते हैं।',
+        'एक निष्पक्ष विवरण में प्रशंसा और आलोचना दोनों साथ-साथ रखी जानी चाहिए।'
       ],
       es: [
-        'No doblegarse ante la injusticia: El verdadero talento nunca se rinde ante el abuso de poder, sino que se pone del lado de los desprotegidos.',
-        'Respeto a todas las personas y creencias: Mantener la propia identidad mientras se respeta a todas las religiones y culturas es la base de una sociedad justa.',
-        'Fuerza para superar la adversidad: Incluso en medio de la pobreza extrema y el dolor personal, la determinación firme puede transformar la historia.'
+        'La gente común tiene derecho a hablar, cantar y exigir un mundo más justo.',
+        'Las divisiones por casta, género y religión debilitan a todos.',
+        'Un relato justo debe mantener lado a lado tanto el elogio como la crítica.'
       ],
       ru: [
-        'Не склоняться перед несправедливостью: Истинный талант никогда не уступает произволу властей и всегда встает на защиту угнетенных.',
-        'Уважение ко всем людям и религиям: Сохранять свою самобытность и при этом уважать все культуры и конфессии — основа мирного общества.',
-        'Сила духа в преодолении трудностей: Даже среди крайней детской бедности и личных трагедий твердая воля способна творить историю.'
+        'Обычные люди имеют право говорить, петь и требовать более справедливого мира.',
+        'Разделения по касте, полу и религии ослабляют всех.',
+        'Справедливое изложение должно держать похвалу и критику рядом.'
       ],
       zh: [
-        '绝不向不公低头：真正的才华从不屈服于强权，而是永远站在无助与受压迫者的一边。',
-        '尊重一切信仰与人群：在坚守自身文化认同的同时尊重所有宗教与文化，是建设美好社会的根基。',
-        '战胜逆境的坚强意志：即便经历童年的赤贫与人生的巨大悲痛，坚定的信念依然能创造改写历史的成就。'
+        '普通人有权利发声、歌唱，并要求一个更公平的世界。',
+        '种姓、性别与宗教上的分裂削弱了所有人。',
+        '公正的叙述应当将赞誉与批评并列。'
       ],
       ar: [
-        'عدم الانحناء أمام الظلم: الموهبة الصادقة لا تخضع للبطش أبدًا، بل تقف دائمًا إلى جانب المظلومين والضعفاء.',
-        'احترام جميع الأديان والبشر: الحفاظ على الهوية الذاتية مع احترام أتباع جميع الأديان والثقافات هو أساس المجتمع المتراحم.',
-        'قوة الإرادة في مواجهة الصعاب: رغم الفقر الشديد في الطفولة والأحزان العميقة، تستطيع العزيمة الصلبة أن تصنع أعمالًا تغير مجرى التاريخ.'
+        'للناس العاديين الحق في أن يتكلموا ويغنوا ويطالبوا بعالم أكثر عدلًا.',
+        'الانقسامات القائمة على الطبقات والنوع والدين تُضعف الجميع.',
+        'الرواية العادلة ينبغي أن تضع المديح والنقد جنبًا إلى جنب.'
       ],
       fr: [
-        'Ne jamais céder devant l\'injustice : Le véritable talent ne plie pas devant l\'arbitraire, mais se tient toujours aux côtés des opprimés.',
-        'Respecter toutes les croyances : Préserver son identité tout en respectant toutes les religions et cultures est le socle d\'une société harmonieuse.',
-        'Surmonter l\'adversité : Même au cœur d\'une grande pauvreté et de profondes épreuves, une volonté ferme permet d\'accomplir des œuvres qui marquent l\'histoire.'
+        'Les gens ordinaires ont le droit de parler, chanter et réclamer un monde plus juste.',
+        'Les divisions de caste, de genre et de religion affaiblissent tout le monde.',
+        'Un récit équitable doit présenter côte à côte éloges et reproches.'
       ],
       pt: [
-        'Não se curvar diante da injustiça: O verdadeiro talento nunca cede ao abuso de poder, permanecendo sempre ao lado dos oprimidos.',
-        'Respeito por todas as religiões e pessoas: Preservar a própria identidade enquanto se respeitam todas as crenças e culturas é a base de uma sociedade justa.',
-        'Força para vencer dificuldades: Mesmo em meio à extrema pobreza na infância e a grandes dores pessoais, a determinação firme pode mudar a história.'
+        'As pessoas comuns têm o direito de falar, cantar e exigir um mundo mais justo.',
+        'As divisões de casta, gênero e religião enfraquecem a todos.',
+        'Um relato justo deve colocar elogios e críticas lado a lado.'
       ],
       de: [
-        'Sich niemals dem Unrecht beugen: Wahre Begabung weicht nicht vor ungerechter Macht zurück, sondern steht stets an der Seite der Schwachen und Unterdrückten.',
-        'Achtung vor allen Religionen und Menschen: Die eigene Identität zu wahren und zugleich alle Kulturen und Glaubensrichtungen zu achten, ist das Fundament einer friedlichen Gesellschaft.',
-        'Kraft zur Überwindung schwerer Zeiten: Selbst inmitten großer Armut in der Kindheit und tiefer Schicksalsschläge kann unbeugsamer Wille Werke schaffen, die Geschichte schreiben.'
+        'Gewöhnliche Menschen haben das Recht zu sprechen, zu singen und eine gerechtere Welt zu fordern.',
+        'Spaltungen nach Kaste, Geschlecht und Religion schwächen alle.',
+        'Eine faire Darstellung sollte Lob und Kritik nebeneinander gelten lassen.'
       ],
       ja: [
-        '不正に屈しない心：真の才能は決して不当な権力に頭を下げず、常に虐げられた人々のそばに立ちます。',
-        'すべての宗教と人々への敬意：自らの誇りを保ちながら、あらゆる宗教や文化を尊重することが平和な社会の土台となります。',
-        '逆境を乗り越える強い意志：幼少期の極度の貧困や深い悲しみの中でも、強い志があれば歴史を動かす仕事が成し遂げられます。'
+        '普通の人々にも語り、歌い、より公正な世界を求める権利があります。',
+        'カースト、性別、宗教による分断はすべての人を弱めます。',
+        '公正な記述は称賛と批判の両方を並べて見るべきです。'
       ],
       ko: [
-        '불의에 굴복하지 않는 용기: 진정한 재능은 부당한 권력 앞에 고개를 숙이지 않으며 언제나 약하고 소외된 사람들의 편에 섭니다.',
-        '모든 종교와 사람에 대한 존중: 자신의 정체성을 지키면서도 모든 종교와 문화를 존중하는 것이 평화로운 사회의 기초입니다.',
-        '역경을 이겨내는 굳센 의지: 어린 시절의 극심한 가난과 깊은 슬픔 속에서도 굳건한 의지가 있다면 역사를 바꾸는 업적을 이룰 수 있습니다.'
+        '평범한 사람에게도 말하고 노래하며 더 공정한 세상을 요구할 권리가 있습니다.',
+        '카스트, 성별, 종교에 따른 분열은 모두를 약하게 만듭니다.',
+        '공정한 서술은 칭찬과 비판을 나란히 담아야 합니다.'
       ]
     },
     relatedPeople: {
-      en: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
-      bn: ['রবীন্দ্রনাথ ঠাকুর', 'মুজফ্‌ফর আহমদ', 'সুভাষচন্দ্র বসু'],
-      hi: ['रबींद्रनाथ टैगोर', 'मुजफ्फर अहमद', 'सुभाष चंद्र बोस'],
-      es: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
-      ru: ['Рабиндранат Тагор', 'Музаффар Ахмад', 'Субхас Чандра Бос'],
-      zh: ['罗宾德拉纳特·泰戈尔', '穆扎法尔·艾哈迈德', '苏巴斯·钱德拉·鲍斯'],
-      ar: ['رابندراناث طاغور', 'مظفر أحمد', 'سوبهاس تشاندرا بوز'],
-      fr: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
-      pt: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
-      de: ['Rabindranath Tagore', 'Muzaffar Ahmad', 'Subhas Chandra Bose'],
-      ja: ['ラビンドラナート・タゴール', 'ムザッファル・アフマド', 'スバス・チャンドラ・ボース'],
-      ko: ['라빈드라나트 타고르', '무자파르 아흐마드', '수바스 찬드라 보스']
+      en: ['Kazi Fakir Ahmed', 'Pramila Devi', 'Bulbul'],
+      bn: ['কাজী ফকির আহমেদ', 'প্রমীলা দেবী', 'বুলবুল'],
+      hi: ['काजी फकीर अहमद', 'प्रमिला देवी', 'बुलबुल'],
+      es: ['Kazi Fakir Ahmed', 'Pramila Devi', 'Bulbul'],
+      ru: ['Кази Факир Ахмед', 'Прамила Деви', 'Булбул'],
+      zh: ['卡齐·法基尔·艾哈迈德', '普拉米拉·黛维', '布尔布尔'],
+      ar: ['قاضي فقير أحمد', 'براميلا ديفي', 'بلبل'],
+      fr: ['Kazi Fakir Ahmed', 'Pramila Devi', 'Bulbul'],
+      pt: ['Kazi Fakir Ahmed', 'Pramila Devi', 'Bulbul'],
+      de: ['Kazi Fakir Ahmed', 'Pramila Devi', 'Bulbul'],
+      ja: ['カジ・ファキル・アフメド', 'プロミラ・デヴィ', 'ブルブル'],
+      ko: ['카지 파키르 아흐메드', '프라밀라 데비', '불불']
     },
     relatedBooks: {
-      en: ['Agnibeena', 'Samyabadi', 'Sanchita', 'Bisher Bashi'],
-      bn: ['অগ্নিবীণা', 'সাম্যবাদী', 'সঞ্চিতা', 'বিষের বাঁশি'],
-      hi: ['अग्निबीना', 'साम्यवादी', 'संचिता', 'विषेर बांशी'],
-      es: ['Agnibeena', 'Samyabadi', 'Sanchita', 'Bisher Bashi'],
-      ru: ['Агнибина', 'Самьябади', 'Санчита', 'Бишер Баши'],
-      zh: ['《火琴》', '《平等主义者》', '《诗选》', '《毒笛》'],
-      ar: ['أغنيبينا', 'ساميابادي', 'سانشيتا', 'بيشير باشي'],
-      fr: ['Agnibeena', 'Samyabadi', 'Sanchita', 'Bisher Bashi'],
-      pt: ['Agnibeena', 'Samyabadi', 'Sanchita', 'Bisher Bashi'],
-      de: ['Agnibeena', 'Samyabadi', 'Sanchita', 'Bisher Bashi'],
-      ja: ['『アグニビーナ』', '『サムヤバディ』', '『サンチタ』', '『毒の笛』'],
-      ko: ['아그니비나', '삼야바디', '산치타', '독피리']
+      en: ['Agnibina'],
+      bn: ['অগ্নিবীণা'],
+      hi: ['अग्निबीना'],
+      es: ['Agnibina'],
+      ru: ['Agnibina'],
+      zh: ['《火琴》'],
+      ar: ['أغنيبينا'],
+      fr: ['Agnibina'],
+      pt: ['Agnibina'],
+      de: ['Agnibina'],
+      ja: ['『アグニビーナ』'],
+      ko: ['아그니비나']
     },
     relatedTopics: {
-      en: ['Bengali Renaissance', 'Anti-Colonial Literature', 'Nazrul Geeti', 'Human Equality & Harmony'],
-      bn: ['বাংলার নবজাগরণ', 'ব্রিটিশবিরোধী সাহিত্য', 'নজরুল সঙ্গীত', 'মানবিক সাম্য ও সম্প্রীতি'],
-      hi: ['बंगाल पुनर्जागरण', 'उपनिवेशवाद विरोधी साहित्य', 'नजरूल गीति', 'मानवीय समानता और सौहार्द'],
-      es: ['Renacimiento Bengalí', 'Literatura Anticolonial', 'Nazrul Geeti', 'Igualdad y Armonía Humana'],
-      ru: ['Бенгальское Возрождение', 'Антиколониальная литература', 'Назрул Гити', 'Равенство и согласие людей'],
-      zh: ['孟加拉文艺复兴', '反殖民文学', '纳兹鲁尔之歌', '人类平等与和谐'],
-      ar: ['النهضة البنغالية', 'الأدب المناهض للاستعمار', 'موسيقى نذرول', 'المساواة والتآخي الإنساني'],
-      fr: ['Renaissance bengalie', 'Littérature anticoloniale', 'Nazrul Geeti', 'Égalité et fraternité humaine'],
-      pt: ['Renascimento Bengali', 'Literatura Anticolonial', 'Nazrul Geeti', 'Igualdade e Harmonia Humana'],
-      de: ['Bengalische Renaissance', 'Antikoloniale Literatur', 'Nazrul Geeti', 'Menschliche Gleichheit und Eintracht'],
-      ja: ['ベンガル・ルネサンス', '反植民地文学', 'ノズルル・ギーティ', '人間の平等と調和'],
-      ko: ['벵골 르네상스', '반식민지 문학', '나즈룰 기티', '인간 평등과 화합']
+      en: ['Nazrul Geeti', 'Jatiya Kabi', 'Social division and caste'],
+      bn: ['নজরুল গীতি', 'জাতীয় কবি', 'সামাজিক বিভেদ ও জাতপাত'],
+      hi: ['नजरूल गीति', 'जातीय कवि', 'सामाजिक विभाजन और जाति'],
+      es: ['Nazrul Geeti', 'Jatiya Kabi', 'División social y casta'],
+      ru: ['Nazrul Geeti', 'Jatiya Kabi', 'Социальное разделение и каста'],
+      zh: ['纳兹鲁尔之歌', '国诗人', '社会分裂与种姓'],
+      ar: ['نذرول غيتي', 'جاتيا كابي', 'الانقسام الاجتماعي والطبقات'],
+      fr: ['Nazrul Geeti', 'Jatiya Kabi', 'Division sociale et caste'],
+      pt: ['Nazrul Geeti', 'Jatiya Kabi', 'Divisão social e casta'],
+      de: ['Nazrul Geeti', 'Jatiya Kabi', 'Gesellschaftliche Spaltung und Kaste'],
+      ja: ['ノズルル・ギーティ', 'ジャティヤ・コビ', '社会的分断とカースト'],
+      ko: ['나즈룰 기티', '자티야 코비', '사회적 분열과 카스트']
     },
     sources: [
       {
-        title: 'Kazi Nazrul Islam: Jibon O Sahitya (Life and Literature)',
-        authorOrOrg: 'Rafiqul Islam (Kabi Nazrul Institute / Bangla Academy)',
-        year: '1981'
-      },
-      {
-        title: 'Nazrul-Rachanabali (Collected Works of Kazi Nazrul Islam)',
-        authorOrOrg: 'Bangla Academy, Dhaka',
-        year: '1993'
+        title: 'kazi-nazrul-islam (second draft, for review)',
+        authorOrOrg: 'Novafact ব্যক্তিত্ব - ইংরেজি উৎস (Google Drive)',
+        url: 'https://docs.google.com/document/d/193ixXZ5xq2vu4cy1ju7rR90AWhNgOYR9aKFUNacjNog/edit',
+        verifiedDate: '2027-01-01',
+        note: {
+          bn: 'একমাত্র উৎস হিসেবে ব্যবহৃত। অনিশ্চিত ৫টি তথ্য বাদ দেওয়া হয়েছে।',
+          en: 'Used as the single source of truth; 5 unverified points excluded.'
+        }
       }
     ]
   },
